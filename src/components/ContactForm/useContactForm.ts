@@ -25,8 +25,15 @@ function validateField(name: string, value: string): string {
   switch (name) {
     case 'name':
       return value.trim().length < 2 ? 'El nombre debe tener al menos 2 caracteres' : '';
-    case 'phone':
-      return !/^[+]?[\d\s\-()]{10,}$/.test(value) ? 'Ingresa un número válido' : '';
+    case 'phone': {
+      // Count digits, not characters: "----------" must not pass. Colombia is
+      // 10 digits national, or 12 including the 57 country code.
+      const digits = value.replace(/\D/g, '');
+      const shapeOk = /^[+]?[\d\s\-()]+$/.test(value);
+      const lengthOk =
+        digits.length === 10 || (digits.length === 12 && digits.startsWith('57'));
+      return shapeOk && lengthOk ? '' : 'Ingresa un número válido (ej. 300 847 4121)';
+    }
     case 'service':
       return !value ? 'Selecciona un servicio' : '';
     case 'deviceType':
@@ -114,10 +121,9 @@ export function useContactForm() {
     e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    const error = validateField(name, value);
-    if (error) {
-      setErrors((prev) => ({ ...prev, [name]: error }));
-    }
+    // Always write the validation result, not only failures: re-blurring a
+    // corrected field clears its stale error instead of leaving it visible.
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
 
   const validateStep = (stepIndex: number): boolean => {

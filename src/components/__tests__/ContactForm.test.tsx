@@ -137,6 +137,20 @@ describe('ContactForm — Phone validation', () => {
     expect(screen.getByText(/Ingresa un número válido/i)).toBeInTheDocument();
   });
 
+  it('rejects phone made only of punctuation', () => {
+    renderForm();
+    fillStep0('Fernando', '----------');
+    fireEvent.click(getNextButton());
+    expect(screen.getByText(/Ingresa un número válido/i)).toBeInTheDocument();
+  });
+
+  it('rejects phone with more digits than a valid national or country-coded number', () => {
+    renderForm();
+    fillStep0('Fernando', '+57 300 123 4567 89');
+    fireEvent.click(getNextButton());
+    expect(screen.getByText(/Ingresa un número válido/i)).toBeInTheDocument();
+  });
+
   it('accepts phone with 10 digits', () => {
     renderForm();
     fillStep0('Fernando', '3001234567');
