@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { SERVICE_OPTIONS, DEVICE_OPTIONS, URGENCY_OPTIONS } from '@/data/formOptions';
 import { CONTACT, whatsappUrl } from '@/data/contact';
 import type { ContactFormData, FormErrors } from '@/types/forms';
+import { openWhatsApp } from './openWhatsApp';
 
 const EMPTY_FORM: ContactFormData = {
   name: '',
@@ -40,6 +41,32 @@ function validateField(name: string, value: string): string {
 }
 
 /**
+ * buildWhatsAppMessage - Formats the submitted form data as the WhatsApp
+ * message body. Kept pure so it can be asserted without a DOM.
+ */
+export function buildWhatsAppMessage(data: ContactFormData): string {
+  const urgencyEmoji = data.urgency === 'alta' ? '🚨' : data.urgency === 'media' ? '⚡' : '📅';
+  const serviceLabel = SERVICE_OPTIONS.find((s) => s.value === data.service)?.label || 'Otro';
+  const deviceLabel = DEVICE_OPTIONS.find((d) => d.value === data.deviceType)?.label || 'Otro';
+  const urgencyLabel = URGENCY_OPTIONS.find((u) => u.value === data.urgency)?.label || '';
+
+  return `${urgencyEmoji} NUEVA SOLICITUD
+
+👤 *Cliente:* ${data.name}
+📱 *WhatsApp:* ${data.phone}
+
+🔧 *Servicio:* ${serviceLabel}
+${deviceLabel ? `💻 *Equipo:* ${deviceLabel}` : ''}
+${urgencyEmoji} *Urgencia:* ${urgencyLabel}
+
+📝 *Descripción:*
+${data.problem}
+
+---
+Enviado desde ${CONTACT.email.split('@')[1]}`;
+}
+
+/**
  * useContactForm - Custom hook for multi-step contact form state and validation.
  *
  * Manages a 3-step form flow:
@@ -50,14 +77,13 @@ function validateField(name: string, value: string): string {
  * Features:
  * - Per-field validation on blur (name length, phone format, required selects, problem min length)
  * - Step-level validation before advancing
- * - WhatsApp URL generation with formatted message on submit
+ * - Synchronous WhatsApp tab opening on submit, with same-tab fallback when blocked
  * - Auto-reset to step 0 after successful submission
  *
  * @returns Object with:
  * - `step` (number): current step index (0-2)
  * - `formData` (ContactFormData): current form values
  * - `errors` (FormErrors): validation error messages per field
- * - `isSubmitting` (boolean): submission in progress
  * - `handleChange`: input change handler (clears error on change)
  * - `handleBlur`: blur handler (validates field)
  * - `nextStep`: validate current step and advance
@@ -73,7 +99,6 @@ export function useContactForm() {
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState<ContactFormData>(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -115,52 +140,26 @@ export function useContactForm() {
 
   const prevStep = () => setStep((s) => Math.max(s - 1, 0));
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  // Must stay synchronous: any await before window.open breaks transient user
+  // activation and Safari blocks the popup. See openWhatsApp.ts.
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validateStep(2)) {
       return;
     }
 
-    setIsSubmitting(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 400));
+    openWhatsApp(whatsappUrl(buildWhatsAppMessage(formData)), (url) => {
+      window.location.href = url;
+    });
 
-      const urgencyEmoji =
-        formData.urgency === 'alta' ? '🚨' : formData.urgency === 'media' ? '⚡' : '📅';
-      const serviceLabel =
-        SERVICE_OPTIONS.find((s) => s.value === formData.service)?.label || 'Otro';
-      const deviceLabel =
-        DEVICE_OPTIONS.find((d) => d.value === formData.deviceType)?.label || 'Otro';
-      const urgencyLabel = URGENCY_OPTIONS.find((u) => u.value === formData.urgency)?.label || '';
-
-      const message = `${urgencyEmoji} NUEVA SOLICITUD
-
-👤 *Cliente:* ${formData.name}
-📱 *WhatsApp:* ${formData.phone}
-
-🔧 *Servicio:* ${serviceLabel}
-${deviceLabel ? `💻 *Equipo:* ${deviceLabel}` : ''}
-${urgencyEmoji} *Urgencia:* ${urgencyLabel}
-
-📝 *Descripción:*
-${formData.problem}
-
----
-Enviado desde ${CONTACT.email.split('@')[1]}`;
-
-      window.open(whatsappUrl(message), '_blank');
-      setFormData(EMPTY_FORM);
-      setStep(0);
-    } finally {
-      setIsSubmitting(false);
-    }
+    setFormData(EMPTY_FORM);
+    setStep(0);
   };
 
   return {
     step,
     formData,
     errors,
-    isSubmitting,
     handleChange,
     handleBlur,
     nextStep,

@@ -13,7 +13,6 @@ const ContactForm = () => {
     step,
     formData,
     errors,
-    isSubmitting,
     handleChange,
     handleBlur,
     nextStep,
@@ -75,7 +74,6 @@ const ContactForm = () => {
             onChange={handleChange as React.ChangeEventHandler<HTMLTextAreaElement>}
             onBlur={handleBlur as React.FocusEventHandler<HTMLTextAreaElement>}
             onPrev={prevStep}
-            isSubmitting={isSubmitting}
             active={step === 2}
           />
         </form>

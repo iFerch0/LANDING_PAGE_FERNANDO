@@ -1,11 +1,11 @@
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import ContactForm from '../ContactForm';
 
 const openMock = jest.fn();
 
 beforeEach(() => {
   jest.useFakeTimers();
-  openMock.mockClear();
+  openMock.mockReset();
   window.open = openMock;
 });
 
@@ -232,52 +232,44 @@ describe('ContactForm — Multi-step navigation', () => {
 });
 
 describe('ContactForm — Submission', () => {
-  it('opens WhatsApp and resets form on successful submission', async () => {
+  function fillValidForm() {
     renderForm();
-
     fillStep0('Fernando', '3001234567');
     fireEvent.click(getNextButton());
-
     fillStep1('reparacion', 'laptop', 'alta');
     fireEvent.click(getNextButton());
-
     fillStep2('Mi laptop no enciende correctamente');
+  }
 
-    await act(async () => {
-      fireEvent.click(getSubmitButton());
-      await act(async () => {
-        jest.advanceTimersByTime(500);
-      });
-    });
+  it('opens WhatsApp synchronously on submit', () => {
+    openMock.mockReturnValue({ opener: {} });
+    fillValidForm();
 
+    fireEvent.click(getSubmitButton());
+
+    // Must happen in the same tick as the click, otherwise Safari blocks the popup.
+    expect(openMock).toHaveBeenCalledTimes(1);
     expect(openMock).toHaveBeenCalledWith(expect.stringContaining('wa.me'), '_blank');
+  });
+
+  it('detaches the opener reference of the opened window', () => {
+    const opened: { opener: unknown } = { opener: {} };
+    openMock.mockReturnValue(opened);
+    fillValidForm();
+
+    fireEvent.click(getSubmitButton());
+
+    expect(opened.opener).toBeNull();
+  });
+
+  it('resets the form after a successful submission', () => {
+    openMock.mockReturnValue({ opener: {} });
+    fillValidForm();
+
+    fireEvent.click(getSubmitButton());
 
     expect(getNameInput()).toHaveValue('');
     expect(getPhoneInput()).toHaveValue('');
-  });
-
-  it('shows submitting state while processing', async () => {
-    renderForm();
-
-    fillStep0('Fernando', '3001234567');
-    fireEvent.click(getNextButton());
-
-    fillStep1('reparacion', 'laptop', 'alta');
-    fireEvent.click(getNextButton());
-
-    fillStep2('Mi laptop no enciende correctamente');
-
-    await act(async () => {
-      fireEvent.click(getSubmitButton());
-    });
-
-    expect(screen.getByText(/Enviando/i)).toBeInTheDocument();
-
-    await act(async () => {
-      jest.advanceTimersByTime(500);
-    });
-
-    expect(screen.queryByText(/Enviando/i)).not.toBeInTheDocument();
   });
 });
 

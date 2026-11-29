@@ -11,7 +11,6 @@ interface Props {
   onChange: React.ChangeEventHandler<HTMLTextAreaElement>;
   onBlur: React.FocusEventHandler<HTMLTextAreaElement>;
   onPrev: () => void;
-  isSubmitting: boolean;
   active: boolean;
 }
 
@@ -21,7 +20,6 @@ export default function ContactFormStep2({
   onChange,
   onBlur,
   onPrev,
-  isSubmitting,
   active,
 }: Props) {
   return (
@@ -59,18 +57,9 @@ export default function ContactFormStep2({
         <button type="button" className={styles.backBtn} onClick={onPrev}>
           ← Atrás
         </button>
-        <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
-          {isSubmitting ? (
-            <>
-              <div className={styles.spinner} />
-              Enviando...
-            </>
-          ) : (
-            <>
-              <WhatsAppIcon size={18} />
-              Enviar por WhatsApp
-            </>
-          )}
+        <button type="submit" className={styles.submitBtn}>
+          <WhatsAppIcon size={18} />
+          Enviar por WhatsApp
         </button>
       </div>
     </div>
