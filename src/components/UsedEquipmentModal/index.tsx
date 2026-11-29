@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import ImageZoom from '../ImageZoom';
@@ -95,6 +95,8 @@ export default function UsedEquipmentModal({ isOpen, onClose }: UsedEquipmentMod
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [isFavorite, setIsFavorite] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
 
   // Filter items based on active category
   const filteredItems = useMemo(() => {
@@ -123,11 +125,14 @@ export default function UsedEquipmentModal({ isOpen, onClose }: UsedEquipmentMod
     setCurrentImageIndex(0);
   }, [filteredItems.length]);
 
-  // Keyboard navigation (Escape to close, Arrows to slide)
+  // Keyboard navigation (Escape to close, Arrows to slide, Tab to cycle inside)
   useEffect(() => {
     if (!isOpen) {
       return;
     }
+
+    const FOCUSABLE_SELECTOR =
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -136,12 +141,42 @@ export default function UsedEquipmentModal({ isOpen, onClose }: UsedEquipmentMod
         handlePrev();
       } else if (e.key === 'ArrowRight') {
         handleNext();
+      } else if (e.key === 'Tab' && dialogRef.current) {
+        // aria-modal="true" tells assistive tech that everything outside this
+        // dialog is inert, so the focus must never escape it.
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+        if (focusables.length === 0) {
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        const insideDialog = dialogRef.current.contains(active);
+        if (e.shiftKey && (active === first || !insideDialog)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (active === last || !insideDialog)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose, handlePrev, handleNext]);
+
+  // Move focus into the dialog on open and hand it back to the trigger on close.
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+    previouslyFocused.current = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+    return () => {
+      previouslyFocused.current?.focus();
+    };
+  }, [isOpen]);
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -186,6 +221,7 @@ export default function UsedEquipmentModal({ isOpen, onClose }: UsedEquipmentMod
 
   return (
     <div
+      ref={dialogRef}
       className={styles.overlay}
       onClick={(e) => {
         if (e.target === e.currentTarget) {
@@ -195,6 +231,7 @@ export default function UsedEquipmentModal({ isOpen, onClose }: UsedEquipmentMod
       role="dialog"
       aria-modal="true"
       aria-labelledby="used-equipment-title"
+      tabIndex={-1}
     >
       <div className={styles.modalContent} role="document">
         {/* Header */}

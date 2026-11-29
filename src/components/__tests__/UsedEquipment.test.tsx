@@ -124,6 +124,72 @@ describe('UsedEquipmentModal Component', () => {
     expect(onCloseMock).toHaveBeenCalledTimes(1);
   });
 
+  it('moves focus into the dialog when it opens', () => {
+    render(
+      <>
+        <button type="button">Disparador</button>
+        <UsedEquipmentModal isOpen={true} onClose={onCloseMock} />
+      </>
+    );
+
+    // With aria-modal="true" the rest of the page is announced as inert, so the
+    // focus must actually be inside the dialog, not left on the trigger.
+    expect(screen.getByRole('dialog')).toHaveFocus();
+  });
+
+  it('keeps Tab cycling inside the dialog at the last focusable element', () => {
+    const { container } = render(<UsedEquipmentModal isOpen={true} onClose={onCloseMock} />);
+    const dialog = screen.getByRole('dialog');
+    const focusables = dialog.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+
+    focusables[focusables.length - 1].focus();
+    fireEvent.keyDown(window, { key: 'Tab' });
+
+    expect(focusables[0]).toHaveFocus();
+  });
+
+  it('keeps Shift+Tab cycling inside the dialog at the first focusable element', () => {
+    const { container } = render(<UsedEquipmentModal isOpen={true} onClose={onCloseMock} />);
+    const dialog = screen.getByRole('dialog');
+    const focusables = dialog.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+
+    focusables[0].focus();
+    fireEvent.keyDown(window, { key: 'Tab', shiftKey: true });
+
+    expect(focusables[focusables.length - 1]).toHaveFocus();
+  });
+
+  it('returns focus to the trigger element when it closes', () => {
+    const { rerender } = render(
+      <>
+        <button type="button">Disparador</button>
+        <UsedEquipmentModal isOpen={false} onClose={onCloseMock} />
+      </>
+    );
+    screen.getByText('Disparador').focus();
+    expect(screen.getByText('Disparador')).toHaveFocus();
+
+    rerender(
+      <>
+        <button type="button">Disparador</button>
+        <UsedEquipmentModal isOpen={true} onClose={onCloseMock} />
+      </>
+    );
+    expect(screen.getByRole('dialog')).toHaveFocus();
+
+    rerender(
+      <>
+        <button type="button">Disparador</button>
+        <UsedEquipmentModal isOpen={false} onClose={onCloseMock} />
+      </>
+    );
+    expect(screen.getByText('Disparador')).toHaveFocus();
+  });
+
   it('generates correct WhatsApp inquiry link for equipment', () => {
     const item = allEquipmentList[0] || {
       id: 'EQ-SAMPLE',
