@@ -133,12 +133,12 @@ export const builds: PcBuild[] = [
     category: 'Gaming · Enthusiast',
     accentColor: '#c86432',
     images: [
-      '/img/portfolio/builds/FT-2026-09/1.png',
+      '/img/portfolio/builds/FT-2026-09/1.webp',
       '/img/portfolio/builds/FT-2026-09/2.jpg',
       '/img/portfolio/builds/FT-2026-09/3.jpg',
-      '/img/portfolio/builds/FT-2026-09/4.png',
+      '/img/portfolio/builds/FT-2026-09/4.webp',
       '/img/portfolio/builds/FT-2026-09/5.jpg',
-      '/img/portfolio/builds/FT-2026-09/6.png',
+      '/img/portfolio/builds/FT-2026-09/6.webp',
     ],
     specs: [
       { label: 'CPU', value: 'Intel Core Ultra 5 250K Plus', detail: '18 núcleos · 5.3 GHz boost' },
