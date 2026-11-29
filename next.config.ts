@@ -1,63 +1,23 @@
 import type { NextConfig } from 'next';
 
+const devOrigins = process.env.DEV_ALLOWED_ORIGINS?.split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ['192.168.1.5', '192.168.1.*'],
+  // Development-only LAN origins, configured per machine via .env.local.
+  ...(devOrigins?.length ? { allowedDevOrigins: devOrigins } : {}),
   images: {
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     qualities: [60, 75, 85, 90, 95, 100],
-    minimumCacheTTL: 60,
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: '*.supabase.co',
-        pathname: '/storage/v1/object/public/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ejemplo.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'www.ferchotecnico.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: '*.asus.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: '*.hp.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: '*.lenovo.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: '*.dell.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        pathname: '/**',
-      },
-    ],
-  },
-  experimental: {
-    optimizePackageImports: ['web-vitals'],
+    // Portfolio media lives in public/img and never changes after upload, so
+    // the optimizer can cache its output for a full year.
+    minimumCacheTTL: 31536000,
+    // No remotePatterns: every image in the project is served from public/,
+    // so the optimizer has no need for remote hosts. Add entries here only
+    // when a remote image source is actually introduced.
   },
   compress: true,
   poweredByHeader: false,

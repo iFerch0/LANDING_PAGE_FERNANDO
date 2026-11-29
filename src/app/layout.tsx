@@ -9,7 +9,11 @@ import Footer from '@/components/Footer';
 import { CONTACT } from '@/data/contact';
 
 export const metadata: Metadata = {
-  title: 'Ensamble de PC Gamer & Servicio Técnico en Montería | Fernando Rhenals',
+  title: {
+    default: 'Ensamble de PC Gamer & Servicio Técnico en Montería | Fernando Rhenals',
+    // Applied to every child route title so branding stays consistent.
+    template: '%s | FerchoTécnico',
+  },
   description:
     'Ingeniero de Sistemas especialista en ensamble de PC Gamer, armado de workstations a medida y servicio técnico de computadores en Montería, Córdoba. Cotización personalizada y garantía.',
   icons: {
@@ -99,14 +103,6 @@ export default function RootLayout({
         {/* Google Fonts preconnect */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        {/* Favicon & Web App Icons para Google Search (múltiplos de 48px requeridos) */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon-48x48.png" sizes="48x48" type="image/png" />
-        <link rel="icon" href="/icon-96x96.png" sizes="96x96" type="image/png" />
-        <link rel="icon" href="/icon-192x192.png" sizes="192x192" type="image/png" />
-        <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" />
-        <link rel="manifest" href="/manifest.json" />
 
         {/* Preload recursos críticos */}
         <link rel="preload" href="/logo_new.png" as="image" />

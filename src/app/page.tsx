@@ -9,7 +9,8 @@ import ContactForm from '@/components/ContactForm';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Técnico en Computadores Montería | Servicio Técnico PC',
+  // The layout's title template appends "| FerchoTécnico".
+  title: 'Técnico en Computadores Montería',
   description:
     'Fernando - Técnico especialista en computadores Montería. Reparación PC, soporte técnico, mantenimiento. Atención en taller Lun-Sáb. Diagnóstico gratuito.',
   alternates: {
