@@ -132,8 +132,6 @@ export default function ImageZoom({
       onMouseMove={handleMouseMove}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      role="region"
-      aria-label={`Visualizador con zoom para ${alt}. ${isZoomed ? 'Haz clic para alejar' : 'Haz clic para ampliar con lupa'}`}
       title={isZoomed ? 'Haz clic en la foto para volver al tamaño normal' : 'Haz clic en la foto para ampliar con la lupa'}
     >
       <div
@@ -154,12 +152,13 @@ export default function ImageZoom({
         />
       </div>
 
-      {/* Floating Loupe Badge */}
+      {/* Floating Loupe Badge — the single keyboard-reachable control for zoom */}
       <button
         type="button"
         className={`${styles.loupeBadge} ${isZoomed ? styles.loupeBadgeActive : ''}`}
         onClick={toggleZoomLock}
         style={badgePositionStyle}
+        aria-pressed={isZoomed}
         aria-label={isZoomed ? 'Desactivar lupa' : 'Activar lupa de aumento'}
         title={isZoomed ? 'Clic para volver a tamaño normal' : 'Clic para activar lupa de aumento'}
       >

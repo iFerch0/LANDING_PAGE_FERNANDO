@@ -30,13 +30,41 @@ describe('ImageZoom Component', () => {
     expect(screen.getByText('Lupa')).toBeInTheDocument();
   });
 
-  it('activates zoom on click and deactivates on second click without zooming on hover', () => {
+  it('exposes the zoom state through aria-pressed on the toggle button', () => {
     render(<ImageZoom src={sampleSrc} alt={sampleAlt} />);
 
-    const container = screen.getByRole('region', { name: new RegExp(sampleAlt, 'i') });
+    const loupeBtn = screen.getByRole('button', { name: /Activar lupa de aumento/i });
+    expect(loupeBtn).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(loupeBtn);
+    expect(loupeBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(loupeBtn).toHaveAccessibleName(/Desactivar lupa/i);
+
+    fireEvent.click(loupeBtn);
+    expect(loupeBtn).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('offers a single tab stop for the zoom interaction', () => {
+    const { container } = render(<ImageZoom src={sampleSrc} alt={sampleAlt} />);
+
+    const focusable = container.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    expect(focusable).toHaveLength(1);
+    expect(focusable[0]).toBe(screen.getByRole('button', { name: /Activar lupa/i }));
+  });
+
+  it('activates zoom on click and deactivates on second click without zooming on hover', () => {
+    const { container } = render(<ImageZoom src={sampleSrc} alt={sampleAlt} />);
+
+    // The container is a pointer convenience only; the accessible control is the
+    // loupe button, so the container is looked up by class instead of by role.
+    const containerEl = container.querySelector<HTMLElement>('[class*="zoomContainer"]');
+    expect(containerEl).toBeTruthy();
+    const surface = containerEl as HTMLElement;
 
     // Mock getBoundingClientRect
-    jest.spyOn(container, 'getBoundingClientRect').mockReturnValue({
+    jest.spyOn(surface, 'getBoundingClientRect').mockReturnValue({
       left: 0,
       top: 0,
       width: 400,
@@ -49,18 +77,18 @@ describe('ImageZoom Component', () => {
     });
 
     // Hovering / mouse enter should NOT activate zoom
-    fireEvent.mouseEnter(container);
+    fireEvent.mouseEnter(surface);
     expect(screen.getByText('Lupa')).toBeInTheDocument();
 
-    fireEvent.mouseMove(container, { clientX: 200, clientY: 100 });
+    fireEvent.mouseMove(surface, { clientX: 200, clientY: 100 });
     expect(screen.getByText('Lupa')).toBeInTheDocument();
 
     // Clicking the container activates zoom
-    fireEvent.click(container);
+    fireEvent.click(surface);
     expect(screen.getByText('2.2x')).toBeInTheDocument();
 
     // Clicking the container again deactivates zoom back to normal size
-    fireEvent.click(container);
+    fireEvent.click(surface);
     expect(screen.getByText('Lupa')).toBeInTheDocument();
   });
 });
