@@ -24,17 +24,13 @@ export function GoogleAnalytics() {
           gtag('config', '${GA_MEASUREMENT_ID}', {
             page_title: document.title,
             page_location: window.location.href,
-            custom_map: {
-              'custom_parameter_1': 'web_vitals'
-            }
-          });
-          
-          // Enhanced ecommerce and conversion tracking
-          gtag('config', '${GA_MEASUREMENT_ID}', {
             send_page_view: true,
             anonymize_ip: true,
             allow_google_signals: true,
-            allow_ad_personalization_signals: false
+            allow_ad_personalization_signals: false,
+            custom_map: {
+              custom_parameter_1: 'web_vitals'
+            }
           });
         `}
       </Script>
