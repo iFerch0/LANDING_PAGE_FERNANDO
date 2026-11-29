@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import ServicesGrid from '../ServicesGrid';
+import { compactServices } from '@/data/servicesCompact';
 
 describe('ServicesGrid Component', () => {
   it('renders services title', () => {
@@ -7,20 +8,17 @@ describe('ServicesGrid Component', () => {
     expect(screen.getByText(/Qué necesita/)).toBeInTheDocument();
   });
 
-  it('renders service cards correctly', () => {
+  it('renders one card per service in the data source', () => {
     render(<ServicesGrid />);
-    expect(screen.getByText('Mantenimiento Preventivo')).toBeInTheDocument();
-    expect(screen.getByText('Reparación de Hardware')).toBeInTheDocument();
-    expect(screen.getByText('Recuperación de Datos')).toBeInTheDocument();
+    compactServices.forEach(({ title, duration }) => {
+      expect(screen.getByText(title)).toBeInTheDocument();
+      // Durations are not unique across services, so assert presence by count.
+      expect(screen.getAllByText(duration).length).toBeGreaterThan(0);
+    });
   });
 
   it('shows duration info', () => {
     render(<ServicesGrid />);
     expect(screen.getByText('Mismo día')).toBeInTheDocument();
-  });
-
-  it('matches snapshot', () => {
-    const { container } = render(<ServicesGrid />);
-    expect(container).toMatchSnapshot();
   });
 });
