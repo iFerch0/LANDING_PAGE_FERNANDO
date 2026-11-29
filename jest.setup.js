@@ -41,27 +41,15 @@ jest.mock('next/navigation', () => ({
 }));
 
 // Mock Next.js Image component
-/* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text */
+/* eslint-disable @next/next/no-img-element */
 jest.mock('next/image', () => ({
   __esModule: true,
-  default: ({
-    src,
-    alt,
-    fill,
-    loader,
-    quality,
-    priority,
-    loading,
-    placeholder,
-    blurDataURL,
-    unoptimized,
-    ...props
-  }) => {
-    // We strip out Next.js specific props that would cause React warnings on a standard img tag
+  // Strip Next.js specific props so the plain <img> does not get React warnings.
+  default: ({ src, alt, ...props }) => {
     return <img src={src} alt={alt} {...props} />;
   },
 }));
-/* eslint-enable @next/next/no-img-element, jsx-a11y/alt-text */
+/* eslint-enable @next/next/no-img-element */
 
 // Mock window.gtag for analytics
 Object.defineProperty(window, 'gtag', {
