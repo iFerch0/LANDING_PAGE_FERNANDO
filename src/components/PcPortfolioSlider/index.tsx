@@ -10,6 +10,13 @@ import { CpuIcon, WrenchIcon, DiagnosticIcon, CheckCircleIcon, ZapIcon } from '.
 
 const isVideo = (src: string) => /\.(mp4|webm|ogg|mov)$/i.test(src);
 
+/**
+ * Derives the poster image path for a video asset. Posters live next to the
+ * video with a `.poster.jpg` suffix and are generated with ffmpeg, so the
+ * slider never needs to fetch video bytes just to paint a frame.
+ */
+const posterFor = (src: string) => src.replace(/\.(mp4|webm|ogg|mov)$/i, '.poster.jpg');
+
 type TabType = 'builds' | 'maintenance';
 
 const PcPortfolioSlider: React.FC = () => {
@@ -180,6 +187,7 @@ const PcPortfolioSlider: React.FC = () => {
                           <video
                             key={activeBuildImage}
                             src={activeBuildImage}
+                            poster={posterFor(activeBuildImage)}
                             controls
                             autoPlay
                             muted
@@ -278,9 +286,10 @@ const PcPortfolioSlider: React.FC = () => {
                                 <div className={styles.videoThumbWrapper}>
                                   <video
                                     src={src}
+                                    poster={posterFor(src)}
                                     muted
                                     playsInline
-                                    preload="metadata"
+                                    preload="none"
                                     className={styles.thumbImg}
                                   />
                                   <span className={styles.videoPlayBadge} aria-hidden="true">
