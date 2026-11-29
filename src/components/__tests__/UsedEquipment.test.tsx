@@ -138,7 +138,7 @@ describe('UsedEquipmentModal Component', () => {
   });
 
   it('keeps Tab cycling inside the dialog at the last focusable element', () => {
-    const { container } = render(<UsedEquipmentModal isOpen={true} onClose={onCloseMock} />);
+    render(<UsedEquipmentModal isOpen={true} onClose={onCloseMock} />);
     const dialog = screen.getByRole('dialog');
     const focusables = dialog.querySelectorAll<HTMLElement>(
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -151,7 +151,7 @@ describe('UsedEquipmentModal Component', () => {
   });
 
   it('keeps Shift+Tab cycling inside the dialog at the first focusable element', () => {
-    const { container } = render(<UsedEquipmentModal isOpen={true} onClose={onCloseMock} />);
+    render(<UsedEquipmentModal isOpen={true} onClose={onCloseMock} />);
     const dialog = screen.getByRole('dialog');
     const focusables = dialog.querySelectorAll<HTMLElement>(
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
