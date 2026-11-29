@@ -1,10 +1,10 @@
 # Landing Page Fernando
 
-Personal landing page for Fernando — IT support services portfolio. Built with Next.js 15, React 19, and TypeScript. Features a multi-step contact form with WhatsApp integration, hero slider, services grid, testimonials, and SEO-optimized single-page layout.
+Personal landing page for Fernando — IT support services portfolio. Built with Next.js 16, React 19, and TypeScript. Features a multi-step contact form with WhatsApp integration, hero slider, services grid, testimonials, and SEO-optimized single-page layout.
 
 ## 🚀 Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **UI**: React 19 + TypeScript
 - **Styles**: CSS Modules + Design Tokens
 - **Animations**: Zero-dependency IntersectionObserver (`RevealOnScroll`)
@@ -14,7 +14,7 @@ Personal landing page for Fernando — IT support services portfolio. Built with
 ## 📋 Prerequisites
 
 - Node.js 18+ (recommended: latest LTS)
-- Package manager: npm, yarn, or pnpm
+- Package manager: pnpm (pinned in `packageManager`; a `.npmrc`-free repo, do not use npm/yarn)
 
 ## 🛠️ Setup
 
@@ -28,7 +28,7 @@ cd LANDING_PAGE_FERNANDO
 ### 2. Install dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 3. Configure environment variables
@@ -43,12 +43,12 @@ Required variables:
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics ID (e.g. `G-XXXXXXXXXX`) | Yes |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics ID (e.g. `G-XXXXXXXXXX`) | Optional |
 
 ### 4. Run development server
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -57,16 +57,16 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Development server with hot reload |
-| `npm run dev:clean` | Clean `.next` cache and start dev server |
-| `npm run clean` | Remove `.next` build cache |
-| `npm run build` | Production build |
-| `npm start` | Production server |
-| `npm test` | Run tests with Jest |
-| `npm run test:watch` | Tests in watch mode |
-| `npm run test:coverage` | Tests with coverage report |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format with Prettier |
+| `pnpm dev` | Development server with hot reload |
+| `pnpm dev:clean` | Clean `.next` cache and start dev server |
+| `pnpm clean` | Remove `.next` build cache |
+| `pnpm build` | Production build |
+| `pnpm start` | Production server |
+| `pnpm test` | Run tests with Jest |
+| `pnpm test:watch` | Tests in watch mode |
+| `pnpm test:coverage` | Tests with coverage report |
+| `pnpm lint` | Run ESLint |
+| `pnpm format` | Format with Prettier |
 
 ## 📁 Project Structure
 
@@ -159,11 +159,11 @@ Tokens are centralized in `src/styles/tokens.css`:
 The project uses Jest + React Testing Library. Tests are in `src/components/__tests__/`.
 
 ```bash
-npm test              # Watch mode
-npm run test:coverage # With coverage
+pnpm test              # Watch mode
+pnpm run test:coverage # With coverage
 ```
 
-**Target coverage**: 70% (configured in `jest.config.js`)
+**Target coverage**: 60% (configured in `jest.config.js`)
 
 ## 🔒 Environment Variables
 
@@ -171,7 +171,8 @@ See `.env.example` for the full list. Main variables:
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics ID | Yes |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics ID | Optional |
+| `DEV_ALLOWED_ORIGINS` | LAN origins for the dev server, comma-separated | Optional |
 
 ## 🚢 Deploy
 
@@ -180,8 +181,8 @@ The project is configured for Vercel deployment.
 ### Production build
 
 ```bash
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
 
 ### Automatic optimizations

@@ -25,13 +25,14 @@ This document explains the key technical decisions made in this project.
 
 ## Why App Router instead of Pages Router?
 
-**Decision**: Use Next.js 15 App Router.
+**Decision**: Use Next.js 16 App Router.
 
 **Reasons**:
 - Server Components by default (better performance)
 - Nested layouts and streaming
 - Better data handling (server-side fetch)
 - Future-proof (Next.js investment direction)
+- Native ESLint flat config (`eslint-config-next` exposes flat exports directly)
 
 **Trade-offs**:
 - Steeper learning curve
@@ -103,7 +104,7 @@ Static data lives in `src/data/` (Single Source of Truth):
 - Snapshots (fragile, give false security)
 - Third-party components (they have their own tests)
 
-**Target coverage**: 70% statements
+**Target coverage**: 60% statements
 
 ## Performance Optimizations
 
