@@ -73,7 +73,7 @@ const AboutFernando: React.FC = () => {
               rel="noopener noreferrer"
             >
               <WhatsAppIcon size={20} />
-              Hablemos de tu proyecto
+              Hablemos de su proyecto
             </a>
           </div>
         </div>

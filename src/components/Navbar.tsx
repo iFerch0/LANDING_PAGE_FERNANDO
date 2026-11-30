@@ -14,6 +14,7 @@ import {
   StarOutlineIcon,
   UserIcon,
   ContactIcon,
+  ShieldCheckIcon,
 } from './Icons';
 
 type IconComponent = React.FC<{ size?: number | string }>;
@@ -22,6 +23,7 @@ const navItems: { id: string; label: string; href: string; icon: IconComponent }
   { id: 'inicio', label: 'Inicio', href: '#inicio', icon: HomeIcon },
   { id: 'ensambles', label: 'Ensambles', href: '#ensambles', icon: CpuIcon },
   { id: 'servicios', label: 'Servicios', href: '#servicios', icon: WrenchIcon },
+  { id: 'planes', label: 'Planes', href: '#planes', icon: ShieldCheckIcon },
   { id: 'desarrollo-web', label: 'Web', href: '#desarrollo-web', icon: CodeIcon },
   { id: 'testimonios', label: 'Testimonios', href: '#testimonios', icon: StarOutlineIcon },
   { id: 'sobre-mi', label: 'Sobre mí', href: '#sobre-mi', icon: UserIcon },

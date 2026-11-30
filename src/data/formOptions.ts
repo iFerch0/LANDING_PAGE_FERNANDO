@@ -1,7 +1,7 @@
 import { UserIcon, DeviceIcon, SendIcon } from '@/components/Icons';
 
 export const SERVICE_OPTIONS = [
-  { value: '', label: 'Selecciona un servicio', group: '' },
+  { value: '', label: 'Seleccione un servicio', group: '' },
   { value: 'ensamble', label: '🖥️ Ensamble & Armado de PC Gamer / Workstation', group: 'Ensamble' },
   { value: 'reparacion', label: '🔧 Reparación de Hardware', group: 'Reparación' },
   { value: 'mantenimiento', label: '🛡️ Mantenimiento Preventivo & Repaste', group: 'Reparación' },
@@ -18,7 +18,7 @@ export const SERVICE_OPTIONS = [
 ];
 
 export const DEVICE_OPTIONS = [
-  { value: '', label: 'Selecciona' },
+  { value: '', label: 'Seleccione' },
   { value: 'laptop', label: '💻 Portátil' },
   { value: 'pc-desktop', label: '🖥️ PC Escritorio' },
   { value: 'all-in-one', label: '📱 All-in-One' },
@@ -28,7 +28,7 @@ export const DEVICE_OPTIONS = [
 ];
 
 export const URGENCY_OPTIONS = [
-  { value: '', label: 'Selecciona' },
+  { value: '', label: 'Seleccione' },
   { value: 'alta', label: '🚨 Alta - Hoy' },
   { value: 'media', label: '⚡ Media - 24-48h' },
   { value: 'baja', label: '📅 Baja - Esta semana' },

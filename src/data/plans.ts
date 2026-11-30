@@ -1,0 +1,244 @@
+import { whatsappUrl } from './contact';
+
+export interface PlanFeature {
+  /** Row label from the comparison table, e.g. "Mantenimiento remoto". */
+  label: string;
+  /** What the plan delivers for that row. */
+  value: string;
+}
+
+/** Quarterly prepayment option advertised inside each plan card. */
+export interface PlanQuarterly {
+  /** Prepaid quarter price. Must equal three monthly payments minus the saving. */
+  price: string;
+  saving: string;
+  /** What the client receives immediately instead of waiting for the first cycle. */
+  bonus: string;
+}
+
+export interface MaintenancePlan {
+  id: string;
+  name: string;
+  /** Monthly price, already formatted with Colombian thousand separators. */
+  price: string;
+  period: string;
+  coverage: string;
+  idealFor: string;
+  featured?: boolean;
+  badge?: string;
+  features: PlanFeature[];
+  quarterly: PlanQuarterly;
+  ctaLabel: string;
+  whatsappMessage: string;
+}
+
+export const PLANS_SECTION = {
+  titleLead: 'Planes de Mantenimiento',
+  titleAccent: 'Preventivo en Montería',
+  subtitle:
+    'Evite que un computador lento o dañado detenga su trabajo o su negocio. Como Ingeniero de Sistemas, me encargo del cuidado continuo de sus equipos con mantenimiento preventivo programado, soporte técnico con tiempos de respuesta garantizados y reportes claros, por una tarifa mensual fija y sin sorpresas.',
+  /** Summary of the collapsed fine print: the two charges a client notices too late. */
+  conditionsTitle: 'Condiciones del servicio',
+  conditionsFacts:
+    'Visita fuera del perímetro $20.000 · Reliquidación de $120.000 por equipo si cancela antes del trimestre',
+};
+
+export const maintenancePlans: MaintenancePlan[] = [
+  {
+    id: 'gamer-home-office',
+    name: 'Gamer & Home Office',
+    price: '$49.900',
+    period: 'mes',
+    coverage: '1 equipo (PC Gamer, escritorio o portátil)',
+    idealFor: 'Gamers, streamers, freelancers y teletrabajadores',
+    features: [
+      {
+        label: 'Mantenimiento remoto',
+        value: '1 vez al mes: optimización, limpieza y control de temperaturas',
+      },
+      {
+        label: 'Mantenimiento físico',
+        value: 'Cada 4 meses en taller: limpieza interna + pasta térmica',
+      },
+      {
+        label: 'Soporte técnico',
+        value:
+          'Remoto por WhatsApp / AnyDesk: hasta 2 asistencias por incidencias al mes (máx. 30 min), respuesta en menos de 24 horas hábiles',
+      },
+      {
+        label: 'Extras de valor',
+        value: '15% de descuento en repuestos y mejoras (SSD / RAM) desde el mes 2',
+      },
+    ],
+    quarterly: {
+      price: '$139.900',
+      saving: '$9.800',
+      bonus: 'Limpieza física inmediata, sin esperar al mes 3',
+    },
+    ctaLabel: 'Suscribirme al Plan Gamer / Home Office',
+    whatsappMessage:
+      'Hola Fernando, vi los planes en ferchotecnico.com y me interesa el Plan Gamer & Home Office ($49.900/mes) en Montería.',
+  },
+  {
+    id: 'micro-negocio-pos',
+    name: 'Micro-Negocio & POS',
+    price: '$89.900',
+    period: 'mes',
+    coverage: '1 equipo o caja POS + 1 impresora',
+    idealFor: 'Tiendas de ropa, barberías, cafés, consultorios de un solo puesto',
+    features: [
+      {
+        label: 'Mantenimiento remoto',
+        value: '1 vez al mes: optimización, limpieza y monitoreo',
+      },
+      {
+        label: 'Mantenimiento físico',
+        value: 'Trimestral en sitio (cada 3 meses) en su local',
+      },
+      {
+        label: 'Soporte técnico',
+        value: 'Remoto ilimitado en incidencias, el mismo día hábil (reportes antes de las 3:00 p. m.)',
+      },
+      {
+        label: 'Extras de valor',
+        value: 'Soporte de drivers y red de impresora + 15% de descuento en repuestos',
+      },
+    ],
+    quarterly: {
+      price: '$249.000',
+      saving: '$20.700',
+      bonus: 'Limpieza física inmediata, sin esperar al mes 3',
+    },
+    ctaLabel: 'Elegir Plan Micro-Negocio & POS',
+    whatsappMessage:
+      'Hola Fernando, vi los planes en ferchotecnico.com y me interesa el Plan Micro-Negocio & POS ($89.900/mes) para mi local en Montería.',
+  },
+  {
+    id: 'oficina-consultorio',
+    name: 'Oficina & Consultorio',
+    price: '$149.000',
+    period: 'mes',
+    coverage: 'Hasta 3 equipos (+$45.000 por equipo extra)',
+    idealFor: 'Consultorios médicos y odontológicos, abogados, contadores, inmobiliarias',
+    featured: true,
+    badge: 'Recomendado',
+    features: [
+      {
+        label: 'Mantenimiento remoto',
+        value: '1 vez al mes en los 3 equipos + monitoreo preventivo',
+      },
+      {
+        label: 'Mantenimiento físico',
+        value: 'Trimestral en sitio (cada 3 meses) para los 3 equipos',
+      },
+      {
+        label: 'Soporte técnico',
+        value: 'Remoto ilimitado en incidencias, el mismo día hábil (reportes antes de las 3:00 p. m.)',
+      },
+      {
+        label: 'Extras de valor',
+        value:
+          'Informe fotográfico, hoja de vida por equipo, verificación de backup y 20% de descuento en repuestos y reparaciones mayores',
+      },
+    ],
+    quarterly: {
+      price: '$420.000',
+      saving: '$27.000',
+      bonus: 'Puesta a punto inmediata, sin esperar al mes 3',
+    },
+    ctaLabel: 'Cotizar Plan Oficina — Más elegido',
+    whatsappMessage:
+      'Hola Fernando, vi los planes en ferchotecnico.com y me interesa el Plan Oficina & Consultorio ($149.000/mes) para mi negocio en Montería.',
+  },
+  {
+    id: 'comercio-pyme',
+    name: 'Comercio & PyME',
+    price: '$299.000',
+    period: 'mes',
+    coverage: 'Hasta 5 equipos + red e impresoras (+$55.000 por equipo extra)',
+    idealFor: 'Ferreterías, droguerías, restaurantes con POS, colegios pequeños, IPS',
+    features: [
+      {
+        label: 'Mantenimiento remoto',
+        value: '1 vez al mes en los 5 equipos + gestión de antivirus',
+      },
+      {
+        label: 'Mantenimiento físico',
+        value: '1 visita presencial mensual: preventiva + revisión de red/POS',
+      },
+      {
+        label: 'Soporte técnico',
+        value: 'Remoto ilimitado en incidencias + prioridad de menos de 4 horas en fallas críticas',
+      },
+      {
+        label: 'Extras de valor',
+        value:
+          'Soporte lógico de impresoras POS, WiFi y red, hoja de vida e informe fotográfico en PDF por equipo y 20% de descuento en repuestos y reparaciones mayores',
+      },
+    ],
+    quarterly: {
+      price: '$849.000',
+      saving: '$48.000',
+      bonus: 'Auditoría inicial de red, sin costo adicional',
+    },
+    ctaLabel: 'Blindar mi Comercio / PyME',
+    whatsappMessage:
+      'Hola Fernando, vi los planes en ferchotecnico.com y me interesa el Plan Comercio & PyME ($299.000/mes) en Montería.',
+  },
+];
+
+/**
+ * Paid on-site diagnosis, credited back when the client activates a plan.
+ * The credit is the reason this banner sits above the grid: it converts the
+ * visitor who has not decided which tier fits.
+ */
+export const auditOffer = {
+  label: 'Auditoría Técnica Inicial',
+  title: '¿Aún no está seguro de qué plan necesita su negocio?',
+  text: 'Solicite una Auditoría Técnica Inicial en sitio por $39.900 COP: reviso el estado real de sus equipos, discos y red en Montería y le entrego un diagnóstico profesional. Si decide activar cualquiera de nuestros planes empresariales, abonamos esos $39.900 al 100% a su primera mensualidad.',
+  ctaLabel: 'Agendar Auditoría Abonable de $39.900',
+  whatsappMessage:
+    'Hola Fernando, me gustaría agendar la Auditoría Técnica Inicial ($39.900 abonables a un plan) para mi negocio en Montería.',
+};
+
+/** Optional recurring add-on, offered on every plan. */
+export const backupAddOn = {
+  label: 'Add-on en todos los planes',
+  text: 'Monitoreo de Respaldo Automático en la Nube por +$25.000 COP/mes por equipo: configuración y verificación semanal de la copia automática y cifrada de sus carpetas críticas (contabilidad, historias clínicas, documentos) hacia Google Drive, OneDrive o disco externo.',
+};
+
+/**
+ * Corporate tier floor and headcount threshold. The floor sits above the Oficina
+ * marginal price per extra equipment so the published ladder stays monotonic:
+ * at the threshold, Corporativo costs more than Oficina and less than Comercio.
+ * `MaintenancePlans.test.tsx` pins that ordering with arithmetic.
+ */
+const CORPORATE_MIN_EQUIPOS = 6;
+const CORPORATE_FLOOR_PER_EQUIPO = '$55.000';
+
+/** Pitch for businesses that exceed the standard coverage. */
+export const corporatePlan = {
+  minEquipos: CORPORATE_MIN_EQUIPOS,
+  floorPerEquipo: CORPORATE_FLOOR_PER_EQUIPO,
+  text: `¿Su empresa o colegio tiene ${CORPORATE_MIN_EQUIPOS} o más equipos? Escríbanos y armamos un Plan Corporativo a medida desde ${CORPORATE_FLOOR_PER_EQUIPO} COP/equipo/mes.`,
+  ctaLabel: 'Armar mi plan corporativo',
+  whatsappMessage: `Hola Fernando, mi empresa o colegio tiene ${CORPORATE_MIN_EQUIPOS} o más equipos y me interesa un Plan Corporativo a medida (desde ${CORPORATE_FLOOR_PER_EQUIPO} COP/equipo/mes).`,
+};
+
+/** Transparent terms shown as fine print under the plans. */
+export const planConditions: string[] = [
+  'Horario de soporte: lunes a viernes de 8:00 a. m. a 6:00 p. m. y sábados de 8:00 a. m. a 12:00 m. Las solicitudes recibidas fuera de horario, domingos o festivos se atienden a partir del siguiente día hábil.',
+  'Modalidad y adelantos: en Gamer el primer físico llega al mes 3 con pago mensual, o de inmediato con trimestral anticipado o alistamiento de $50.000. En Micro-Negocio y Oficina la puesta a punto del mes 1 se incluye únicamente con pago trimestral anticipado o alistamiento de $45.000 por equipo. En Comercio, la auditoría inicial de red se incluye únicamente con pago trimestral anticipado.',
+  'Desplazamiento: las visitas incluidas no tienen recargo dentro del perímetro urbano de Montería. Fuera del perímetro (Garzones, El Sabanal, Mateo Gómez, Cereté y municipios aledaños) se cobran $20.000 por visita. En el Plan Gamer & Home Office la recogida y entrega del equipo a domicilio tiene un recargo de $20.000 ida y vuelta dentro de la ciudad.',
+  'Alcance remoto: el soporte remoto cubre incidencias puntuales de hasta 30 minutos por sesión sobre los equipos registrados; es ilimitado en Micro-Negocio, Oficina, Comercio y Corporativo, y en el Plan Gamer & Home Office incluye hasta 2 asistencias por incidencias al mes. No incluye formateos completos, migraciones, desinfección severa de ransomware ni compra de licencias de software.',
+  'Repuestos y respaldos: las piezas físicas (SSD, RAM, fuentes, pantallas, tintas) se cotizan aparte con su descuento preferencial. Usted es responsable de conservar un respaldo de su información crítica; puede añadir el monitoreo de respaldo en la nube por +$25.000 COP/equipo/mes.',
+  'Permanencia y reajuste: estadía mínima de 3 meses en los planes empresariales. Si cancela antes de cumplir el trimestre después de recibir una intervención física, deberá reliquidar la diferencia hasta la tarifa plena de $120.000 por equipo intervenido. Las tarifas se reajustan anualmente cada 1 de enero conforme al IPC o al incremento del salario mínimo en Colombia.',
+  'Responsabilidad: el servicio no cubre la pérdida de información sin respaldo previo del cliente, ni daños ocasionados por fallas de hardware preexistentes, fluctuaciones de voltaje, líquidos, humedad, golpes o manipulación de terceros.',
+];
+
+export const getPlanWhatsAppUrl = (plan: MaintenancePlan): string =>
+  whatsappUrl(plan.whatsappMessage);
+
+export const getAuditWhatsAppUrl = (): string => whatsappUrl(auditOffer.whatsappMessage);
+
+export const getCorporatePlanWhatsAppUrl = (): string => whatsappUrl(corporatePlan.whatsappMessage);

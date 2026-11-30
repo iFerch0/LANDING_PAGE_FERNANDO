@@ -73,7 +73,7 @@ export const compactServices: CompactService[] = [
     icon: ConsultingIcon,
     title: 'Asesoría de Compra',
     description:
-      'Te guío en la elección del computador ideal según tu presupuesto, necesidades y uso.',
+      'Le guío en la elección del computador ideal según su presupuesto, necesidades y uso.',
     duration: '30-60 min',
     features: ['Evaluación personalizada', 'Mejor relación precio-calidad'],
     accent: 'accentBlue',

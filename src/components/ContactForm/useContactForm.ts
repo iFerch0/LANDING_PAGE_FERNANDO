@@ -32,16 +32,16 @@ function validateField(name: string, value: string): string {
       const shapeOk = /^[+]?[\d\s\-()]+$/.test(value);
       const lengthOk =
         digits.length === 10 || (digits.length === 12 && digits.startsWith('57'));
-      return shapeOk && lengthOk ? '' : 'Ingresa un número válido (ej. 300 847 4121)';
+      return shapeOk && lengthOk ? '' : 'Ingrese un número válido (ej. 300 847 4121)';
     }
     case 'service':
-      return !value ? 'Selecciona un servicio' : '';
+      return !value ? 'Seleccione un servicio' : '';
     case 'deviceType':
-      return !value ? 'Selecciona el tipo de equipo' : '';
+      return !value ? 'Seleccione el tipo de equipo' : '';
     case 'problem':
-      return value.trim().length < 10 ? 'Describe el problema (mín. 10 caracteres)' : '';
+      return value.trim().length < 10 ? 'Describa el problema (mín. 10 caracteres)' : '';
     case 'urgency':
-      return !value ? 'Selecciona la urgencia' : '';
+      return !value ? 'Seleccione la urgencia' : '';
     default:
       return '';
   }

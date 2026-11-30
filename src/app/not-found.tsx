@@ -10,8 +10,8 @@ export default function NotFound() {
         </span>
         <h1 className={styles.title}>Página no encontrada</h1>
         <p className={styles.description}>
-          La página que buscás no existe o fue movida. Volvé al inicio para encontrar lo que
-          necesitás.
+          La página que busca no existe o fue movida. Vuelva al inicio para encontrar lo que
+          necesita.
         </p>
         <Link href="/" className={styles.cta} aria-label="Volver al inicio">
           Volver al inicio
