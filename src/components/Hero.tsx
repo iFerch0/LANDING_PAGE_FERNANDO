@@ -34,7 +34,7 @@ const Hero: React.FC = () => {
 
             {/* Headlines */}
             <div className={styles.headlines}>
-              <p className={styles.question}>¿Tu PC tarda más de 5 minutos en encender?</p>
+              <p className={styles.question}>¿Su PC tarda más de 5 minutos en encender?</p>
               <h1 className={styles.title}>
                 <span className={styles.titleLine}>Lo arreglamos</span>
                 <span className={styles.titleEmphasis}>HOY mismo</span>

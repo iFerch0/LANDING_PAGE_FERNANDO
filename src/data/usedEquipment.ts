@@ -71,7 +71,7 @@ export const allEquipmentList: UsedEquipmentItem[] = [
     highlights: [
       'Formato minitorre ahorrador de espacio, ideal para oficinas o mostradores.',
       'Excelente fluidez con 16 GB de RAM en navegación web y programas de oficina.',
-      'Configuración a tu gusto: SSD de 240GB para velocidad o HDD de 1TB para guardar archivos.',
+      'Configuración a su gusto: SSD de 240GB para velocidad o HDD de 1TB para guardar archivos.',
       'Mantenimiento térmico al 100% y sistema operativo listo para trabajar.',
     ],
   },
@@ -88,6 +88,6 @@ export const usedEquipmentList: UsedEquipmentItem[] = allEquipmentList.filter(
  * Generates direct WhatsApp inquiry link for a specific used equipment item
  */
 export function getEquipmentWhatsAppUrl(item: UsedEquipmentItem): string {
-  const message = `Hola Fernando, vi en tu web el equipo de segunda disponible: *${item.title}* (${item.id}) por ${item.price}. ¿Sigue disponible? Me gustaría recibir más información.`;
+  const message = `Hola Fernando, vi en su web el equipo de segunda disponible: *${item.title}* (${item.id}) por ${item.price}. ¿Sigue disponible? Me gustaría recibir más información.`;
   return whatsappUrl(message);
 }

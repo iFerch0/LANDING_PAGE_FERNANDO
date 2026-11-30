@@ -30,7 +30,7 @@ const Footer = () => {
               </div>
 
               <p className={styles.brandDesc}>
-                Soluciones tecnológicas confiables en Montería. Tu computador en las mejores manos.
+                Soluciones tecnológicas confiables en Montería. Su computador en las mejores manos.
               </p>
 
               <div className={styles.socialLinks}>

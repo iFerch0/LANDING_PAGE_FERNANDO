@@ -28,10 +28,10 @@ const ContactForm = () => {
           <div className={styles.headerTop}>
             <span className={styles.sectionNum}>06</span>
             <h2 className={styles.title}>
-              Cuéntame <span className={styles.titleAccent}>qué necesitás</span>
+              Cuéntenos <span className={styles.titleAccent}>qué necesita</span>
             </h2>
           </div>
-          <p className={styles.subtitle}>Completá los 3 pasos y te contacto por WhatsApp.</p>
+          <p className={styles.subtitle}>Complete los 3 pasos y lo contacto por WhatsApp.</p>
         </div>
 
         {/* Step Indicators */}

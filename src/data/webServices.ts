@@ -18,7 +18,7 @@ export const webFeatures: WebFeature[] = [
     icon: SmartphoneIcon,
     title: '100% Responsive',
     description:
-      'Tu sitio se ve perfecto en móvil, tablet y escritorio. Optimizado para cualquier dispositivo.',
+      'Su sitio se ve perfecto en móvil, tablet y escritorio. Optimizado para cualquier dispositivo.',
   },
   {
     icon: RocketIcon,
@@ -30,7 +30,7 @@ export const webFeatures: WebFeature[] = [
     icon: GlobeIcon,
     title: 'SEO & Posicionamiento',
     description:
-      'Sitios optimizados para Google. Tu negocio visible en las primeras posiciones de búsqueda.',
+      'Sitios optimizados para Google. Su negocio visible en las primeras posiciones de búsqueda.',
   },
 ];
 

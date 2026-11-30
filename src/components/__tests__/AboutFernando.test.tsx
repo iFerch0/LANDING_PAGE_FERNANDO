@@ -25,7 +25,7 @@ describe('AboutFernando', () => {
 
   it('renders WhatsApp CTA with correct link', () => {
     render(<AboutFernando />);
-    const cta = screen.getByText('Hablemos de tu proyecto').closest('a');
+    const cta = screen.getByText('Hablemos de su proyecto').closest('a');
     expect(cta).toHaveAttribute('href', expect.stringContaining('wa.me'));
     expect(cta).toHaveAttribute('target', '_blank');
     expect(cta).toHaveAttribute('rel', 'noopener noreferrer');

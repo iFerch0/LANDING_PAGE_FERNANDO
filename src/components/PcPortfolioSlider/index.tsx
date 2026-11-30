@@ -383,7 +383,7 @@ const PcPortfolioSlider: React.FC = () => {
                     rel="noopener noreferrer"
                     className={styles.ctaPrimary}
                   >
-                    Hablemos de tu Próximo PC
+                    Hablemos de su Próximo PC
                   </a>
                 </div>
               </div>
@@ -531,7 +531,7 @@ const PcPortfolioSlider: React.FC = () => {
                 <div className={styles.actions}>
                   <a
                     href={whatsappUrl(
-                      `Hola, vi el mantenimiento "${currentMaint.title}" en tu portafolio y necesito agendar un mantenimiento para mi equipo.`
+                      `Hola, vi el mantenimiento "${currentMaint.title}" en su portafolio y necesito agendar un mantenimiento para mi equipo.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

@@ -32,7 +32,7 @@ export default function ContactFormStep1({
 
       <div className={styles.fieldGroup}>
         <label htmlFor="cf-service" className={styles.label}>
-          ¿Qué servicio necesitás? *
+          ¿Qué servicio necesita? *
         </label>
         <select
           id="cf-service"
@@ -42,7 +42,7 @@ export default function ContactFormStep1({
           onBlur={onBlur}
           className={`${styles.select} ${errors.service ? styles.inputError : ''}`}
         >
-          <option value="">Seleccioná un servicio</option>
+          <option value="">Seleccione un servicio</option>
           <optgroup label="Reparación y Mantenimiento">
             {SERVICE_OPTIONS.filter((s) => s.group === 'Reparación').map((s) => (
               <option key={s.value} value={s.value}>

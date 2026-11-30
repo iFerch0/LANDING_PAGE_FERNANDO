@@ -26,7 +26,7 @@ export const PLANS_SECTION = {
   titleLead: 'Planes de Mantenimiento',
   titleAccent: 'Preventivo en Montería',
   subtitle:
-    'Evita que un computador lento o dañado detenga tu trabajo o tu negocio. Como Ingeniero de Sistemas, me encargo del cuidado continuo de tus equipos con mantenimiento preventivo programado, soporte técnico prioritario y reportes claros, por una tarifa mensual fija y sin sorpresas.',
+    'Evite que un computador lento o dañado detenga su trabajo o su negocio. Como Ingeniero de Sistemas, me encargo del cuidado continuo de sus equipos con mantenimiento preventivo programado, soporte técnico prioritario y reportes claros, por una tarifa mensual fija y sin sorpresas.',
 };
 
 export const maintenancePlans: MaintenancePlan[] = [
@@ -123,7 +123,7 @@ export const maintenancePlans: MaintenancePlan[] = [
 
 /** Pitch for businesses that exceed the standard coverage. */
 export const corporatePlan = {
-  text: '¿Tu empresa o colegio tiene más de 5 equipos? Escríbenos y armamos un Plan Corporativo a medida desde $45.000 COP/equipo.',
+  text: '¿Su empresa o colegio tiene más de 5 equipos? Escríbanos y armamos un Plan Corporativo a medida desde $45.000 COP/equipo.',
   ctaLabel: 'Armar mi plan corporativo',
   whatsappMessage:
     'Hola Fernando, mi empresa o colegio tiene más de 5 equipos y me interesa un Plan Corporativo a medida (desde $45.000 COP/equipo).',
@@ -133,7 +133,7 @@ export const corporatePlan = {
 export const planConditions: string[] = [
   'Cobertura sin recargo de domicilio dentro del perímetro urbano de Montería.',
   'Estadía mínima de 3 meses para garantizar la puesta a punto inicial de los equipos.',
-  'Los planes cubren mano de obra, diagnóstico, optimización y mantenimiento preventivo/correctivo de software. Si un equipo requiere cambio de piezas físicas (discos, fuentes, pantallas, tintas), se cotizan aparte con tu descuento preferencial.',
+  'Los planes cubren mano de obra, diagnóstico, optimización y mantenimiento preventivo/correctivo de software. Si un equipo requiere cambio de piezas físicas (discos, fuentes, pantallas, tintas), se cotizan aparte con su descuento preferencial.',
 ];
 
 export const getPlanWhatsAppUrl = (plan: MaintenancePlan): string =>

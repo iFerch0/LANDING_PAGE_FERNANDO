@@ -35,7 +35,7 @@ export default function ContactFormStep0({
           id="cf-name"
           name="name"
           type="text"
-          placeholder="Tu nombre"
+          placeholder="Su nombre"
           value={formData.name}
           onChange={onChange}
           onBlur={onBlur}

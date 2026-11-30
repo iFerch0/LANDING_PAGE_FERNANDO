@@ -77,7 +77,7 @@ function fillStep2(problem: string) {
 describe('ContactForm — Rendering', () => {
   it('renders the form heading', () => {
     renderForm();
-    expect(screen.getByRole('heading', { name: /Cuéntame/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Cuéntenos/i })).toBeInTheDocument();
   });
 
   it('renders step 0 fields', () => {
@@ -97,7 +97,7 @@ describe('ContactForm — Step 0 validation', () => {
     renderForm();
     fireEvent.click(getNextButton());
     expect(screen.getByText(/El nombre debe tener al menos 2 caracteres/i)).toBeInTheDocument();
-    expect(screen.getByText(/Ingresa un número válido/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ingrese un número válido/i)).toBeInTheDocument();
   });
 
   it('does not advance to step 1 when fields are invalid', () => {
@@ -127,42 +127,42 @@ describe('ContactForm — Phone validation', () => {
     renderForm();
     fillStep0('Fernando', '12345');
     fireEvent.click(getNextButton());
-    expect(screen.getByText(/Ingresa un número válido/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ingrese un número válido/i)).toBeInTheDocument();
   });
 
   it('rejects phone with letters', () => {
     renderForm();
     fillStep0('Fernando', 'abcdefghij');
     fireEvent.click(getNextButton());
-    expect(screen.getByText(/Ingresa un número válido/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ingrese un número válido/i)).toBeInTheDocument();
   });
 
   it('rejects phone made only of punctuation', () => {
     renderForm();
     fillStep0('Fernando', '----------');
     fireEvent.click(getNextButton());
-    expect(screen.getByText(/Ingresa un número válido/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ingrese un número válido/i)).toBeInTheDocument();
   });
 
   it('rejects phone with more digits than a valid national or country-coded number', () => {
     renderForm();
     fillStep0('Fernando', '+57 300 123 4567 89');
     fireEvent.click(getNextButton());
-    expect(screen.getByText(/Ingresa un número válido/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ingrese un número válido/i)).toBeInTheDocument();
   });
 
   it('accepts phone with 10 digits', () => {
     renderForm();
     fillStep0('Fernando', '3001234567');
     fireEvent.click(getNextButton());
-    expect(screen.queryByText(/Ingresa un número válido/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Ingrese un número válido/i)).not.toBeInTheDocument();
   });
 
   it('accepts phone with country code', () => {
     renderForm();
     fillStep0('Fernando', '+57 300 123 4567');
     fireEvent.click(getNextButton());
-    expect(screen.queryByText(/Ingresa un número válido/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Ingrese un número válido/i)).not.toBeInTheDocument();
   });
 });
 
@@ -178,16 +178,16 @@ describe('ContactForm — Step 1 validation', () => {
     fireEvent.click(getNextButton());
     const errorSpans = document.querySelectorAll('[class*="errorText"]');
     const errorTexts = Array.from(errorSpans).map((el) => el.textContent);
-    expect(errorTexts.some((t) => t?.includes('Selecciona un servicio'))).toBe(true);
-    expect(errorTexts.some((t) => t?.includes('Selecciona el tipo de equipo'))).toBe(true);
-    expect(errorTexts.some((t) => t?.includes('Selecciona la urgencia'))).toBe(true);
+    expect(errorTexts.some((t) => t?.includes('Seleccione un servicio'))).toBe(true);
+    expect(errorTexts.some((t) => t?.includes('Seleccione el tipo de equipo'))).toBe(true);
+    expect(errorTexts.some((t) => t?.includes('Seleccione la urgencia'))).toBe(true);
   });
 
   it('advances to step 2 with valid selections', () => {
     advanceToStep1();
     fillStep1('reparacion', 'laptop', 'alta');
     fireEvent.click(getNextButton());
-    expect(screen.getByText(/Describ[ií] tu problema/i)).toBeInTheDocument();
+    expect(screen.getByText(/Describa su problema/i)).toBeInTheDocument();
   });
 });
 
@@ -204,14 +204,14 @@ describe('ContactForm — Step 2 validation', () => {
     advanceToStep2();
     fireEvent.change(getProblemTextarea(), { target: { value: 'Corto', name: 'problem' } });
     fireEvent.click(getSubmitButton());
-    expect(screen.getByText(/Describe el problema/i)).toBeInTheDocument();
+    expect(screen.getByText(/Describa el problema/i)).toBeInTheDocument();
   });
 
   it('accepts problem description with 10+ characters', () => {
     advanceToStep2();
     fillStep2('Mi laptop no enciende correctamente');
     fireEvent.click(getSubmitButton());
-    expect(screen.queryByText(/Describe el problema/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Describa el problema/i)).not.toBeInTheDocument();
   });
 });
 

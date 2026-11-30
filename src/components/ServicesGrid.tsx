@@ -15,7 +15,7 @@ const ServicesGrid: React.FC = () => {
           <span className={styles.sectionNum}>02</span>
           <div className={styles.headerContent}>
             <h2 id="services-title" className={styles.title}>
-              ¿Qué necesita <span className={styles.titleAccent}>tu computador?</span>
+              ¿Qué necesita <span className={styles.titleAccent}>su computador?</span>
             </h2>
             <p className={styles.subtitle}>
               Soluciones profesionales con diagnóstico gratuito incluido en todos los servicios.
@@ -122,9 +122,9 @@ const ServicesGrid: React.FC = () => {
         {/* Promo Banner */}
         <div className={styles.promo} data-reveal="up">
           <div className={styles.promoContent}>
-            <p className={styles.promoTitle}>¿No sabés qué servicio necesitás?</p>
+            <p className={styles.promoTitle}>¿No sabe qué servicio necesita?</p>
             <p className={styles.promoDesc}>
-              Escribime por WhatsApp y te oriento sin compromiso. Diagnóstico inicial gratuito.
+              Escríbanos por WhatsApp y le oriento sin compromiso. Diagnóstico inicial gratuito.
             </p>
           </div>
           <a

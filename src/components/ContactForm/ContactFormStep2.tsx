@@ -26,17 +26,17 @@ export default function ContactFormStep2({
     <div className={`${styles.stepPanel} ${active ? styles.stepPanelActive : ''}`}>
       <h3 className={styles.sectionTitle}>
         <SendIcon />
-        Describí tu problema
+        Describa su problema
       </h3>
 
       <div className={styles.fieldGroup}>
         <label htmlFor="cf-problem" className={styles.label}>
-          ¿Qué está pasando con tu equipo? *
+          ¿Qué está pasando con su equipo? *
         </label>
         <textarea
           id="cf-problem"
           name="problem"
-          placeholder="Contame qué problema tiene tu equipo, qué síntomas presenta, hace cuánto..."
+          placeholder="Cuéntenos qué problema tiene su equipo, qué síntomas presenta, hace cuánto..."
           value={formData.problem}
           onChange={onChange}
           onBlur={onBlur}

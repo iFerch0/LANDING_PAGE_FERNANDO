@@ -32,7 +32,7 @@ const WebDevServices: React.FC = () => {
               Websites que <span>impactan</span> y convierten
             </h3>
             <p className={styles.statementDesc}>
-              Construyo experiencias digitales que posicionan tu marca, capturan clientes y generan
+              Construyo experiencias digitales que posicionan su marca, capturan clientes y generan
               resultados medibles. Con las mismas tecnologías que usan las empresas líderes.
             </p>
 
@@ -80,7 +80,7 @@ const WebDevServices: React.FC = () => {
 
             {/* Deliverables */}
             <div className={styles.deliverables}>
-              <span className={styles.deliverablesTitle}>Qué puedo crear para vos</span>
+              <span className={styles.deliverablesTitle}>Qué puedo crear para usted</span>
               <ul className={styles.deliverablesList}>
                 {deliverables.map((item) => (
                   <li key={item} className={styles.deliverableItem}>
