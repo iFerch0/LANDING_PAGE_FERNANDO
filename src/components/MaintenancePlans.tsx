@@ -6,8 +6,10 @@ import {
   corporatePlan,
   getCorporatePlanWhatsAppUrl,
   getPlanWhatsAppUrl,
+  getQuarterlyHookWhatsAppUrl,
   maintenancePlans,
   planConditions,
+  quarterlyHook,
 } from '@/data/plans';
 
 const MaintenancePlans: React.FC = () => {
@@ -25,6 +27,35 @@ const MaintenancePlans: React.FC = () => {
             <p className={styles.subtitle}>{PLANS_SECTION.subtitle}</p>
           </div>
         </div>
+
+        {/* Quarterly prepayment hook — scoped to the Oficina plan */}
+        <aside className={styles.hook} data-reveal="up" aria-label="Oferta de trimestre anticipado">
+          <div className={styles.hookMain}>
+            <span className={styles.hookLabel}>{quarterlyHook.label}</span>
+            <p className={styles.hookTitle}>{quarterlyHook.planName}</p>
+            <p className={styles.hookPrice}>
+              <span className={styles.hookPriceValue}>{quarterlyHook.price}</span>
+              <span className={styles.hookCompareAt}>
+                en vez de <s>{quarterlyHook.compareAt}</s>
+              </span>
+            </p>
+          </div>
+
+          <div className={styles.hookBody}>
+            <span className={styles.hookSaving}>Ahorre {quarterlyHook.saving}</span>
+            <p className={styles.hookNote}>{quarterlyHook.note}</p>
+          </div>
+
+          <a
+            href={getQuarterlyHookWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.hookCta}
+          >
+            <WhatsAppIcon size={16} />
+            {quarterlyHook.ctaLabel}
+          </a>
+        </aside>
 
         <div className={styles.grid} data-reveal-stagger>
           {maintenancePlans.map((plan) => (

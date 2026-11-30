@@ -121,6 +121,34 @@ export const maintenancePlans: MaintenancePlan[] = [
   },
 ];
 
+/**
+ * Quarterly prepayment offer, scoped to the Oficina plan.
+ *
+ * The figures are derived, not decorative: 3 × $149.000 = $447.000, the prepaid
+ * quarter costs $420.000, so the saving is $27.000 and the monthly equivalent
+ * drops to $140.000. MaintenancePlans.test.ts asserts that relationship, so a
+ * price change that breaks the arithmetic fails the suite.
+ */
+export const quarterlyHook = {
+  /** Plan the offer applies to. The test uses it to check the arithmetic. */
+  planId: 'oficina-consultorio',
+  label: 'Trimestre anticipado',
+  planName: 'Plan Oficina & Consultorio',
+  /** Prepaid quarter. */
+  price: '$420.000',
+  /** Same quarter at the monthly rate. */
+  compareAt: '$447.000',
+  saving: '$27.000',
+  monthlyEquivalent: '$140.000',
+  note: 'Pague los 3 meses por adelantado: $420.000 en vez de $447.000 (3 × $149.000). Equivale a $140.000 al mes, y la limpieza profunda de arranque se hace al firmar.',
+  ctaLabel: 'Tomar el trimestre anticipado',
+  whatsappMessage:
+    'Hola Fernando, me interesa el Plan Oficina con el trimestre anticipado: $420.000 por los 3 meses en Montería.',
+};
+
+export const getQuarterlyHookWhatsAppUrl = (): string =>
+  whatsappUrl(quarterlyHook.whatsappMessage);
+
 /** Pitch for businesses that exceed the standard coverage. */
 export const corporatePlan = {
   text: '¿Su empresa o colegio tiene más de 5 equipos? Escríbanos y armamos un Plan Corporativo a medida desde $45.000 COP/equipo.',
@@ -132,7 +160,7 @@ export const corporatePlan = {
 /** Transparent terms shown as fine print under the plans. */
 export const planConditions: string[] = [
   'Cobertura sin recargo de domicilio dentro del perímetro urbano de Montería.',
-  'Estadía mínima de 3 meses para garantizar la puesta a punto inicial de los equipos.',
+  'Estadía mínima de 3 meses: el mantenimiento programado necesita un ciclo completo para mostrar resultados medibles.',
   'Los planes cubren mano de obra, diagnóstico, optimización y mantenimiento preventivo/correctivo de software. Si un equipo requiere cambio de piezas físicas (discos, fuentes, pantallas, tintas), se cotizan aparte con su descuento preferencial.',
 ];
 
