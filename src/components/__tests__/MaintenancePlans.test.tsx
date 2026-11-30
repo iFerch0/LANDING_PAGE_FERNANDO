@@ -120,7 +120,7 @@ describe('MaintenancePlans Component', () => {
   it('renders every transparency condition as fine print', () => {
     render(<MaintenancePlans />);
 
-    expect(planConditions).toHaveLength(5);
+    expect(planConditions).toHaveLength(7);
     planConditions.forEach((condition) => {
       expect(screen.getByText(condition)).toBeInTheDocument();
     });
@@ -162,5 +162,73 @@ describe('MaintenancePlans — backup add-on', () => {
 
     expect(screen.getByText(backupAddOn.label)).toBeInTheDocument();
     expect(screen.getByText(backupAddOn.text)).toBeInTheDocument();
+  });
+});
+
+describe('MaintenancePlans — contract alignment', () => {
+  /** Total monthly price of a plan for a given headcount, read from its coverage row. */
+  const totalAt = (plan: (typeof maintenancePlans)[number], headcount: number): number => {
+    const included = Number(plan.coverage.match(/(\d+)\s+equipos?/i)?.[1] ?? 1);
+    const extra = Number(plan.coverage.match(/\(\+\$([\d.]+)/)?.[1]?.replace(/\./g, '') ?? 0);
+    return toNumber(plan.price) + Math.max(0, headcount - included) * extra;
+  };
+
+  const findPlan = (id: string) => maintenancePlans.find((plan) => plan.id === id)!;
+
+  it('keeps the corporate floor above Oficina and below Comercio at the same headcount', () => {
+    const equipos = corporatePlan.minEquipos;
+    const corporativo = equipos * toNumber(corporatePlan.floorPerEquipo);
+
+    expect(totalAt(findPlan('oficina-consultorio'), equipos)).toBeLessThan(corporativo);
+    expect(corporativo).toBeLessThan(totalAt(findPlan('comercio-pyme'), equipos));
+    expect(corporatePlan.text).toContain(corporatePlan.floorPerEquipo);
+    expect(corporatePlan.text).toContain(`${equipos} o más equipos`);
+  });
+
+  it('publishes the value the contract already grants to Oficina and Comercio', () => {
+    const oficina = findPlan('oficina-consultorio');
+    const comercio = findPlan('comercio-pyme');
+
+    expect(
+      oficina.features.some(({ value }) => /20% de descuento en repuestos y reparaciones mayores/.test(value)),
+    ).toBe(true);
+    expect(
+      comercio.features.some(({ value }) => /hoja de vida e informe fotográfico/i.test(value)),
+    ).toBe(true);
+  });
+
+  it('states the response cut-off in the two plans bound to it', () => {
+    ['micro-negocio-pos', 'oficina-consultorio'].forEach((id) => {
+      const support = findPlan(id).features.find(({ label }) => label === 'Soporte técnico')!;
+      expect(support.value).toContain('3:00 p. m.');
+    });
+  });
+
+  it('caps the Gamer incident support the contract quantifies', () => {
+    const support = findPlan('gamer-home-office').features.find(
+      ({ label }) => label === 'Soporte técnico',
+    )!;
+    expect(support.value).toContain('2 asistencias');
+  });
+
+  it('discloses the charges and disclaimers the contract states', () => {
+    const joined = planConditions.join('\n');
+
+    expect(joined).toContain('$20.000');
+    expect(joined).toContain('$120.000');
+    expect(joined).toContain('$25.000 COP/equipo/mes');
+    expect(joined).toMatch(/sin respaldo previo/i);
+    expect(joined).toMatch(/preexistentes/i);
+  });
+
+  it('makes the month-one benefit exclusive to the quarterly prepayment', () => {
+    const joined = planConditions.join('\n');
+
+    expect(joined).toMatch(
+      /puesta a punto[\s\S]*?únicamente con pago trimestral anticipado/i,
+    );
+    expect(joined).toMatch(
+      /auditoría inicial de red[\s\S]*?únicamente con pago trimestral anticipado/i,
+    );
   });
 });
