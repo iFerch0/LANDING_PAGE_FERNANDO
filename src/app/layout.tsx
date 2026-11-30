@@ -41,6 +41,10 @@ export const metadata: Metadata = {
     'reparación pc montería',
     'servicio técnico montería',
     'mantenimiento computadores montería',
+    'planes mantenimiento computadores montería',
+    'soporte técnico empresas montería',
+    'mantenimiento preventivo pc oficinas córdoba',
+    'soporte técnico pymes montería',
     'soporte técnico computadores córdoba',
     'ingeniero sistemas montería',
     'reparación laptops montería',
@@ -71,9 +75,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Técnico Computadores Montería | Fernando',
+    title: 'Planes de Mantenimiento PC desde $49.900/mes | FerchoTécnico Montería',
     description:
-      'Servicio técnico PC en Montería. Reparación, mantenimiento, soporte. Diagnóstico gratuito +573008474121',
+      'Planes de mantenimiento preventivo mensual desde $49.900 COP/mes para hogares y empresas en Montería. Ensamble de PC Gamer y soporte técnico +573008474121',
     images: ['https://www.ferchotecnico.com/hero-poster.jpg'],
   },
   robots: {

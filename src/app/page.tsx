@@ -11,16 +11,16 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   // The layout's title template appends "| FerchoTécnico".
-  title: 'Técnico en Computadores Montería',
+  title: 'Planes de Mantenimiento PC desde $49.900/mes y Servicio Técnico en Montería',
   description:
-    'Fernando - Técnico especialista en computadores Montería. Reparación PC, soporte técnico, mantenimiento. Atención en taller Lun-Sáb. Diagnóstico gratuito.',
+    'Planes de mantenimiento preventivo mensual desde $49.900 COP/mes para gamers, oficinas y PyMEs en Montería. Auditoría inicial en sitio por $39.900 abonable al plan, ensamble de PC Gamer y reparación.',
   alternates: {
     canonical: 'https://www.ferchotecnico.com',
   },
   openGraph: {
-    title: 'Técnico en Computadores Montería | Fernando',
+    title: 'Planes de Mantenimiento PC desde $49.900/mes en Montería | FerchoTécnico',
     description:
-      'Servicio técnico computadores Montería. Reparación PC, soporte técnico, mantenimiento. Diagnóstico gratuito +573008474121',
+      'Mantenimiento preventivo mensual para computadores, oficinas y comercios en Montería desde $49.900 COP/mes. Ensamble de PC Gamer, soporte remoto y auditoría técnica inicial.',
     url: 'https://www.ferchotecnico.com',
     type: 'website',
   },
