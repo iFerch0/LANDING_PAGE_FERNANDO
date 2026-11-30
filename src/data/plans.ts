@@ -169,7 +169,7 @@ export const maintenancePlans: MaintenancePlan[] = [
       {
         label: 'Extras de valor',
         value:
-          'Soporte de impresoras POS, WiFi y red, hoja de vida e informe fotográfico en PDF por equipo y 20% de descuento en repuestos y reparaciones mayores',
+          'Soporte lógico de impresoras POS, WiFi y red, hoja de vida e informe fotográfico en PDF por equipo y 20% de descuento en repuestos y reparaciones mayores',
       },
     ],
     quarterly: {
@@ -226,7 +226,7 @@ export const planConditions: string[] = [
   'Horario de soporte: lunes a viernes de 8:00 a. m. a 6:00 p. m. y sábados de 8:00 a. m. a 12:00 m. Las solicitudes recibidas fuera de horario, domingos o festivos se atienden a partir del siguiente día hábil.',
   'Modalidad física: en el Plan Gamer & Home Office los mantenimientos se realizan en nuestro taller cada 4 meses; con pago mensual el primer servicio físico se habilita al cumplir el mes 3, y con pago trimestral anticipado o alistamiento de $50.000 se realiza de inmediato. En Micro-Negocio y Oficina el mantenimiento es trimestral en sitio y la puesta a punto del primer mes se incluye únicamente con pago trimestral anticipado o alistamiento de $45.000 por equipo. En Comercio la visita es mensual en sitio y la auditoría inicial de red se incluye únicamente con pago trimestral anticipado.',
   'Desplazamiento: las visitas incluidas no tienen recargo dentro del perímetro urbano de Montería. Fuera del perímetro (Garzones, El Sabanal, Mateo Gómez, Cereté y municipios aledaños) se cobran $20.000 por visita. En el Plan Gamer & Home Office la recogida y entrega del equipo a domicilio tiene un recargo de $20.000 ida y vuelta dentro de la ciudad.',
-  'Alcance remoto: el soporte remoto ilimitado cubre incidencias puntuales de hasta 30 minutos por sesión sobre los equipos registrados; en el Plan Gamer & Home Office incluye hasta 2 asistencias por incidencias al mes. No incluye formateos completos, migraciones, desinfección severa de ransomware ni compra de licencias de software.',
+  'Alcance remoto: el soporte remoto cubre incidencias puntuales de hasta 30 minutos por sesión sobre los equipos registrados; es ilimitado en Micro-Negocio, Oficina, Comercio y Corporativo, y en el Plan Gamer & Home Office incluye hasta 2 asistencias por incidencias al mes. No incluye formateos completos, migraciones, desinfección severa de ransomware ni compra de licencias de software.',
   'Repuestos y respaldos: las piezas físicas (SSD, RAM, fuentes, pantallas, tintas) se cotizan aparte con su descuento preferencial. Usted es responsable de conservar un respaldo de su información crítica; puede añadir el monitoreo de respaldo en la nube por +$25.000 COP/equipo/mes.',
   'Permanencia y reajuste: estadía mínima de 3 meses en los planes empresariales. Si cancela antes de cumplir el trimestre después de recibir una intervención física, deberá reliquidar la diferencia hasta la tarifa plena de $120.000 por equipo intervenido. Las tarifas se reajustan anualmente cada 1 de enero conforme al IPC o al incremento del salario mínimo en Colombia.',
   'Responsabilidad: el servicio no cubre la pérdida de información sin respaldo previo del cliente, ni daños ocasionados por fallas de hardware preexistentes, fluctuaciones de voltaje, líquidos, humedad, golpes o manipulación de terceros.',

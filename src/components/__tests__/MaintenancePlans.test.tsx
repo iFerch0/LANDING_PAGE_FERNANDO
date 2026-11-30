@@ -231,4 +231,19 @@ describe('MaintenancePlans — contract alignment', () => {
       /auditoría inicial de red[\s\S]*?únicamente con pago trimestral anticipado/i,
     );
   });
+
+  it('scopes the remote-incident support the contract limits per plan', () => {
+    const joined = planConditions.join('\n');
+
+    expect(joined).not.toMatch(/soporte remoto ilimitado/i);
+    expect(joined).toContain('es ilimitado en Micro-Negocio, Oficina, Comercio y Corporativo');
+  });
+
+  it('describes the Comercio printer support as logical, matching the hardware exclusion', () => {
+    const comercio = findPlan('comercio-pyme');
+
+    expect(
+      comercio.features.some(({ value }) => /Soporte lógico de impresoras/.test(value)),
+    ).toBe(true);
+  });
 });
