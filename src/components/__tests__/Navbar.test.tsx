@@ -16,6 +16,7 @@ describe('Navbar — Rendering', () => {
     expect(screen.getByRole('menuitem', { name: /Inicio/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Ensambles/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Servicios/ })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: /Planes/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Web/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Testimonios/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Sobre mí/ })).toBeInTheDocument();

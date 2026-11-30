@@ -2,6 +2,7 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import PcPortfolioSlider from '@/components/PcPortfolioSlider';
 import ServicesGrid from '@/components/ServicesGrid';
+import MaintenancePlans from '@/components/MaintenancePlans';
 import WebDevServices from '@/components/WebDevServices';
 import Testimonials from '@/components/Testimonials';
 import AboutFernando from '@/components/AboutFernando';
@@ -33,6 +34,7 @@ export default function HomePage() {
         <Hero />
         <PcPortfolioSlider />
         <ServicesGrid />
+        <MaintenancePlans />
         <WebDevServices />
         <Testimonials />
         <AboutFernando />
