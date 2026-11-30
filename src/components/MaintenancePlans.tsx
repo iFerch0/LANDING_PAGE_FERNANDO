@@ -129,13 +129,25 @@ const MaintenancePlans: React.FC = () => {
           </a>
         </div>
 
-        <ul className={styles.conditions} aria-label="Condiciones de los planes">
-          {planConditions.map((condition) => (
-            <li key={condition} className={styles.condition}>
-              {condition}
-            </li>
-          ))}
-        </ul>
+        {/* Fine print lives in a native disclosure: the two charges stay visible
+            in the summary, the rest opens without JavaScript or a focus trap. */}
+        <details className={styles.conditions}>
+          <summary className={styles.conditionsSummary}>
+            <span className={styles.conditionsLabel}>{PLANS_SECTION.conditionsTitle}</span>
+            <span className={styles.conditionsFacts}>{PLANS_SECTION.conditionsFacts}</span>
+            <span className={styles.conditionsHint}>
+              Ver los {planConditions.length} puntos
+            </span>
+          </summary>
+
+          <ul className={styles.conditionsList} aria-label="Condiciones de los planes">
+            {planConditions.map((condition) => (
+              <li key={condition} className={styles.condition}>
+                {condition}
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   );

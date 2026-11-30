@@ -117,13 +117,37 @@ describe('MaintenancePlans Component', () => {
     expect(cta).toHaveAttribute('href', getCorporatePlanWhatsAppUrl());
   });
 
-  it('renders every transparency condition as fine print', () => {
+  it('keeps every transparency condition inside the disclosure', () => {
     render(<MaintenancePlans />);
 
     expect(planConditions).toHaveLength(7);
     planConditions.forEach((condition) => {
       expect(screen.getByText(condition)).toBeInTheDocument();
     });
+  });
+
+  it('collapses the conditions behind a native disclosure', () => {
+    const { container } = render(<MaintenancePlans />);
+
+    const disclosure = container.querySelector('details');
+    expect(disclosure).not.toBeNull();
+    expect(disclosure).not.toHaveAttribute('open');
+  });
+
+  it('states the two penalty amounts in the summary, before the disclosure opens', () => {
+    render(<MaintenancePlans />);
+
+    const summary = screen.getByText(PLANS_SECTION.conditionsTitle).closest('summary');
+    expect(summary).not.toBeNull();
+
+    expect(summary).toHaveTextContent('$20.000');
+    expect(summary).toHaveTextContent('$120.000');
+    expect(summary).toHaveTextContent(`${planConditions.length} puntos`);
+
+    // The summary is a promise of what the open list holds.
+    const joined = planConditions.join('\n');
+    expect(joined).toContain('$20.000');
+    expect(joined).toContain('$120.000');
   });
 });
 
