@@ -1,5 +1,6 @@
 import React from 'react';
 import { CheckCircleIcon, WhatsAppIcon } from './Icons';
+import MaintenanceFaq from './MaintenanceFaq';
 import styles from './MaintenancePlans.module.css';
 import {
   PLANS_SECTION,
@@ -128,6 +129,8 @@ const MaintenancePlans: React.FC = () => {
             {corporatePlan.ctaLabel}
           </a>
         </div>
+
+        <MaintenanceFaq />
 
         {/* Fine print lives in a native disclosure: the two charges stay visible
             in the summary, the rest opens without JavaScript or a focus trap. */}

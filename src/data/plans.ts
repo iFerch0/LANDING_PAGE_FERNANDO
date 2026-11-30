@@ -32,6 +32,30 @@ export interface MaintenancePlan {
   whatsappMessage: string;
 }
 
+/**
+ * Numeric form of a formatted Colombian price, e.g. "$49.900" -> "49900".
+ * Structured data and metadata need the number, never the display string.
+ */
+export const copAmount = (formattedPrice: string): string => formattedPrice.replace(/[^\d]/g, '');
+
+/** One-off amounts quoted outside the plan cards, kept here so prose cannot drift. */
+export const FEES = {
+  /** Out-of-perimeter visit, and the Gamer pickup and delivery inside the city. */
+  travel: '$20.000',
+  /** Full physical-maintenance rate owed when a client churns before the quarter ends. */
+  reliquidation: '$120.000',
+  /** Immediate first-month setup for Micro-Negocio and Oficina. */
+  businessSetup: '$45.000',
+  /** Immediate first-month setup for Gamer & Home Office. */
+  gamerSetup: '$50.000',
+} as const;
+
+/** Cloud backup monitoring add-on, per equipment and month. */
+export const BACKUP_PRICE = '$25.000';
+
+/** Paid on-site diagnosis, credited back when the client activates a plan. */
+export const AUDIT_PRICE = '$39.900';
+
 export const PLANS_SECTION = {
   titleLead: 'Planes de Mantenimiento',
   titleAccent: 'Preventivo en Montería',
@@ -39,8 +63,7 @@ export const PLANS_SECTION = {
     'Evite que un computador lento o dañado detenga su trabajo o su negocio. Como Ingeniero de Sistemas, me encargo del cuidado continuo de sus equipos con mantenimiento preventivo programado, soporte técnico con tiempos de respuesta garantizados y reportes claros, por una tarifa mensual fija y sin sorpresas.',
   /** Summary of the collapsed fine print: the two charges a client notices too late. */
   conditionsTitle: 'Condiciones del servicio',
-  conditionsFacts:
-    'Visita fuera del perímetro $20.000 · Reliquidación de $120.000 por equipo si cancela antes del trimestre',
+  conditionsFacts: `Visita fuera del perímetro ${FEES.travel} · Reliquidación de ${FEES.reliquidation} por equipo si cancela antes del trimestre`,
 };
 
 export const maintenancePlans: MaintenancePlan[] = [
@@ -187,6 +210,17 @@ export const maintenancePlans: MaintenancePlan[] = [
   },
 ];
 
+/** Tiers ordered by monthly price, so copy and schema can quote the range. */
+const plansByPrice = [...maintenancePlans].sort(
+  (a, b) => Number(copAmount(a.price)) - Number(copAmount(b.price)),
+);
+
+/** Lowest published monthly tier. */
+export const cheapestPlan = plansByPrice[0];
+
+/** Highest published monthly tier. */
+export const priciestPlan = plansByPrice[plansByPrice.length - 1];
+
 /**
  * Paid on-site diagnosis, credited back when the client activates a plan.
  * The credit is the reason this banner sits above the grid: it converts the
@@ -194,17 +228,18 @@ export const maintenancePlans: MaintenancePlan[] = [
  */
 export const auditOffer = {
   label: 'Auditoría Técnica Inicial',
+  price: AUDIT_PRICE,
   title: '¿Aún no está seguro de qué plan necesita su negocio?',
-  text: 'Solicite una Auditoría Técnica Inicial en sitio por $39.900 COP: reviso el estado real de sus equipos, discos y red en Montería y le entrego un diagnóstico profesional. Si decide activar cualquiera de nuestros planes empresariales, abonamos esos $39.900 al 100% a su primera mensualidad.',
-  ctaLabel: 'Agendar Auditoría Abonable de $39.900',
-  whatsappMessage:
-    'Hola Fernando, me gustaría agendar la Auditoría Técnica Inicial ($39.900 abonables a un plan) para mi negocio en Montería.',
+  text: `Solicite una Auditoría Técnica Inicial en sitio por ${AUDIT_PRICE} COP: reviso el estado real de sus equipos, discos y red en Montería y le entrego un diagnóstico profesional. Si decide activar cualquiera de nuestros planes empresariales, abonamos esos ${AUDIT_PRICE} al 100% a su primera mensualidad.`,
+  ctaLabel: `Agendar Auditoría Abonable de ${AUDIT_PRICE}`,
+  whatsappMessage: `Hola Fernando, me gustaría agendar la Auditoría Técnica Inicial (${AUDIT_PRICE} abonables a un plan) para mi negocio en Montería.`,
 };
 
 /** Optional recurring add-on, offered on every plan. */
 export const backupAddOn = {
   label: 'Add-on en todos los planes',
-  text: 'Monitoreo de Respaldo Automático en la Nube por +$25.000 COP/mes por equipo: configuración y verificación semanal de la copia automática y cifrada de sus carpetas críticas (contabilidad, historias clínicas, documentos) hacia Google Drive, OneDrive o disco externo.',
+  price: BACKUP_PRICE,
+  text: `Monitoreo de Respaldo Automático en la Nube por +${BACKUP_PRICE} COP/mes por equipo: configuración y verificación semanal de la copia automática y cifrada de sus carpetas críticas (contabilidad, historias clínicas, documentos) hacia Google Drive, OneDrive o disco externo.`,
 };
 
 /**
@@ -228,11 +263,11 @@ export const corporatePlan = {
 /** Transparent terms shown as fine print under the plans. */
 export const planConditions: string[] = [
   'Horario de soporte: lunes a viernes de 8:00 a. m. a 6:00 p. m. y sábados de 8:00 a. m. a 12:00 m. Las solicitudes recibidas fuera de horario, domingos o festivos se atienden a partir del siguiente día hábil.',
-  'Modalidad y adelantos: en Gamer el primer físico llega al mes 3 con pago mensual, o de inmediato con trimestral anticipado o alistamiento de $50.000. En Micro-Negocio y Oficina la puesta a punto del mes 1 se incluye únicamente con pago trimestral anticipado o alistamiento de $45.000 por equipo. En Comercio, la auditoría inicial de red se incluye únicamente con pago trimestral anticipado.',
-  'Desplazamiento: las visitas incluidas no tienen recargo dentro del perímetro urbano de Montería. Fuera del perímetro (Garzones, El Sabanal, Mateo Gómez, Cereté y municipios aledaños) se cobran $20.000 por visita. En el Plan Gamer & Home Office la recogida y entrega del equipo a domicilio tiene un recargo de $20.000 ida y vuelta dentro de la ciudad.',
+  `Modalidad y adelantos: en Gamer el primer físico llega al mes 3 con pago mensual, o de inmediato con trimestral anticipado o alistamiento de ${FEES.gamerSetup}. En Micro-Negocio y Oficina la puesta a punto del mes 1 se incluye únicamente con pago trimestral anticipado o alistamiento de ${FEES.businessSetup} por equipo. En Comercio, la auditoría inicial de red se incluye únicamente con pago trimestral anticipado.`,
+  `Desplazamiento: las visitas incluidas no tienen recargo dentro del perímetro urbano de Montería. Fuera del perímetro (Garzones, El Sabanal, Mateo Gómez, Cereté y municipios aledaños) se cobran ${FEES.travel} por visita. En el Plan Gamer & Home Office la recogida y entrega del equipo a domicilio tiene un recargo de ${FEES.travel} ida y vuelta dentro de la ciudad.`,
   'Alcance remoto: el soporte remoto cubre incidencias puntuales de hasta 30 minutos por sesión sobre los equipos registrados; es ilimitado en Micro-Negocio, Oficina, Comercio y Corporativo, y en el Plan Gamer & Home Office incluye hasta 2 asistencias por incidencias al mes. No incluye formateos completos, migraciones, desinfección severa de ransomware ni compra de licencias de software.',
-  'Repuestos y respaldos: las piezas físicas (SSD, RAM, fuentes, pantallas, tintas) se cotizan aparte con su descuento preferencial. Usted es responsable de conservar un respaldo de su información crítica; puede añadir el monitoreo de respaldo en la nube por +$25.000 COP/equipo/mes.',
-  'Permanencia y reajuste: estadía mínima de 3 meses en los planes empresariales. Si cancela antes de cumplir el trimestre después de recibir una intervención física, deberá reliquidar la diferencia hasta la tarifa plena de $120.000 por equipo intervenido. Las tarifas se reajustan anualmente cada 1 de enero conforme al IPC o al incremento del salario mínimo en Colombia.',
+  `Repuestos y respaldos: las piezas físicas (SSD, RAM, fuentes, pantallas, tintas) se cotizan aparte con su descuento preferencial. Usted es responsable de conservar un respaldo de su información crítica; puede añadir el monitoreo de respaldo en la nube por +${BACKUP_PRICE} COP/equipo/mes.`,
+  `Permanencia y reajuste: estadía mínima de 3 meses en los planes empresariales. Si cancela antes de cumplir el trimestre después de recibir una intervención física, deberá reliquidar la diferencia hasta la tarifa plena de ${FEES.reliquidation} por equipo intervenido. Las tarifas se reajustan anualmente cada 1 de enero conforme al IPC o al incremento del salario mínimo en Colombia.`,
   'Responsabilidad: el servicio no cubre la pérdida de información sin respaldo previo del cliente, ni daños ocasionados por fallas de hardware preexistentes, fluctuaciones de voltaje, líquidos, humedad, golpes o manipulación de terceros.',
 ];
 

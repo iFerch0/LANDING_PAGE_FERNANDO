@@ -1,6 +1,14 @@
 import React from 'react';
 import { CONTACT, SITE_URL } from '@/data/contact';
 import { SOCIAL_PROFILES } from '@/components/OrganizationSchema';
+import {
+  auditOffer,
+  backupAddOn,
+  cheapestPlan,
+  copAmount,
+  corporatePlan,
+  maintenancePlans,
+} from '@/data/plans';
 
 interface PricedServiceOffer {
   name: string;
@@ -10,53 +18,67 @@ interface PricedServiceOffer {
   unitCode?: 'MON';
 }
 
+/** Reads a published plan by id, so a rename breaks the build instead of the copy. */
+const planById = (id: string) => {
+  const plan = maintenancePlans.find((candidate) => candidate.id === id);
+  if (!plan) {
+    throw new Error(`Unknown plan id in structured data: ${id}`);
+  }
+  return plan;
+};
+
+/** Lower-cases the first letter so coverage reads as part of a sentence. */
+const lowerFirst = (value: string): string => value.charAt(0).toLowerCase() + value.slice(1);
+
+const gamer = planById('gamer-home-office');
+const micro = planById('micro-negocio-pos');
+const oficina = planById('oficina-consultorio');
+const comercio = planById('comercio-pyme');
+
+/**
+ * Every amount here is read from `plans.ts`. The schema cannot advertise a
+ * price the page does not, because there is only one price to read.
+ */
 const PRICED_PLAN_OFFERS: PricedServiceOffer[] = [
   {
-    name: 'Plan Gamer & Home Office — Mantenimiento Mensual de PC en Montería',
-    description:
-      'El Plan Gamer & Home Office cuesta $49.900 COP al mes (o $139.900 COP el trimestre anticipado), cubre 1 equipo (PC Gamer, escritorio o portátil) con mantenimiento remoto mensual, limpieza física cada 4 meses en taller y hasta 2 asistencias remotas al mes en Montería.',
-    price: '49900',
+    name: `Plan ${gamer.name} — Mantenimiento Mensual de PC en Montería`,
+    description: `El Plan ${gamer.name} cuesta ${gamer.price} COP al mes (o ${gamer.quarterly.price} COP el trimestre anticipado) y cubre ${lowerFirst(gamer.coverage)} con mantenimiento remoto mensual, limpieza física cada 4 meses en taller y hasta 2 asistencias remotas al mes en Montería.`,
+    price: copAmount(gamer.price),
     unitCode: 'MON',
   },
   {
-    name: 'Plan Micro-Negocio & POS — Mantenimiento Mensual en Montería',
-    description:
-      'El Plan Micro-Negocio & POS cuesta $89.900 COP al mes (o $249.000 COP el trimestre anticipado), cubre 1 equipo o caja POS más 1 impresora en Montería con mantenimiento remoto mensual, visita física trimestral en sitio y soporte remoto ilimitado.',
-    price: '89900',
+    name: `Plan ${micro.name} — Mantenimiento Mensual en Montería`,
+    description: `El Plan ${micro.name} cuesta ${micro.price} COP al mes (o ${micro.quarterly.price} COP el trimestre anticipado) y cubre ${lowerFirst(micro.coverage)} en Montería, con mantenimiento remoto mensual, visita física trimestral en sitio y soporte remoto ilimitado.`,
+    price: copAmount(micro.price),
     unitCode: 'MON',
   },
   {
-    name: 'Plan Oficina & Consultorio — Mantenimiento Mensual en Montería',
-    description:
-      'El Plan Oficina & Consultorio cuesta $149.000 COP al mes (o $420.000 COP el trimestre anticipado), cubre hasta 3 equipos en Montería con mantenimiento remoto mensual, visita física trimestral en sitio, soporte remoto ilimitado y 20% de descuento en repuestos.',
-    price: '149000',
+    name: `Plan ${oficina.name} — Mantenimiento Mensual en Montería`,
+    description: `El Plan ${oficina.name} cuesta ${oficina.price} COP al mes (o ${oficina.quarterly.price} COP el trimestre anticipado) y cubre ${lowerFirst(oficina.coverage)} en Montería, con mantenimiento remoto mensual, visita física trimestral en sitio, soporte remoto ilimitado y 20% de descuento en repuestos.`,
+    price: copAmount(oficina.price),
     unitCode: 'MON',
   },
   {
-    name: 'Plan Comercio & PyME — Mantenimiento Mensual de Equipos y Red en Montería',
-    description:
-      'El Plan Comercio & PyME cuesta $299.000 COP al mes (o $849.000 COP el trimestre anticipado), cubre hasta 5 equipos más red e impresoras POS en Montería con visita presencial mensual, soporte remoto ilimitado y prioridad menor a 4 horas en fallas críticas.',
-    price: '299000',
+    name: `Plan ${comercio.name} — Mantenimiento Mensual de Equipos y Red en Montería`,
+    description: `El Plan ${comercio.name} cuesta ${comercio.price} COP al mes (o ${comercio.quarterly.price} COP el trimestre anticipado) y cubre ${lowerFirst(comercio.coverage)} en Montería, con visita presencial mensual, soporte remoto ilimitado y prioridad menor a 4 horas en fallas críticas.`,
+    price: copAmount(comercio.price),
     unitCode: 'MON',
   },
   {
     name: 'Plan Corporativo a Medida — Soporte Técnico para Empresas y Colegios en Montería',
-    description:
-      'Plan Corporativo de mantenimiento preventivo y soporte técnico para empresas o colegios con 6 o más equipos en Montería, desde $55.000 COP por equipo al mes.',
-    minPrice: '55000',
+    description: `Plan Corporativo de mantenimiento preventivo y soporte técnico para empresas o colegios con ${corporatePlan.minEquipos} o más equipos en Montería, desde ${corporatePlan.floorPerEquipo} COP por equipo al mes.`,
+    minPrice: copAmount(corporatePlan.floorPerEquipo),
     unitCode: 'MON',
   },
   {
     name: 'Auditoría Técnica Inicial en Sitio (Abonable a Plan)',
-    description:
-      'Auditoría Técnica Inicial en sitio en Montería por $39.900 COP para diagnosticar equipos, discos y red. Abonable al 100% a la primera mensualidad al activar cualquier plan empresarial.',
-    price: '39900',
+    description: auditOffer.text,
+    price: copAmount(auditOffer.price),
   },
   {
     name: 'Monitoreo de Respaldo Automático en la Nube (Add-on)',
-    description:
-      'Add-on opcional por $25.000 COP al mes por equipo para configurar y verificar semanalmente copias automáticas y cifradas hacia Google Drive, OneDrive o disco externo.',
-    price: '25000',
+    description: backupAddOn.text,
+    price: copAmount(backupAddOn.price),
     unitCode: 'MON',
   },
 ];
@@ -97,8 +119,7 @@ export default function LocalBusinessSchema() {
     },
     name: 'Fernando Rhenals - Ensamble de PC Gamer & Servicio Técnico',
     alternateName: 'Fernando - Armado y Reparación de Computadores Montería',
-    description:
-      'Ingeniero de Sistemas especialista en planes de mantenimiento preventivo mensual desde $49.900 COP, ensamble de PC Gamer, Workstations de alto rendimiento y servicio técnico especializado en Montería, Córdoba.',
+    description: `Ingeniero de Sistemas especialista en planes de mantenimiento preventivo mensual desde ${cheapestPlan.price} COP, ensamble de PC Gamer, Workstations de alto rendimiento y servicio técnico especializado en Montería, Córdoba.`,
     url: SITE_URL,
     hasMap: 'https://share.google/MTkICNETWOdxkKq9o',
     image: `${SITE_URL}/hero-poster.jpg`,

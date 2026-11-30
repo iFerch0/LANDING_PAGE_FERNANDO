@@ -75,9 +75,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Planes de Mantenimiento PC desde $49.900/mes | FerchoTécnico Montería',
+    title: 'Planes de Mantenimiento PC desde $49.900/mes en Montería',
     description:
-      'Planes de mantenimiento preventivo mensual desde $49.900 COP/mes para hogares y empresas en Montería. Ensamble de PC Gamer y soporte técnico +573008474121',
+      'Mantenimiento preventivo mensual para computadores en Montería desde $49.900 COP/mes. Cuatro planes, auditoría en sitio y soporte remoto.',
     images: ['https://www.ferchotecnico.com/hero-poster.jpg'],
   },
   robots: {
