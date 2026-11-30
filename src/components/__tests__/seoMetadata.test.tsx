@@ -16,6 +16,7 @@ import {
   copAmount,
   corporatePlan,
   maintenancePlans,
+  planConditions,
   priciestPlan,
 } from '@/data/plans';
 import { SITE_URL } from '@/data/contact';
@@ -106,6 +107,18 @@ describe('SEO schemas and metadata', () => {
     expect(description).toContain(cheapestPlan.price);
     expect(description.length).toBeLessThanOrEqual(160);
     expect(description).not.toMatch(/diagnóstico gratuito/i);
+  });
+
+  it('publishes the Saturday closing time the service conditions promise', () => {
+    const { data } = getOffers();
+    const hours = data.openingHoursSpecification as { opens: string; closes: string }[];
+
+    expect(hours).toHaveLength(2);
+    expect(hours[0]).toMatchObject({ opens: '08:00', closes: '18:00' });
+    expect(hours[1]).toMatchObject({ opens: '08:00', closes: '12:00' });
+
+    // Contract clause 2.1 closes Saturday at noon, and the fine print quotes it.
+    expect(planConditions[0]).toContain('sábados de 8:00 a. m. a 12:00 m.');
   });
 
   it('keeps Next.js static assets, images, and fonts crawlable in robots.txt', () => {

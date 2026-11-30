@@ -131,7 +131,7 @@ export default function RootLayout({
         <meta property="business:contact_data:phone_number" content={CONTACT.phone} />
         <meta name="rating" content="5.0" />
         <meta name="price-range" content="$" />
-        <meta name="availability" content="Lun-Vie 8AM-6PM, Sáb 8AM-2PM" />
+        <meta name="availability" content="Lun-Vie 8AM-6PM, Sáb 8AM-12M" />
         <meta name="service-area" content="Montería, Córdoba, Colombia" />
 
         {/* Forced OpenGraph meta to fix rigid SEO auditors */}

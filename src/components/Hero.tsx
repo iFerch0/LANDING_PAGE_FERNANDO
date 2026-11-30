@@ -67,7 +67,7 @@ const Hero: React.FC = () => {
               <a href={`tel:${CONTACT.phone}`} className={`${styles.cta} ${styles.ctaSecondary}`}>
                 <PhoneIcon className={styles.ctaIcon} />
                 Llamar Ahora
-                <span className={styles.ctaSub}>Lun–Vie 8AM–6PM</span>
+                <span className={styles.ctaSub}>Lun-Vie 8AM-6PM · Sáb 8AM-12M</span>
               </a>
             </div>
           </div>
