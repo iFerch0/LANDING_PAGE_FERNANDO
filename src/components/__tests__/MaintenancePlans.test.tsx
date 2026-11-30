@@ -2,13 +2,14 @@ import { render, screen, within } from '@testing-library/react';
 import MaintenancePlans from '../MaintenancePlans';
 import {
   PLANS_SECTION,
+  auditOffer,
+  backupAddOn,
   corporatePlan,
+  getAuditWhatsAppUrl,
   getCorporatePlanWhatsAppUrl,
   getPlanWhatsAppUrl,
-  getQuarterlyHookWhatsAppUrl,
   maintenancePlans,
   planConditions,
-  quarterlyHook,
 } from '@/data/plans';
 
 const cardFor = (name: string): HTMLElement => {
@@ -79,6 +80,17 @@ describe('MaintenancePlans Component', () => {
       });
   });
 
+  it('shows the quarterly prepayment option inside every plan card', () => {
+    render(<MaintenancePlans />);
+
+    maintenancePlans.forEach((plan) => {
+      const card = within(cardFor(plan.name));
+      expect(card.getByText(plan.quarterly.price)).toBeInTheDocument();
+      expect(card.getByText(`Ahorre ${plan.quarterly.saving}`)).toBeInTheDocument();
+      expect(card.getByText(plan.quarterly.bonus)).toBeInTheDocument();
+    });
+  });
+
   it('opens WhatsApp with the plan-specific message on every CTA', () => {
     const { container } = render(<MaintenancePlans />);
 
@@ -91,7 +103,7 @@ describe('MaintenancePlans Component', () => {
       expect(cta.getAttribute('rel')).toMatch(/noopener/);
     });
 
-    // One CTA per plan, plus the quarterly hook and the corporate one.
+    // One CTA per plan, plus the audit banner and the corporate one.
     const whatsappLinks = container.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]');
     expect(whatsappLinks).toHaveLength(maintenancePlans.length + 2);
   });
@@ -108,42 +120,47 @@ describe('MaintenancePlans Component', () => {
   it('renders every transparency condition as fine print', () => {
     render(<MaintenancePlans />);
 
+    expect(planConditions).toHaveLength(5);
     planConditions.forEach((condition) => {
       expect(screen.getByText(condition)).toBeInTheDocument();
     });
   });
 });
 
-describe('MaintenancePlans — quarterly prepayment hook', () => {
-  it('renders the hook with its price, the regular quarter price and the saving', () => {
+describe('MaintenancePlans — pricing arithmetic', () => {
+  it('keeps every quarterly price consistent with three monthly payments', () => {
+    maintenancePlans.forEach((plan) => {
+      const regularQuarter = toNumber(plan.price) * 3;
+      const prepaidQuarter = toNumber(plan.quarterly.price);
+
+      expect(prepaidQuarter).toBeLessThan(regularQuarter);
+      expect(toNumber(plan.quarterly.saving)).toBe(regularQuarter - prepaidQuarter);
+    });
+  });
+});
+
+describe('MaintenancePlans — paid audit offer', () => {
+  it('renders the audit banner copy', () => {
     render(<MaintenancePlans />);
 
-    expect(screen.getByText(quarterlyHook.planName)).toBeInTheDocument();
-    expect(screen.getByText(quarterlyHook.price)).toBeInTheDocument();
-    expect(screen.getByText(quarterlyHook.compareAt)).toBeInTheDocument();
-    expect(screen.getByText(`Ahorre ${quarterlyHook.saving}`)).toBeInTheDocument();
-    expect(screen.getByText(quarterlyHook.note)).toBeInTheDocument();
+    expect(screen.getByText(auditOffer.title)).toBeInTheDocument();
+    expect(screen.getByText(auditOffer.text)).toBeInTheDocument();
   });
 
-  it('opens WhatsApp with the hook-specific message', () => {
+  it('opens WhatsApp with the audit request message', () => {
     render(<MaintenancePlans />);
 
-    const cta = screen.getByRole('link', { name: byLabel(quarterlyHook.ctaLabel) });
-    expect(cta).toHaveAttribute('href', getQuarterlyHookWhatsAppUrl());
+    const cta = screen.getByRole('link', { name: byLabel(auditOffer.ctaLabel) });
+    expect(cta).toHaveAttribute('href', getAuditWhatsAppUrl());
     expect(cta).toHaveAttribute('target', '_blank');
   });
+});
 
-  it('keeps the hook arithmetic consistent with the Oficina monthly price', () => {
-    const plan = maintenancePlans.find((candidate) => candidate.id === quarterlyHook.planId);
-    expect(plan).toBeDefined();
+describe('MaintenancePlans — backup add-on', () => {
+  it('advertises the recurring backup add-on across the plans', () => {
+    render(<MaintenancePlans />);
 
-    const monthly = toNumber(plan!.price);
-    const regularQuarter = monthly * 3;
-    const prepaidQuarter = toNumber(quarterlyHook.price);
-
-    expect(toNumber(quarterlyHook.compareAt)).toBe(regularQuarter);
-    expect(prepaidQuarter).toBeLessThan(regularQuarter);
-    expect(toNumber(quarterlyHook.saving)).toBe(regularQuarter - prepaidQuarter);
-    expect(toNumber(quarterlyHook.monthlyEquivalent)).toBe(prepaidQuarter / 3);
+    expect(screen.getByText(backupAddOn.label)).toBeInTheDocument();
+    expect(screen.getByText(backupAddOn.text)).toBeInTheDocument();
   });
 });

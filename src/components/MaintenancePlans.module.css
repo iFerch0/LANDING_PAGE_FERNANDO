@@ -63,10 +63,10 @@
 /* ── Cards ── */
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
   align-items: stretch;
-  margin-bottom: var(--space-12);
+  margin-bottom: var(--space-8);
 }
 
 .card {
@@ -355,26 +355,17 @@
   background: var(--color-accent);
 }
 
-/* ── Quarterly prepayment hook ── */
-.hook {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
-  align-items: center;
-  gap: var(--space-6);
-  padding: var(--space-6) var(--space-8);
-  margin-bottom: var(--space-8);
-  background: var(--color-surface-raised);
-  border: 1px solid rgba(var(--color-accent-rgb), 0.45);
-  border-left: 3px solid var(--color-accent);
-}
-
-.hookMain {
+/* ── Quarterly prepayment option inside each card ── */
+.quarterly {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-accent-subtle);
+  border-left: 2px solid var(--color-accent);
 }
 
-.hookLabel {
+.quarterlyLabel {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: var(--weight-medium);
@@ -383,50 +374,25 @@
   color: var(--color-accent);
 }
 
-.hookTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text);
-  line-height: 1.2;
-}
-
-.hookPrice {
+.quarterlyPrice {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: var(--space-2);
   margin: 0;
 }
 
-.hookPriceValue {
+.quarterlyValue {
   font-family: var(--font-display);
-  font-size: var(--text-3xl);
+  font-size: var(--text-lg);
   font-weight: var(--weight-bold);
   color: var(--color-text);
-  letter-spacing: var(--tracking-tighter);
-  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.1;
 }
 
-.hookCompareAt {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text-tertiary);
-}
-
-.hookCompareAt s {
-  text-decoration-thickness: 1px;
-}
-
-.hookBody {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.hookSaving {
-  align-self: flex-start;
-  padding: var(--space-1) var(--space-2);
+.quarterlySaving {
+  padding: 2px var(--space-2);
   background: var(--color-accent);
   color: var(--color-text-inverse);
   font-family: var(--font-mono);
@@ -436,17 +402,63 @@
   letter-spacing: var(--tracking-wide);
 }
 
-.hookNote {
+.quarterlyBonus {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--text-xs);
   color: var(--color-text-secondary);
+  line-height: var(--leading-normal);
+}
+
+/* ── Paid audit banner ── */
+.audit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-8);
+  margin-bottom: var(--space-8);
+  background: var(--color-surface-raised);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.45);
+  border-left: 3px solid var(--color-accent);
+}
+
+.auditMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.auditLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-accent);
+}
+
+.auditTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.auditText {
+  margin: 0;
+  max-width: 720px;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
   line-height: var(--leading-relaxed);
 }
 
-.hookCta,
-.hookCta:link,
-.hookCta:visited {
+.auditCta,
+.auditCta:link,
+.auditCta:visited {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -461,30 +473,66 @@
   transition: background var(--duration-fast) var(--ease-standard);
 }
 
-.hookCta:hover {
+.auditCta:hover {
   background: var(--color-accent-hover);
   color: var(--color-text-inverse);
 }
 
-.hookCta svg {
+.auditCta svg {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
 }
 
-.hookCta:focus-visible {
+.auditCta:focus-visible {
   outline: var(--focus-outline);
   outline-offset: 2px;
 }
 
+/* ── Backup add-on strip ── */
+.addOn {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-success);
+}
+
+.addOnLabel {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-success);
+}
+
+.addOnText {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
 /* ── Responsive ── */
+@media (max-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
 @media (max-width: 1024px) {
   .grid {
-    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
   }
 
-  .hook {
+  .audit {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
@@ -507,12 +555,22 @@
     padding: 0 var(--space-5);
   }
 
-  .hook {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audit {
     padding: var(--space-5);
   }
 
-  .hookCta {
+  .auditCta {
     justify-content: center;
+  }
+
+  .addOn {
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
   }
 
   .header {

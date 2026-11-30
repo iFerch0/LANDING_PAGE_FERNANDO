@@ -3,13 +3,14 @@ import { CheckCircleIcon, WhatsAppIcon } from './Icons';
 import styles from './MaintenancePlans.module.css';
 import {
   PLANS_SECTION,
+  auditOffer,
+  backupAddOn,
   corporatePlan,
+  getAuditWhatsAppUrl,
   getCorporatePlanWhatsAppUrl,
   getPlanWhatsAppUrl,
-  getQuarterlyHookWhatsAppUrl,
   maintenancePlans,
   planConditions,
-  quarterlyHook,
 } from '@/data/plans';
 
 const MaintenancePlans: React.FC = () => {
@@ -28,32 +29,22 @@ const MaintenancePlans: React.FC = () => {
           </div>
         </div>
 
-        {/* Quarterly prepayment hook — scoped to the Oficina plan */}
-        <aside className={styles.hook} data-reveal="up" aria-label="Oferta de trimestre anticipado">
-          <div className={styles.hookMain}>
-            <span className={styles.hookLabel}>{quarterlyHook.label}</span>
-            <p className={styles.hookTitle}>{quarterlyHook.planName}</p>
-            <p className={styles.hookPrice}>
-              <span className={styles.hookPriceValue}>{quarterlyHook.price}</span>
-              <span className={styles.hookCompareAt}>
-                en vez de <s>{quarterlyHook.compareAt}</s>
-              </span>
-            </p>
-          </div>
-
-          <div className={styles.hookBody}>
-            <span className={styles.hookSaving}>Ahorre {quarterlyHook.saving}</span>
-            <p className={styles.hookNote}>{quarterlyHook.note}</p>
+        {/* Paid on-site audit — credited when the visitor activates a plan */}
+        <aside className={styles.audit} data-reveal="up" aria-label="Auditoría técnica inicial">
+          <div className={styles.auditMain}>
+            <span className={styles.auditLabel}>{auditOffer.label}</span>
+            <p className={styles.auditTitle}>{auditOffer.title}</p>
+            <p className={styles.auditText}>{auditOffer.text}</p>
           </div>
 
           <a
-            href={getQuarterlyHookWhatsAppUrl()}
+            href={getAuditWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.hookCta}
+            className={styles.auditCta}
           >
             <WhatsAppIcon size={16} />
-            {quarterlyHook.ctaLabel}
+            {auditOffer.ctaLabel}
           </a>
         </aside>
 
@@ -82,6 +73,17 @@ const MaintenancePlans: React.FC = () => {
                 {plan.idealFor}
               </p>
 
+              <div className={styles.quarterly}>
+                <span className={styles.quarterlyLabel}>Trimestre anticipado</span>
+                <p className={styles.quarterlyPrice}>
+                  <span className={styles.quarterlyValue}>{plan.quarterly.price}</span>
+                  <span className={styles.quarterlySaving}>
+                    Ahorre {plan.quarterly.saving}
+                  </span>
+                </p>
+                <p className={styles.quarterlyBonus}>{plan.quarterly.bonus}</p>
+              </div>
+
               <dl className={styles.features}>
                 {plan.features.map((feature) => (
                   <div key={feature.label} className={styles.feature}>
@@ -105,6 +107,12 @@ const MaintenancePlans: React.FC = () => {
               </a>
             </article>
           ))}
+        </div>
+
+        {/* Optional recurring add-on, offered on every plan */}
+        <div className={styles.addOn} data-reveal="up">
+          <span className={styles.addOnLabel}>{backupAddOn.label}</span>
+          <p className={styles.addOnText}>{backupAddOn.text}</p>
         </div>
 
         {/* Corporate plan for businesses above the standard coverage */}
