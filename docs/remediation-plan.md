@@ -33,6 +33,12 @@ numbers shift as you go.
 Executed on branch `chore/remediation-plan`, work-unit commits, all gates green at
 every step (`tsc`, `eslint`, `jest`, `next build`).
 
+> **Closure note (2026-12-01)**: R12 and R21 are now closed too, and R3 stands
+> resolved (user chose deletion without tags). Gates re-verified on `main`:
+> `pnpm exec tsc --noEmit` 0, `pnpm lint` 0, `pnpm test` 134 tests / 16 suites,
+> `pnpm build` 0. The individual per-service pages discussed on 2026-11-30 were
+> discarded by the user, so the site stays a single-route landing page.
+
 | Item | Status | Notes |
 | --- | --- | --- |
 | R1 assets | ✅ Closed | `public/` 183.2 → **19.2 MB**. 54 JPEGs + 6 WebPs recompressed, 4 MP4s → 4.5 MB with `.poster.jpg` frames, preloaded logo 760 → 203 KB, 3 photographic PNGs → WebP with `portfolio.ts` path edits, iOS icon quantized. See the R1 section for the two framing corrections. |
@@ -46,12 +52,13 @@ every step (`tsc`, `eslint`, `jest`, `next build`).
 | R9 phone validation | ✅ Closed | Digits counted, 10 national or 12 with `57`; punctuation-only input rejected. |
 | R10 stale blur errors | ✅ Closed | `handleBlur` always writes the validation result. |
 | R11 GA double config | ✅ Closed | Single `gtag('config')`. |
-| R12 `.env.example` | ⛔ Blocked by permissions | Writing any `.env*` file is denied to the agent by a permission rule. Content to create manually is in the final report. README tables already corrected to Optional. |
+| R12 `.env.example` | ✅ Closed | The file is at the repo root with the optional GA variable documented and left empty (134 bytes). `GoogleAnalytics` returns `null` for a falsy value, and both README tables say Optional. |
 | R13 remote patterns | ✅ Closed | Code audit found zero remote image references, so the whole `remotePatterns` array was removed. |
 | R14 image cache TTL | ✅ Closed | `minimumCacheTTL: 31536000`. |
 | R15 dev origins | ✅ Closed | Driven by `DEV_ALLOWED_ORIGINS` instead of a hardcoded LAN IP. |
 | R16 optimizePackageImports | ✅ Closed | Removed; `web-vitals` is not a barrel package. |
 | R17-R20 docs | ✅ Closed | Next 16, pnpm everywhere, coverage corrected to the real 60%, snapshots deleted and replaced with behavioral assertions. |
+| R21 install/lockfile | ✅ Closed | `pnpm install --frozen-lockfile` exits 0 against the committed `pnpm-lock.yaml` and does not rewrite it; the only output is the expected ignored-build-scripts warning (`sharp`, `unrs-resolver`). |
 | R22 title template | ✅ Closed | Layout template + shortened page title. |
 
 Not verified by automation: VoiceOver/NVDA pass over the modal (R5 tests cover the
@@ -369,7 +376,7 @@ Two details that matter:
 
 ---
 
-## R3. Branch topology — **BLOCKED, needs a decision**
+## R3. Branch topology — **RESOLVED** (deletion without tags)
 
 **Severity**: P0 — the proposed cleanup would permanently discard 17 commits,
 including a security fix and an entire product line.
@@ -835,6 +842,10 @@ gtag('config', '${GA_MEASUREMENT_ID}', {
 
 **Severity**: P2 — onboarding breaks on the first instruction.
 
+> **Status (2026-12-01)**: closed. The user pasted the **Fix** content into
+> `.env.example` (3 lines, 134 bytes, value left empty). The agent cannot write `.env*`
+> files, which is why the file was created by hand.
+
 **Evidence**
 
 - `README.md:36-46` and `README.md:170-174` instruct `cp .env.example .env.local` and
@@ -1141,16 +1152,18 @@ Group the work so each phase ends with a green gate.
 | **6. Docs** | R17, R18, R19, R20, R22 | docs match config |
 | **7. Branches** | R3 | decision recorded, tags pushed |
 
-R3 is deliberately last and deliberately blocked: it is the only item in this plan
-that can destroy work that cannot be recovered.
+R3 was deliberately last because it is the only item in this plan that can destroy
+work that cannot be recovered. The user accepted that risk and chose deletion without
+tags; 6 remote branches were removed and only `main` remains.
 
 ---
 
 # Definition of done
 
 - [x] `pnpm install`, `pnpm lint`, `pnpm exec tsc --noEmit`,
-      `pnpm test -- --ci`, `pnpm build` — all exit 0 (last verified at 102 tests,
-      13 suites, lint 0, build 0)
+      `pnpm test -- --ci`, `pnpm build` — all exit 0 (last verified 2026-12-01 at
+      134 tests, 16 suites, lint 0, tsc 0, build 0)
+- [x] `.env.example` documents `NEXT_PUBLIC_GA_MEASUREMENT_ID` as optional and empty
 - [~] `public/` at **19.2 MB**, not the original 15 MB target. The ~4 MB gap is
       rarely-served icon packs and the largest video clip (2.5 MB), which only
       loads when its build is selected. Every asset above 500 KB is either a
