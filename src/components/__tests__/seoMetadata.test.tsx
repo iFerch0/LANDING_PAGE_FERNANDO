@@ -135,10 +135,13 @@ describe('SEO schemas and metadata', () => {
 });
 
 describe('FAQ page and AI surface', () => {
-  it('renders every question and answer the FAQPage schema publishes', () => {
+  it('renders every question and answer inside a collapsed native disclosure', () => {
     const { container } = render(<MaintenanceFaq />);
     const data = parseJsonLd(container);
+    const details = container.querySelector('details');
 
+    expect(details).not.toBeNull();
+    expect(details).not.toHaveAttribute('open');
     expect(data['@type']).toBe('FAQPage');
     expect(data.mainEntity).toHaveLength(maintenanceFaq.length);
 
