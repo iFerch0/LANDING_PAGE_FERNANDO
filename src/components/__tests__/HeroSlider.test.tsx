@@ -2,6 +2,9 @@ import { render, screen, fireEvent, act } from '@testing-library/react';
 import HeroSliderStatic from '../HeroSliderStatic';
 import { HERO_SLIDES } from '../../data/heroSlides';
 
+const counterText = () => document.querySelector('.counterCurrent')?.textContent;
+const carousel = () => screen.getByRole('region', { name: 'Ofertas destacadas' });
+
 beforeEach(() => {
   jest.useFakeTimers();
 });
@@ -10,168 +13,153 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-describe('HeroSliderStatic — Rendering', () => {
-  it('renders the slider with slides', () => {
+describe('HeroSliderStatic — Content', () => {
+  it('turns every ready slide into an offer with a CTA', () => {
     render(<HeroSliderStatic />);
-    expect(screen.getByText('Configuración Profesional')).toBeInTheDocument();
+    // The panel shows only the active slide's offer; step through all of them.
+    HERO_SLIDES.forEach((slide) => {
+      expect(screen.getByText(slide.offer)).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: new RegExp(slide.cta.label) })).toHaveAttribute(
+        'href',
+        slide.cta.href
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
+    });
   });
 
-  it('renders navigation buttons', () => {
+  it('keeps the offer text out of the photo area', () => {
     render(<HeroSliderStatic />);
-    const buttons = screen.getAllByRole('button');
-    const prevButton = buttons.find((btn) => btn.getAttribute('aria-label') === 'Anterior');
-    const nextButton = buttons.find((btn) => btn.getAttribute('aria-label') === 'Siguiente');
-    expect(prevButton).toBeInTheDocument();
-    expect(nextButton).toBeInTheDocument();
+    const media = carousel().querySelector('.media') as HTMLElement;
+    expect(media).not.toBeNull();
+    expect(media.textContent).not.toContain(HERO_SLIDES[0].offer);
   });
 
-  it('renders dot indicators for each slide', () => {
-    render(<HeroSliderStatic />);
-    const dots = screen.getAllByRole('button', { name: /Ir a imagen/i });
-    expect(dots.length).toBe(HERO_SLIDES.length);
+  it('skips a photo slide whose photo is still pending', () => {
+    expect(HERO_SLIDES.some((slide) => slide.id === 'fernando')).toBe(false);
+    HERO_SLIDES.filter((slide) => slide.kind === 'photo').forEach((slide) =>
+      expect(slide.src).toBeTruthy()
+    );
   });
 
-  it('renders counter showing current slide', () => {
+  it('starts with the before/after maintenance slide', () => {
     render(<HeroSliderStatic />);
-    expect(screen.getByText('1')).toBeInTheDocument();
-    expect(screen.getByText('/')).toBeInTheDocument();
-    expect(screen.getByText(String(HERO_SLIDES.length))).toBeInTheDocument();
-  });
-});
-
-describe('HeroSliderStatic — Keyboard navigation', () => {
-  it('advances to next slide on ArrowRight', () => {
-    render(<HeroSliderStatic />);
-    expect(screen.getByText('1')).toBeInTheDocument();
-
-    fireEvent.keyDown(window, { key: 'ArrowRight' });
-    expect(screen.getByText('2')).toBeInTheDocument();
+    expect(HERO_SLIDES[0].kind).toBe('beforeAfter');
+    expect(screen.getByText('Antes')).toBeInTheDocument();
+    expect(screen.getByText('Después')).toBeInTheDocument();
   });
 
-  it('goes to previous slide on ArrowLeft', () => {
+  it('uses no headings inside the carousel', () => {
     render(<HeroSliderStatic />);
-    fireEvent.keyDown(window, { key: 'ArrowRight' });
-    expect(screen.getByText('2')).toBeInTheDocument();
-
-    fireEvent.keyDown(window, { key: 'ArrowLeft' });
-    expect(screen.getByText('1')).toBeInTheDocument();
+    expect(carousel().querySelectorAll('h1, h2, h3, h4')).toHaveLength(0);
   });
 
-  it('wraps around to first slide when pressing ArrowRight on last slide', () => {
+  it('mounts images only for the current slide and its neighbours', () => {
     render(<HeroSliderStatic />);
-    for (let i = 0; i < HERO_SLIDES.length; i++) {
-      fireEvent.keyDown(window, { key: 'ArrowRight' });
+    const slides = carousel().querySelectorAll('.slide');
+    const hasVisual = (index: number) => Boolean(slides[index].querySelector('img, [role="img"]'));
+    const last = slides.length - 1;
+    // Slide 1 is current; slide 2 is next; the last one is previous. The rest wait.
+    expect(hasVisual(0)).toBe(true);
+    expect(hasVisual(1)).toBe(true);
+    expect(hasVisual(last)).toBe(true);
+    for (let i = 2; i < last; i++) {
+      expect(hasVisual(i)).toBe(false);
     }
-    expect(screen.getByText('1')).toBeInTheDocument();
-  });
-
-  it('wraps around to last slide when pressing ArrowLeft on first slide', () => {
-    render(<HeroSliderStatic />);
-    fireEvent.keyDown(window, { key: 'ArrowLeft' });
-    const counterCurrent = document.querySelector('.counterCurrent');
-    expect(counterCurrent?.textContent).toBe(String(HERO_SLIDES.length));
   });
 });
 
-describe('HeroSliderStatic — Button navigation', () => {
-  function getPrevButton() {
-    const buttons = screen.getAllByRole('button');
-    return buttons.find((btn) => btn.getAttribute('aria-label') === 'Anterior')!;
-  }
-
-  function getNextButton() {
-    const buttons = screen.getAllByRole('button');
-    return buttons.find((btn) => btn.getAttribute('aria-label') === 'Siguiente')!;
-  }
-
-  it('advances to next slide when clicking Siguiente', () => {
+describe('HeroSliderStatic — Controls', () => {
+  it('renders prev/next, pause and one dot per slide', () => {
     render(<HeroSliderStatic />);
-    fireEvent.click(getNextButton());
-    expect(screen.getByText('2')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Anterior' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Siguiente' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pausar carrusel' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /Ir a imagen/i })).toHaveLength(
+      HERO_SLIDES.length
+    );
   });
 
-  it('goes to previous slide when clicking Anterior', () => {
+  it('navigates with buttons and dots, wrapping around', () => {
     render(<HeroSliderStatic />);
-    fireEvent.click(getNextButton());
-    fireEvent.click(getPrevButton());
-    expect(screen.getByText('1')).toBeInTheDocument();
-  });
-
-  it('navigates to specific slide when clicking dot indicator', () => {
-    render(<HeroSliderStatic />);
+    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
+    expect(counterText()).toBe('2');
+    fireEvent.click(screen.getByRole('button', { name: 'Anterior' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Anterior' }));
+    expect(counterText()).toBe(String(HERO_SLIDES.length));
     const dots = screen.getAllByRole('button', { name: /Ir a imagen/i });
     fireEvent.click(dots[2]);
-    expect(screen.getByText('3')).toBeInTheDocument();
+    expect(counterText()).toBe('3');
+    expect(dots[2]).toHaveAttribute('aria-current', 'true');
   });
 
-  it('wraps around when clicking Siguiente past last slide', () => {
+  it('handles arrow keys only while the carousel has focus', () => {
     render(<HeroSliderStatic />);
-    for (let i = 0; i < HERO_SLIDES.length; i++) {
-      fireEvent.click(getNextButton());
-    }
-    expect(screen.getByText('1')).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(counterText()).toBe('1');
+
+    fireEvent.keyDown(carousel(), { key: 'ArrowRight' });
+    expect(counterText()).toBe('2');
+    fireEvent.keyDown(carousel(), { key: 'ArrowLeft' });
+    expect(counterText()).toBe('1');
   });
 });
 
 describe('HeroSliderStatic — Autoplay', () => {
-  it('advances automatically after duration', () => {
+  it('advances automatically and wraps around', () => {
     render(<HeroSliderStatic />);
-    expect(screen.getByText('1')).toBeInTheDocument();
-
     act(() => {
       jest.advanceTimersByTime(5000);
     });
-    expect(screen.getByText('2')).toBeInTheDocument();
+    expect(counterText()).toBe('2');
+    act(() => {
+      jest.advanceTimersByTime(5000 * (HERO_SLIDES.length - 1));
+    });
+    expect(counterText()).toBe('1');
   });
 
-  it('advances multiple times with autoplay', () => {
+  it('pauses on hover and resumes on leave', () => {
     render(<HeroSliderStatic />);
-
+    fireEvent.mouseEnter(carousel());
     act(() => {
       jest.advanceTimersByTime(10000);
     });
-    expect(screen.getByText('3')).toBeInTheDocument();
-  });
-
-  it('pauses autoplay on mouse enter', () => {
-    const { container } = render(<HeroSliderStatic />);
-    const slider = container.firstChild as HTMLElement;
-
-    fireEvent.mouseEnter(slider);
-
-    act(() => {
-      jest.advanceTimersByTime(10000);
-    });
-
-    expect(screen.getByText('1')).toBeInTheDocument();
-  });
-
-  it('resumes autoplay on mouse leave', () => {
-    const { container } = render(<HeroSliderStatic />);
-    const slider = container.firstChild as HTMLElement;
-
-    fireEvent.mouseEnter(slider);
-    act(() => {
-      jest.advanceTimersByTime(10000);
-    });
-    expect(screen.getByText('1')).toBeInTheDocument();
-
-    fireEvent.mouseLeave(slider);
+    expect(counterText()).toBe('1');
+    fireEvent.mouseLeave(carousel());
     act(() => {
       jest.advanceTimersByTime(5000);
     });
-    expect(screen.getByText('2')).toBeInTheDocument();
+    expect(counterText()).toBe('2');
   });
-});
 
-describe('HeroSliderStatic — Autoplay wraps around', () => {
-  it('cycles back to first slide after reaching last', () => {
+  it('stops with the pause button and restarts with play', () => {
     render(<HeroSliderStatic />);
-
+    fireEvent.click(screen.getByRole('button', { name: 'Pausar carrusel' }));
+    // Clicking the button also focuses inside the carousel; blur it to isolate the button.
+    fireEvent.blur(carousel());
     act(() => {
-      jest.advanceTimersByTime(5000 * HERO_SLIDES.length);
+      jest.advanceTimersByTime(10000);
     });
+    expect(counterText()).toBe('1');
+    fireEvent.click(screen.getByRole('button', { name: 'Reanudar carrusel' }));
+    act(() => {
+      jest.advanceTimersByTime(5000);
+    });
+    expect(counterText()).toBe('2');
+  });
 
-    expect(screen.getByText('1')).toBeInTheDocument();
+  it('never auto-plays when the visitor prefers reduced motion', () => {
+    const original = window.matchMedia;
+    window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+      matches: query.includes('prefers-reduced-motion'),
+      media: query,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    }));
+    render(<HeroSliderStatic />);
+    act(() => {
+      jest.advanceTimersByTime(15000);
+    });
+    expect(counterText()).toBe('1');
+    window.matchMedia = original;
   });
 });

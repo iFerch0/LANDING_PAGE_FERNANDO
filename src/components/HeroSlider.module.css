@@ -1,53 +1,32 @@
-/* ── Slider — architectural, technical ── */
+/* ── Hero offers carousel: photo on top, offer panel below (never overlaid) ── */
 .slider {
   position: relative;
   width: 100%;
-  aspect-ratio: 4/3;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.slider:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* ── Media ── */
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--color-surface-sunken);
-}
-
-/* Blueprint crosshair overlay */
-.slider::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  opacity: 0.25;
-  background:
-    linear-gradient(
-      to right,
-      transparent calc(50% - 0.5px),
-      rgba(255, 255, 255, 0.3) calc(50% - 0.5px),
-      rgba(255, 255, 255, 0.3) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    ),
-    linear-gradient(
-      to bottom,
-      transparent calc(50% - 0.5px),
-      rgba(255, 255, 255, 0.3) calc(50% - 0.5px),
-      rgba(255, 255, 255, 0.3) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    );
-  mask-image: radial-gradient(circle 60% at 50% 50%, black 30%, transparent 70%);
-  -webkit-mask-image: radial-gradient(circle 60% at 50% 50%, black 30%, transparent 70%);
-}
-
-.slides {
-  position: absolute;
-  inset: 0;
+  background: #09090b;
 }
 
 .slide {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.8s ease-in-out;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #09090b;
+  transition: opacity 0.6s ease-in-out;
 }
 
 .slide.active {
@@ -61,132 +40,136 @@
   object-fit: contain;
 }
 
-.overlay {
+.imageCover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Before / after: two halves side by side */
+.beforeAfter {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, transparent 50%);
-  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: #09090b;
 }
 
-/* ── Caption — technical annotation style ── */
-.caption {
+.beforeAfterHalf {
+  position: relative;
+  overflow: hidden;
+}
+
+.beforeAfterLabel {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: var(--space-6);
+  bottom: var(--space-3);
+  left: var(--space-3);
   z-index: 3;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.captionTag {
-  display: inline-block;
+  padding: 2px var(--space-2);
+  background: rgba(0, 0, 0, 0.72);
   font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: var(--weight-medium);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
-  color: rgba(255, 255, 255, 0.7);
-  width: fit-content;
-}
-
-.captionTitle {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
+  font-size: 11px;
   font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
   color: var(--color-white);
-  line-height: 1.2;
-  margin: 0;
 }
 
-/* ── Navigation Buttons ── */
-.navButton {
+.beforeAfterHalf:last-child .beforeAfterLabel {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+/* Consoles slide: shared blueprint drawing until there is a real photo */
+.consolesVisual {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-subtle);
-  color: var(--color-text);
-  cursor: pointer;
-  z-index: 10;
-  opacity: 0;
-  transition:
-    opacity var(--duration-fast) var(--ease-standard),
-    background var(--duration-fast) var(--ease-standard);
-}
-
-.slider:hover .navButton {
-  opacity: 1;
-}
-
-.navButton:hover {
+  padding: var(--space-10) var(--space-6) var(--space-6);
   background: var(--color-surface-sunken);
 }
 
-.navPrev {
-  left: var(--space-3);
+.consolesVisual > * {
+  max-width: 420px;
 }
 
-.navNext {
-  right: var(--space-3);
-}
-
-.navIcon {
-  width: 18px;
-  height: 18px;
-}
-
-/* ── Dots — minimal line-style ── */
-.dots {
+/* Counter + pause, top-right of the photo */
+.topBar {
   position: absolute;
-  bottom: var(--space-4);
-  right: var(--space-6);
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 5;
   display: flex;
+  align-items: center;
   gap: var(--space-2);
-  z-index: 10;
 }
 
-.dot {
-  width: 20px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.35);
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-standard);
+.counter {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  background: rgba(0, 0, 0, 0.6);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--weight-medium);
+  color: var(--color-white);
+  letter-spacing: var(--tracking-mono);
 }
 
-.dot:hover {
-  background: rgba(255, 255, 255, 0.7);
+.counterDivider {
+  opacity: 0.5;
+  margin: 0 2px;
 }
 
-.dot.active {
-  background: var(--color-white);
+.counterTotal {
+  opacity: 0.7;
+}
+
+.pauseButton {
   width: 32px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: var(--color-white);
+  font-size: 11px;
+  cursor: pointer;
 }
 
-/* ── Progress Bar ── */
+.pauseButton:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+/* ── Panel ── */
+.panel {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  background: var(--color-surface);
+}
+
 .progress {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: 0;
   right: 0;
-  height: 1.5px;
-  background: rgba(255, 255, 255, 0.15);
-  z-index: 10;
+  height: 2px;
+  background: var(--color-border-subtle);
 }
 
 .progressFill {
   height: 100%;
-  background: var(--color-white);
   width: 0%;
+  background: var(--color-accent);
 }
 
 .progressFill.animate {
@@ -202,81 +185,179 @@
   }
 }
 
-/* ── Counter — clean ── */
-.counter {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  padding: var(--space-1) var(--space-3);
-  background: rgba(0, 0, 0, 0.4);
+@keyframes captionIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  animation: captionIn 0.35s var(--ease-standard);
+}
+
+.captionTag {
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: var(--weight-medium);
-  color: var(--color-white);
-  z-index: 10;
-  letter-spacing: var(--tracking-mono);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-accent);
 }
 
-.counterDivider {
-  opacity: 0.4;
-  margin: 0 2px;
+.captionTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  line-height: 1.25;
 }
 
-.counterTotal {
-  opacity: 0.6;
+.captionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-1);
 }
 
-/* ── Skeleton ── */
-.loading {
-  position: absolute;
-  inset: 0;
+.captionOffer {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+.captionCta,
+.captionCta:link,
+.captionCta:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.captionCta:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Controls: ‹ dots › */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.navButton {
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.navButton:hover {
+  border-color: var(--color-accent);
   background: var(--color-surface-sunken);
 }
 
-.skeleton {
-  width: 100%;
-  height: 100%;
-  background: var(--color-surface-sunken);
+.navIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--space-2);
+}
+
+.dot {
+  width: 14px;
+  height: 3px;
+  padding: 0;
+  border: none;
+  background: var(--color-border-strong);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.dot:hover {
+  background: var(--color-text-secondary);
+}
+
+.dot.active {
+  width: 24px;
+  background: var(--color-accent);
+}
+
+.captionCta:focus-visible,
+.pauseButton:focus-visible,
+.navButton:focus-visible,
+.dot:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .caption {
+    transition: none;
+    animation: none;
+  }
 }
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
-  .slider {
-    aspect-ratio: 1/1;
-  }
-
-  .navButton {
-    opacity: 1;
-    width: 36px;
-    height: 36px;
-  }
-
-  .caption {
+  .panel {
+    flex-direction: column;
+    align-items: stretch;
     padding: var(--space-4);
   }
 
-  .captionTitle {
-    font-size: var(--text-lg);
-  }
-
-  .dots {
-    right: var(--space-4);
+  .controls {
+    justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
-  .navButton {
-    display: none;
-  }
-
-  .caption {
-    padding: var(--space-3);
-  }
-
   .captionTitle {
     font-size: var(--text-md);
+  }
+
+  .captionOffer {
+    font-size: var(--text-lg);
+  }
+
+  .consolesVisual {
+    padding: var(--space-8) var(--space-4) var(--space-4);
   }
 }

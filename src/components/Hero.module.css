@@ -148,11 +148,6 @@
   max-width: 420px;
 }
 
-.descriptionStrong {
-  color: var(--color-text);
-  font-weight: var(--weight-semibold);
-}
-
 /* ── CTAs ── */
 .ctas {
   display: flex;
@@ -248,9 +243,9 @@
   position: relative;
 }
 
+/* The carousel sizes itself: a 4:3 photo plus the offer panel below it. */
 .sliderWrapper {
   position: relative;
-  aspect-ratio: 4/3;
   border-radius: var(--radius-4);
   overflow: hidden;
 }
@@ -276,6 +271,23 @@
 
 .statItem:last-child {
   border-right: none;
+}
+
+.statLink,
+.statLink:link,
+.statLink:visited {
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.statLink:hover {
+  background: var(--color-surface);
+}
+
+.statLink:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -2px;
 }
 
 .statNumber {

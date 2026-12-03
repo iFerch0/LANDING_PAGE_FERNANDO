@@ -1,129 +1,115 @@
-export interface HeroSlide {
-  id: number;
-  src: string;
-  alt: string;
-  title: string;
-  subtitle: string;
-  category: string;
-  objectPosition?: string; // Punto focal: "center", "top", "center top", etc.
+import { formatCop } from './cop';
+import { CONSOLE_STARTING_PRICE } from './consoles';
+import { whatsappUrl } from './contact';
+import { cheapestPlan } from './plans';
+import {
+  compactServices,
+  featuredPcCombo,
+  getPcComboWhatsAppUrl,
+  getServiceStartingPrice,
+} from './servicesCompact';
+
+/**
+ * Hero slides are offers, not decoration: each one carries a price and a CTA.
+ * Prices come from the same data as the rest of the page, so they cannot drift.
+ *
+ * - `photo`: one image.
+ * - `beforeAfter`: two images side by side (dust vs. clean).
+ * - `consoles`: the shared console blueprint drawing, used until there is a real
+ *   photo of an opened console.
+ *
+ * A slide whose photo is still missing stays in the data with `src: null` and is
+ * skipped by `HERO_SLIDES` until the file exists.
+ */
+export type HeroSlideKind = 'photo' | 'beforeAfter' | 'consoles';
+
+export interface HeroSlideCta {
+  label: string;
+  href: string;
+  /** Opens WhatsApp in a new tab. */
+  external?: boolean;
 }
 
-export const HERO_SLIDES: HeroSlide[] = [
+export interface HeroSlide {
+  id: string;
+  kind: HeroSlideKind;
+  /** `photo`: image path, or null while the photo is pending. */
+  src?: string | null;
+  beforeSrc?: string;
+  afterSrc?: string;
+  /** Describes what the image really shows. */
+  alt: string;
+  tag: string;
+  title: string;
+  offer: string;
+  cta: HeroSlideCta;
+  objectPosition?: string;
+}
+
+const maintenance = compactServices.find((service) => service.title === 'Mantenimiento Preventivo');
+const maintenanceFrom = maintenance ? getServiceStartingPrice(maintenance) : undefined;
+
+const ALL_HERO_SLIDES: HeroSlide[] = [
   {
-    id: 1,
+    id: 'antes-despues',
+    kind: 'beforeAfter',
+    beforeSrc: '/img/portfolio/maintenance/MT-2025-08/antes/1.JPG',
+    afterSrc: '/img/portfolio/maintenance/MT-2025-08/despues/1.jpg',
+    alt: 'PC de escritorio con polvo acumulado y telarañas en el fondo y la fuente antes del mantenimiento, y el mismo equipo limpio y ordenado después',
+    tag: 'Mantenimiento real · Antes y después',
+    title: 'Así queda su equipo por dentro',
+    offer: `Mantenimiento desde ${maintenanceFrom ?? '$69.900'}`,
+    cta: { label: 'Ver precios', href: '#servicios' },
+  },
+  {
+    id: 'combo-pc',
+    kind: 'photo',
     src: '/img/hero/0.jpg',
-    alt: 'Ensamble y configuración de computador de escritorio para hogar y oficina',
-    title: 'Ensambles Personalizados',
-    subtitle: 'Equipos optimizados para oficina, hogar y productividad diaria',
-    category: 'Ensamble',
+    alt: 'PC gamer abierto con ventiladores de luz roja, disipador AMD y fuente Corsair CX750 sobre un escritorio de madera',
+    tag: `Combo · ${featuredPcCombo.name}`,
+    title: featuredPcCombo.includes.join(' + '),
+    offer: `${formatCop(featuredPcCombo.price)} · Ahorre ${formatCop(featuredPcCombo.savings)}`,
+    cta: { label: 'Pedir combo', href: getPcComboWhatsAppUrl(featuredPcCombo), external: true },
     objectPosition: 'center center',
   },
   {
-    id: 2,
-    src: '/img/hero/1.jpg',
-    alt: 'Setup profesional con monitor externo y laptop conectada en escritorio',
-    title: 'Configuración Profesional',
-    subtitle: 'Estaciones de trabajo de alto rendimiento para máxima productividad',
-    category: 'Setup',
-    objectPosition: 'center 30%',
-  },
-  {
-    id: 3,
-    src: '/img/hero/2.jpg',
-    alt: 'Laptop Lenovo Windows completamente funcional después de servicio técnico',
-    title: 'Laptop Restaurada',
-    subtitle: 'Rendimiento fluido y confiable para trabajo y estudio',
-    category: 'Reparación',
-    objectPosition: 'center 25%',
-  },
-  {
-    id: 4,
-    src: '/img/hero/3.jpg',
-    alt: 'Instalación y configuración limpia de sistemas operativos',
-    title: 'Instalación de Sistemas',
-    subtitle: 'Windows, macOS y Linux con software esencial configurado',
-    category: 'Software',
-    objectPosition: 'center 20%',
-  },
-  {
-    id: 5,
-    src: '/img/hero/4.jpg',
-    alt: 'Diagnóstico técnico electrónico y reparación de placas base',
-    title: 'Diagnóstico Electrónico',
-    subtitle: 'Reparación especializada a nivel de componentes y circuitos',
-    category: 'Diagnóstico',
-    objectPosition: 'center center',
-  },
-  {
-    id: 6,
-    src: '/img/hero/5.jpg',
-    alt: 'Mantenimiento profundo de hardware, placas y disipación de calor',
-    title: 'Mantenimiento Profundo',
-    subtitle: 'Diagnóstico preventivo, limpieza térmica y pasta de alto rendimiento',
-    category: 'Mantenimiento',
-    objectPosition: 'center center',
-  },
-  {
-    id: 7,
-    src: '/img/hero/6.jpg',
-    alt: 'Banco de pruebas y laboratorio técnico para ensamble de computadores',
-    title: 'Laboratorio Técnico',
-    subtitle: 'Pruebas de estabilidad, estrés y control de calidad exhaustivo',
-    category: 'Laboratorio',
-    objectPosition: 'center center',
-  },
-  {
-    id: 8,
-    src: '/img/hero/7.jpg',
-    alt: 'Optimización de flujo térmico y reducción de temperaturas en equipos',
-    title: 'Optimización Térmica',
-    subtitle: 'Control de temperaturas para maximizar la vida útil del hardware',
-    category: 'Térmico',
-    objectPosition: 'center center',
-  },
-  {
-    id: 9,
-    src: '/img/hero/8.jpg',
-    alt: 'Upgrade de almacenamiento en estado sólido NVMe y ampliación de memoria RAM',
-    title: 'Upgrade de Hardware',
-    subtitle: 'Mayor velocidad con discos SSD y memorias RAM de alta frecuencia',
-    category: 'Upgrade',
-    objectPosition: 'center 40%',
-  },
-  {
-    id: 10,
-    src: '/img/hero/9.jpg',
-    alt: 'Puesta a punto y verificación integral de funcionamiento',
-    title: 'Puesta a Punto Total',
-    subtitle: 'Equipos listos para máxima exigencia y alta durabilidad',
-    category: 'Garantía',
-    objectPosition: 'center center',
-  },
-  {
-    id: 11,
+    id: 'planes-negocios',
+    kind: 'photo',
     src: '/img/hero/10.jpg',
-    alt: 'Estación de trabajo con doble pantalla profesional para oficina y diseño',
-    title: 'Estaciones de Trabajo Dual',
-    subtitle: 'Setups ergonómicos y configuraciones multi-monitor para productividad',
-    category: 'Productividad',
-    objectPosition: 'center 30%',
-  },
-  {
-    id: 12,
-    src: '/img/hero/11.jpg',
-    alt: 'Ensamble de PC Gamer y Workstation de alto rendimiento en taller especializado',
-    title: 'Ensambles de Alto Rendimiento',
-    subtitle: 'Montaje profesional con gestión de cableado y flujo de aire optimizado',
-    category: 'Ensamble',
+    alt: 'Computador de oficina HP abierto durante un mantenimiento, con el disipador y la bahía de discos a la vista',
+    tag: 'Negocios y oficinas',
+    title: 'Planes de mantenimiento con visitas programadas',
+    offer: `Desde ${cheapestPlan.price}/mes`,
+    cta: { label: 'Ver planes', href: '#planes' },
     objectPosition: 'center center',
   },
   {
-    id: 13,
-    src: '/img/hero/12.jpg',
-    alt: 'Mantenimiento preventivo especializado y repaste térmico de computadores',
-    title: 'Servicio Técnico Especializado',
-    subtitle: 'Atención personalizada, diagnóstico confiable y garantía en Montería',
-    category: 'Servicio',
-    objectPosition: 'center center',
+    id: 'consolas',
+    kind: 'consoles',
+    alt: 'Ilustración técnica de una consola de videojuegos y un control',
+    tag: 'Nuevo · Consolas',
+    title: 'PS5, PS4, Xbox y Nintendo Switch',
+    offer: `Mantenimiento desde ${CONSOLE_STARTING_PRICE}`,
+    cta: { label: 'Ver consolas', href: '/consolas' },
+  },
+  {
+    // Pending: a photo of Fernando's hands working on an open computer.
+    // Put it at public/img/hero/fernando.jpg and set `src` to that path.
+    id: 'fernando',
+    kind: 'photo',
+    src: null,
+    alt: 'Fernando Rhenals, Ingeniero de Sistemas, trabajando en un computador abierto',
+    tag: 'Ingeniero de Sistemas',
+    title: 'Atención directa, sin intermediarios',
+    offer: 'Diagnóstico gratis',
+    cta: {
+      label: 'Escribir por WhatsApp',
+      href: whatsappUrl('Hola Fernando, necesito ayuda con mi computador'),
+      external: true,
+    },
   },
 ];
+
+const isReady = (slide: HeroSlide): boolean => slide.kind !== 'photo' || Boolean(slide.src);
+
+export const HERO_SLIDES: HeroSlide[] = ALL_HERO_SLIDES.filter(isReady);

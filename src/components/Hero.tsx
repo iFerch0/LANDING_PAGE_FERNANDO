@@ -99,13 +99,13 @@ const Hero: React.FC = () => {
             <span className={styles.statSub}>Clientes satisfechos</span>
           </div>
 
-          <div className={styles.statItem}>
+          <a href="#testimonios" className={`${styles.statItem} ${styles.statLink}`}>
             <span className={styles.statNumber}>
               {TRUST.rating}
               <span className={styles.statUnit}>/{TRUST.ratingScale}</span>
             </span>
-            <span className={styles.statLabel}>Calificación</span>
-          </div>
+            <span className={styles.statLabel}>Reseñas en Google →</span>
+          </a>
 
           <div className={styles.statItem}>
             <span className={styles.statNumberSmall}>
@@ -124,8 +124,8 @@ const Hero: React.FC = () => {
           </div>
 
           <div className={styles.statItem}>
-            <span className={styles.statNumberSmall}>Taller</span>
-            <span className={styles.statLabel}>Montería, CO</span>
+            <span className={styles.statNumberSmall}>Gratis</span>
+            <span className={styles.statLabel}>Diagnóstico</span>
           </div>
         </div>
       </div>
