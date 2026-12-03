@@ -1,11 +1,6 @@
 import { CONTACT, SITE_URL } from './contact';
-import {
-  auditOffer,
-  backupAddOn,
-  corporatePlan,
-  maintenancePlans,
-  planConditions,
-} from './plans';
+import { auditOffer, backupAddOn, corporatePlan, maintenancePlans, planConditions } from './plans';
+import { consoleCombos, consoleServices, formatCop } from './consoles';
 
 /**
  * Canonical facts for AI assistants, generated from the same data the page
@@ -19,7 +14,7 @@ export function buildLlmsTxt(): string {
   const plans = maintenancePlans
     .map(
       (plan) =>
-        `- ${plan.name}: ${plan.price} COP al mes. Cubre ${plan.coverage}. Trimestre anticipado ${plan.quarterly.price} COP (ahorra ${plan.quarterly.saving}). Ideal para ${plan.idealFor.toLowerCase()}.`,
+        `- ${plan.name}: ${plan.price} COP al mes. Cubre ${plan.coverage}. Trimestre anticipado ${plan.quarterly.price} COP (ahorra ${plan.quarterly.saving}). Ideal para ${plan.idealFor.toLowerCase()}.`
     )
     .join('\n');
 
@@ -37,6 +32,23 @@ ${plans}
 - Plan Corporativo: desde ${corporatePlan.floorPerEquipo} COP por equipo al mes para ${corporatePlan.minEquipos} o más equipos.
 - ${auditOffer.label}: ${auditOffer.price} COP, abonable al 100% a la primera mensualidad al activar un plan empresarial.
 - ${backupAddOn.label}: ${backupAddOn.price} COP por equipo al mes.
+
+## Mantenimiento de consolas
+
+- Ruta dedicada: ${SITE_URL}/consolas
+${consoleServices
+  .map(
+    (item) =>
+      `- ${item.name}: ${item.price} COP${item.priceNote ? ` (${item.priceNote.toLowerCase()})` : ''}.`
+  )
+  .join('\n')}
+${consoleCombos
+  .map(
+    (combo) =>
+      `- Combo ${combo.name}: ${formatCop(combo.price)} COP (${combo.includes.join(' + ')}; ahorra ${formatCop(combo.savings)} COP).`
+  )
+  .join('\n')}
+- No realizamos reparación de placas ni micro-soldadura.
 
 ## Condiciones
 

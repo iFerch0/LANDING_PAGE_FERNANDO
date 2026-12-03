@@ -1,15 +1,21 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/data/contact';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.ferchotecnico.com';
-  const routes = [
+  const lastModified = new Date();
+
+  return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
+      url: SITE_URL,
+      lastModified,
+      changeFrequency: 'daily',
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/consolas`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
   ];
-
-  return routes;
 }

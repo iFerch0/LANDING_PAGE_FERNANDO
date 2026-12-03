@@ -1,29 +1,31 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
 /**
  * RevealOnScroll — Zero-dependency replacement for AOS.
  *
  * Observes all [data-reveal] elements and adds .revealed when they enter viewport.
- * Also assigns --stagger-index to children of [data-reveal-stagger] containers.
- *
- * Usage:
- *   <div data-reveal="up">Content</div>
- *   <div data-reveal-stagger>
- *     <div data-reveal="scale">Card 1</div>
- *     <div data-reveal="scale">Card 2</div>
- *   </div>
+ * Re-runs on route changes (`pathname`) so client-side navigation between pages
+ * never leaves sections hidden at opacity 0.
  */
 export default function RevealOnScroll() {
+  const pathname = usePathname();
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
-    // Skip if reduced motion
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealAll = () => {
       document.querySelectorAll('[data-reveal]').forEach((el) => {
         el.classList.add('revealed');
       });
+    };
+
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
+      revealAll();
       return;
     }
 
@@ -35,6 +37,7 @@ export default function RevealOnScroll() {
       });
     });
 
+    observerRef.current?.disconnect();
     observerRef.current = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -50,14 +53,26 @@ export default function RevealOnScroll() {
       }
     );
 
-    document.querySelectorAll('[data-reveal]').forEach((el) => {
+    document.querySelectorAll('[data-reveal]:not(.revealed)').forEach((el) => {
       observerRef.current?.observe(el);
     });
 
+    const rafId = window.requestAnimationFrame(() => {
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      document.querySelectorAll('[data-reveal]:not(.revealed)').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < viewportHeight && rect.bottom > 0) {
+          el.classList.add('revealed');
+          observerRef.current?.unobserve(el);
+        }
+      });
+    });
+
     return () => {
+      window.cancelAnimationFrame(rafId);
       observerRef.current?.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

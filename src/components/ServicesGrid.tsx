@@ -1,10 +1,12 @@
 'use client';
 
 import React from 'react';
-import { ClockIcon, CheckCircleIcon, WhatsAppIcon } from './Icons';
+import Link from 'next/link';
+import { ClockIcon, CheckCircleIcon, GamepadIcon, WhatsAppIcon } from './Icons';
 import styles from './ServicesGrid.module.css';
 import { whatsappUrl } from '@/data/contact';
 import { compactServices } from '@/data/servicesCompact';
+import { CONSOLE_STARTING_PRICE, formatCop, maxConsoleComboSavings } from '@/data/consoles';
 
 const ServicesGrid: React.FC = () => {
   return (
@@ -117,6 +119,26 @@ const ServicesGrid: React.FC = () => {
               </article>
             );
           })}
+        </div>
+
+        {/* Console Maintenance Callout */}
+        <div className={styles.consoleBanner} data-reveal="up">
+          <div className={styles.consoleBannerMain}>
+            <span className={styles.consoleBannerBadge}>
+              Nuevo · Consolas desde {CONSOLE_STARTING_PRICE}
+            </span>
+            <p className={styles.consoleBannerTitle}>
+              <GamepadIcon size={18} />
+              Mantenimiento de PS4, PS5, Xbox y Nintendo Switch
+            </p>
+            <p className={styles.consoleBannerDesc}>
+              Limpieza interna, metal líquido en PS5, cambio a SSD y piezas sin soldadura. Combos
+              con ahorro de hasta {formatCop(maxConsoleComboSavings)}.
+            </p>
+          </div>
+          <Link href="/consolas" className={styles.consoleBannerCta}>
+            Ver tarifas de consolas →
+          </Link>
         </div>
 
         {/* Promo Banner */}

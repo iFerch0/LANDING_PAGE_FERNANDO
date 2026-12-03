@@ -380,6 +380,80 @@
   height: 18px;
 }
 
+/* ── Console maintenance callout ── */
+.consoleBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-8);
+  margin-top: var(--space-8);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+}
+
+.consoleBannerMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.consoleBannerBadge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-accent);
+}
+
+.consoleBannerTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.consoleBannerDesc {
+  margin: 0;
+  max-width: 64ch;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.consoleBannerCta,
+.consoleBannerCta:link,
+.consoleBannerCta:visited {
+  flex-shrink: 0;
+  padding: var(--space-3) var(--space-5);
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.consoleBannerCta:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
 /* ── Responsive ── */
 @media (max-width: 1024px) {
   .servicesList {
@@ -425,7 +499,8 @@
     padding: var(--space-5);
   }
 
-  .promo {
+  .promo,
+  .consoleBanner {
     flex-direction: column;
     text-align: left;
     align-items: flex-start;

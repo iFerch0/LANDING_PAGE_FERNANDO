@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import styles from './Footer.module.css';
 import { CONTACT, whatsappUrl } from '@/data/contact';
 import { businessHours } from '@/data/footer';
@@ -191,9 +192,9 @@ const Footer = () => {
       <div className={styles.bottom}>
         <div className={styles.bottomContent}>
           <p className={styles.copyright}>© {currentYear} Fernando Rhenals</p>
-          <a href="#contacto" className={styles.bottomLink}>
+          <Link href="/#contacto" className={styles.bottomLink}>
             Contacto
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

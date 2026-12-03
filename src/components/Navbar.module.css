@@ -1,37 +1,62 @@
-/* ── Navbar — premium dark stealth ── */
+/* ── Navbar — Sticky Dark Stealth Header ── */
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: var(--z-sticky);
-  padding: var(--space-6) 0;
-  transition:
-    padding var(--duration-normal) var(--ease-out),
-    background var(--duration-normal) var(--ease-out);
-  background: rgba(9, 9, 11, 0.75);
+  padding: var(--space-5) 0;
+  background: rgba(9, 9, 11, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-}
-
-.navbar::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--color-border);
-  transform: scaleX(1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition:
+    padding 180ms var(--ease-standard),
+    background 180ms var(--ease-standard),
+    border-color 180ms var(--ease-standard),
+    box-shadow 180ms var(--ease-standard);
 }
 
 .scrolled {
-  padding: var(--space-4) 0;
-  background: rgba(9, 9, 11, 0.92);
+  padding: var(--space-3) 0;
+  background: rgba(9, 9, 11, 0.94);
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-.scrolled::after {
-  transform: scaleX(1);
+/* ── Skip to content link ── */
+.skipLink {
+  position: absolute;
+  left: var(--space-4);
+  top: -120px;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  border-radius: var(--radius-2);
+  transition: top 150ms var(--ease-standard);
+}
+
+.skipLink:focus-visible {
+  top: var(--space-3);
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .container {
@@ -46,14 +71,20 @@
   position: relative;
 }
 
-/* ── Brand — signature style ── */
+/* ── Brand (never wraps across lines) ── */
 .brand {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   text-decoration: none;
+  flex-shrink: 0;
   position: relative;
   z-index: 10;
+}
+
+.brand:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 4px;
 }
 
 .logo {
@@ -61,7 +92,8 @@
   height: 36px;
   border-radius: var(--radius-2);
   object-fit: contain;
-  transition: transform var(--duration-fast) var(--ease-standard);
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease-standard);
 }
 
 .brand:hover .logo {
@@ -71,7 +103,8 @@
 .brandText {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
+  flex-shrink: 0;
 }
 
 .brandName {
@@ -80,16 +113,19 @@
   font-weight: var(--weight-semibold);
   color: var(--color-text);
   letter-spacing: var(--tracking-tight);
-  line-height: 1;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .brandTitle {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: var(--weight-regular);
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wider);
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 /* ── Desktop Nav ── */
@@ -99,7 +135,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
 .navItem {
@@ -107,21 +143,22 @@
 }
 
 .navLink {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: none;
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-text-secondary);
   text-decoration: none;
-  border-radius: var(--radius-2);
   white-space: nowrap;
-  transition:
-    color var(--duration-fast) var(--ease-standard),
-    background var(--duration-fast) var(--ease-standard);
+  cursor: pointer;
   position: relative;
+  line-height: 1.2;
+  transition: color 180ms var(--ease-standard);
 }
 
 .navLink::after {
@@ -129,109 +166,228 @@
   position: absolute;
   bottom: 0;
   left: var(--space-3);
-  width: 0;
+  right: var(--space-3);
   height: 2px;
   background: var(--color-accent);
-  transition: width 0.3s var(--ease-out);
   border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms var(--ease-standard);
 }
 
 .navLink:hover {
   color: var(--color-text);
 }
 
-.navLink:hover::after {
-  width: calc(100% - var(--space-6));
+.navLink:hover::after,
+.navLinkActive::after {
+  transform: scaleX(1);
 }
 
 .navLinkActive {
   color: var(--color-accent);
 }
 
-.navLinkActive::after {
-  width: calc(100% - var(--space-6));
+.navLink:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
 }
 
 .navIcon {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  opacity: 0.6;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  transition: color 180ms var(--ease-standard);
 }
 
 .navLink:hover .navIcon,
-.navLinkActive .navIcon {
-  opacity: 1;
+.navLinkActive .navIcon,
+.dropdownLink:hover .navIcon,
+.dropdownLinkActive .navIcon {
+  color: var(--color-accent);
 }
 
-/* ── Actions ── */
+/* ── Services Dropdown ── */
+.dropdownWrapper {
+  position: relative;
+}
+
+.dropdownChevron {
+  transition: transform 180ms var(--ease-standard);
+}
+
+.dropdownChevronOpen {
+  transform: rotate(180deg);
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 210px;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 160ms var(--ease-standard),
+    transform 160ms var(--ease-standard),
+    visibility 160ms var(--ease-standard);
+  z-index: 40;
+}
+
+.dropdownMenuOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdownLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 160ms var(--ease-standard),
+    color 160ms var(--ease-standard);
+}
+
+.dropdownLink:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dropdownLinkActive {
+  color: var(--color-accent);
+  background: var(--color-surface);
+}
+
+.dropdownLink:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -2px;
+}
+
+/* ── Actions & Primary Orange WhatsApp CTA ── */
 .actions {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  flex-shrink: 0;
   position: relative;
   z-index: 10;
 }
 
-.ctaButton {
+.ctaButton,
+.ctaButton:link,
+.ctaButton:visited {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
   font-family: var(--font-display);
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-inverse);
   text-decoration: none;
-  border: 1px solid var(--color-border-strong);
-  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
   border-radius: var(--radius-2);
-  transition: all var(--duration-fast) var(--ease-standard);
+  white-space: nowrap;
+  transition:
+    background 180ms var(--ease-standard),
+    border-color 180ms var(--ease-standard),
+    transform 180ms var(--ease-standard),
+    box-shadow 180ms var(--ease-standard);
 }
 
 .ctaButton:hover {
-  background: var(--color-surface-raised);
-  color: #ffffff;
-  border-color: var(--color-accent);
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(var(--color-accent-rgb), 0.28);
+}
+
+.ctaButton:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
 }
 
 .ctaIcon {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   width: 16px;
   height: 16px;
 }
 
-/* Solid green dot with subtle glow */
-.ctaPulse {
-  width: 7px;
-  height: 7px;
+/* ── Live Bogota Status Dot ── */
+@keyframes statusPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(34, 197, 94, 0);
+  }
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--color-success);
-  margin-left: 2px;
   flex-shrink: 0;
-  box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
 }
 
-.ctaButton:hover .ctaPulse {
+.statusDotOpen {
   background: var(--color-success);
-  box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+  animation: statusPulse 2s ease-in-out infinite;
 }
 
-/* ── Mobile Toggle (minimal) ── */
+.statusDotClosed {
+  background: var(--color-text-tertiary);
+}
+
+/* ── Mobile Drawer Footer CTA (hidden on desktop) ── */
+.mobileDrawerFooter {
+  display: none;
+}
+
+/* ── Mobile Toggle (44x44 touch target) ── */
 .toggle {
   display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 36px;
-  height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
   position: relative;
-  z-index: 10;
+  z-index: 60;
   gap: 5px;
+}
+
+.toggle:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
 }
 
 .toggleBar {
@@ -239,18 +395,15 @@
   height: 1.5px;
   background: var(--color-text);
   border-radius: 1px;
-  transition: all var(--duration-normal) var(--ease-standard);
+  transition:
+    transform 200ms var(--ease-standard),
+    opacity 180ms var(--ease-standard),
+    width 180ms var(--ease-standard);
   transform-origin: center;
 }
 
-.toggleBar:nth-child(2) {
-  width: 16px;
-  align-self: flex-end;
-}
-
 .toggleActive .toggleBar:nth-child(1) {
-  transform: translateY(3px) rotate(45deg);
-  width: 20px;
+  transform: translateY(6.5px) rotate(45deg);
 }
 
 .toggleActive .toggleBar:nth-child(2) {
@@ -259,8 +412,7 @@
 }
 
 .toggleActive .toggleBar:nth-child(3) {
-  transform: translateY(-3px) rotate(-45deg);
-  width: 20px;
+  transform: translateY(-6.5px) rotate(-45deg);
 }
 
 /* ── Overlay ── */
@@ -268,12 +420,14 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(4px);
   opacity: 0;
   visibility: hidden;
-  transition: all var(--duration-normal) var(--ease-standard);
-  z-index: -1;
+  transition:
+    opacity 200ms var(--ease-standard),
+    visibility 200ms var(--ease-standard);
+  z-index: 40;
 }
 
 .overlayVisible {
@@ -289,14 +443,14 @@
     right: 0;
     bottom: 0;
     width: 320px;
-    max-width: 85vw;
+    max-width: 86vw;
     flex-direction: column;
-    align-items: flex-start;
-    padding: var(--space-20) var(--space-8) var(--space-8);
+    align-items: stretch;
+    padding: var(--space-20) var(--space-6) var(--space-6);
     background: var(--color-background-alt);
     border-left: 1px solid var(--color-border);
     transform: translateX(100%);
-    transition: transform var(--duration-slow) var(--ease-out);
+    transition: transform 240ms var(--ease-out);
     gap: var(--space-1);
     z-index: 50;
     overflow-y: auto;
@@ -312,9 +466,9 @@
 
   .navLink {
     width: 100%;
-    padding: var(--space-3) var(--space-3);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
     font-size: var(--text-md);
-    font-weight: var(--weight-medium);
     justify-content: flex-start;
   }
 
@@ -324,7 +478,61 @@
 
   .navLinkActive {
     background: var(--color-surface);
-    color: var(--color-accent);
+  }
+
+  .dropdownTrigger {
+    justify-content: space-between;
+  }
+
+  .dropdownMenu {
+    position: static;
+    min-width: 0;
+    box-shadow: none;
+    border: none;
+    border-left: 1px solid var(--color-border);
+    background: transparent;
+    padding: 0 0 0 var(--space-4);
+    margin: var(--space-1) 0 var(--space-2) var(--space-4);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    display: none;
+  }
+
+  .dropdownMenuOpen {
+    display: block;
+  }
+
+  .dropdownLink {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .mobileDrawerFooter {
+    display: block;
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .mobileDrawerCta,
+  .mobileDrawerCta:link,
+  .mobileDrawerCta:visited {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    border-radius: var(--radius-2);
   }
 
   .toggle {
@@ -334,9 +542,11 @@
   .overlay {
     display: block;
   }
+}
 
-  .brandTitle {
-    display: none;
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-5);
   }
 
   .ctaText {
@@ -344,22 +554,29 @@
   }
 }
 
-@media (max-width: 768px) {
-  .container {
-    padding: 0 var(--space-5);
-  }
-}
-
 @media (max-width: 480px) {
   .container {
     padding: 0 var(--space-4);
+    gap: var(--space-2);
   }
 
-  .brandText {
-    display: none;
+  .brandName {
+    font-size: var(--text-sm);
+  }
+
+  .brandTitle {
+    font-size: 11px;
+    letter-spacing: 0.04em;
   }
 
   .ctaButton {
     padding: var(--space-2) var(--space-3);
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusDotOpen {
+    animation: none;
   }
 }

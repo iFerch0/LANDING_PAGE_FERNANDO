@@ -5,6 +5,7 @@ import { WhatsAppIcon, PhoneIcon, MapPinIcon } from './Icons';
 import HeroSliderStatic from './HeroSliderStatic';
 import styles from './Hero.module.css';
 import { CONTACT, whatsappUrl } from '@/data/contact';
+import { BUSINESS_HOURS_COMPACT } from '@/data/schedule';
 import { usedEquipmentList } from '@/data/usedEquipment';
 import UsedEquipmentBanner from './UsedEquipmentBanner';
 import UsedEquipmentModal from './UsedEquipmentModal';
@@ -67,7 +68,7 @@ const Hero: React.FC = () => {
               <a href={`tel:${CONTACT.phone}`} className={`${styles.cta} ${styles.ctaSecondary}`}>
                 <PhoneIcon className={styles.ctaIcon} />
                 Llamar Ahora
-                <span className={styles.ctaSub}>Lun-Vie 8AM-6PM · Sáb 8AM-12M</span>
+                <span className={styles.ctaSub}>{BUSINESS_HOURS_COMPACT}</span>
               </a>
             </div>
           </div>
