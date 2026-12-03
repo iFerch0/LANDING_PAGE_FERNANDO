@@ -1,18 +1,36 @@
 import { UserIcon, DeviceIcon, SendIcon } from '@/components/Icons';
+import { maintenancePlans } from './plans';
+
+/** Plan options come from the published plans, so the form never offers a plan that does not exist. */
+const PLAN_OPTIONS = [
+  ...maintenancePlans.map((plan) => ({
+    value: `plan-${plan.id}`,
+    label: `🛡️ Plan ${plan.name} (${plan.price}/mes)`,
+    group: 'Planes',
+  })),
+  {
+    value: 'plan-corporativo',
+    label: '🏆 Plan Corporativo a medida (6+ equipos)',
+    group: 'Planes',
+  },
+  { value: 'auditoria', label: '🔍 Auditoría Técnica Inicial en sitio', group: 'Planes' },
+];
 
 export const SERVICE_OPTIONS = [
   { value: '', label: 'Seleccione un servicio', group: '' },
-  { value: 'ensamble', label: '🖥️ Ensamble & Armado de PC Gamer / Workstation', group: 'Ensamble' },
+  {
+    value: 'ensamble',
+    label: '🖥️ Ensamble & Armado de PC Gamer / Workstation',
+    group: 'Reparación',
+  },
   { value: 'reparacion', label: '🔧 Reparación de Hardware', group: 'Reparación' },
   { value: 'mantenimiento', label: '🛡️ Mantenimiento Preventivo & Repaste', group: 'Reparación' },
   { value: 'datos', label: '💾 Recuperación de Datos', group: 'Reparación' },
   { value: 'formateo', label: '💿 Formateo e Instalación', group: 'Reparación' },
   { value: 'virus', label: '🦠 Eliminación de Virus', group: 'Reparación' },
   { value: 'remoto', label: '📡 Soporte Remoto', group: 'Reparación' },
-  { value: 'plan-basico', label: '🏢 Plan Básico Empresarial', group: 'Empresas' },
-  { value: 'plan-profesional', label: '⚡ Plan Profesional Empresarial', group: 'Empresas' },
-  { value: 'plan-corporativo', label: '🏆 Plan Corporativo', group: 'Empresas' },
-  { value: 'digitalizacion', label: '📊 Digitalización de Procesos', group: 'Empresas' },
+  { value: 'consolas', label: '🎮 Mantenimiento de Consolas', group: 'Reparación' },
+  ...PLAN_OPTIONS,
   { value: 'web', label: '🌐 Desarrollo Web', group: 'Desarrollo' },
   { value: 'otro', label: '📝 Otro servicio', group: '' },
 ];

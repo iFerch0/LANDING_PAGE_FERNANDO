@@ -24,6 +24,8 @@ export interface MaintenancePlan {
   period: string;
   coverage: string;
   idealFor: string;
+  /** Drives the Hogar / Negocios switch above the cards. */
+  audience: 'hogar' | 'negocio';
   featured?: boolean;
   badge?: string;
   features: PlanFeature[];
@@ -69,6 +71,7 @@ export const PLANS_SECTION = {
 export const maintenancePlans: MaintenancePlan[] = [
   {
     id: 'gamer-home-office',
+    audience: 'hogar',
     name: 'Gamer & Home Office',
     price: '$49.900',
     period: 'mes',
@@ -98,12 +101,13 @@ export const maintenancePlans: MaintenancePlan[] = [
       saving: '$9.800',
       bonus: 'Limpieza física inmediata, sin esperar al mes 3',
     },
-    ctaLabel: 'Suscribirme al Plan Gamer / Home Office',
+    ctaLabel: 'Quiero el Plan Gamer & Home Office',
     whatsappMessage:
       'Hola Fernando, vi los planes en ferchotecnico.com y me interesa el Plan Gamer & Home Office ($49.900/mes) en Montería.',
   },
   {
     id: 'micro-negocio-pos',
+    audience: 'negocio',
     name: 'Micro-Negocio & POS',
     price: '$89.900',
     period: 'mes',
@@ -120,7 +124,8 @@ export const maintenancePlans: MaintenancePlan[] = [
       },
       {
         label: 'Soporte técnico',
-        value: 'Remoto ilimitado en incidencias, el mismo día hábil (reportes antes de las 3:00 p. m.)',
+        value:
+          'Remoto ilimitado en incidencias, el mismo día hábil (reportes antes de las 3:00 p. m.)',
       },
       {
         label: 'Extras de valor',
@@ -132,12 +137,13 @@ export const maintenancePlans: MaintenancePlan[] = [
       saving: '$20.700',
       bonus: 'Limpieza física inmediata, sin esperar al mes 3',
     },
-    ctaLabel: 'Elegir Plan Micro-Negocio & POS',
+    ctaLabel: 'Quiero el Plan Micro-Negocio & POS',
     whatsappMessage:
       'Hola Fernando, vi los planes en ferchotecnico.com y me interesa el Plan Micro-Negocio & POS ($89.900/mes) para mi local en Montería.',
   },
   {
     id: 'oficina-consultorio',
+    audience: 'negocio',
     name: 'Oficina & Consultorio',
     price: '$149.000',
     period: 'mes',
@@ -156,7 +162,8 @@ export const maintenancePlans: MaintenancePlan[] = [
       },
       {
         label: 'Soporte técnico',
-        value: 'Remoto ilimitado en incidencias, el mismo día hábil (reportes antes de las 3:00 p. m.)',
+        value:
+          'Remoto ilimitado en incidencias, el mismo día hábil (reportes antes de las 3:00 p. m.)',
       },
       {
         label: 'Extras de valor',
@@ -169,12 +176,13 @@ export const maintenancePlans: MaintenancePlan[] = [
       saving: '$27.000',
       bonus: 'Puesta a punto inmediata, sin esperar al mes 3',
     },
-    ctaLabel: 'Cotizar Plan Oficina — Más elegido',
+    ctaLabel: 'Quiero el Plan Oficina & Consultorio',
     whatsappMessage:
       'Hola Fernando, vi los planes en ferchotecnico.com y me interesa el Plan Oficina & Consultorio ($149.000/mes) para mi negocio en Montería.',
   },
   {
     id: 'comercio-pyme',
+    audience: 'negocio',
     name: 'Comercio & PyME',
     price: '$299.000',
     period: 'mes',
@@ -204,7 +212,7 @@ export const maintenancePlans: MaintenancePlan[] = [
       saving: '$48.000',
       bonus: 'Auditoría inicial de red, sin costo adicional',
     },
-    ctaLabel: 'Blindar mi Comercio / PyME',
+    ctaLabel: 'Quiero el Plan Comercio & PyME',
     whatsappMessage:
       'Hola Fernando, vi los planes en ferchotecnico.com y me interesa el Plan Comercio & PyME ($299.000/mes) en Montería.',
   },
@@ -212,7 +220,7 @@ export const maintenancePlans: MaintenancePlan[] = [
 
 /** Tiers ordered by monthly price, so copy and schema can quote the range. */
 const plansByPrice = [...maintenancePlans].sort(
-  (a, b) => Number(copAmount(a.price)) - Number(copAmount(b.price)),
+  (a, b) => Number(copAmount(a.price)) - Number(copAmount(b.price))
 );
 
 /** Lowest published monthly tier. */
@@ -230,7 +238,7 @@ export const auditOffer = {
   label: 'Auditoría Técnica Inicial',
   price: AUDIT_PRICE,
   title: '¿Aún no está seguro de qué plan necesita su negocio?',
-  text: `Solicite una Auditoría Técnica Inicial en sitio por ${AUDIT_PRICE} COP: reviso el estado real de sus equipos, discos y red en Montería y le entrego un diagnóstico profesional. Si decide activar cualquiera de nuestros planes empresariales, abonamos esos ${AUDIT_PRICE} al 100% a su primera mensualidad.`,
+  text: `Solicite una Auditoría Técnica Inicial en sitio por ${AUDIT_PRICE} COP: reviso el estado real de sus equipos, discos y red en Montería y le entrego un diagnóstico profesional. Si decide activar cualquiera de nuestros planes empresariales, abonamos esos ${AUDIT_PRICE} al 100% a su primera mensualidad. El diagnóstico en nuestro taller sigue siendo gratis.`,
   ctaLabel: `Agendar Auditoría Abonable de ${AUDIT_PRICE}`,
   whatsappMessage: `Hola Fernando, me gustaría agendar la Auditoría Técnica Inicial (${AUDIT_PRICE} abonables a un plan) para mi negocio en Montería.`,
 };

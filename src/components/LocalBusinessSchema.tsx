@@ -9,6 +9,8 @@ import {
   corporatePlan,
   maintenancePlans,
 } from '@/data/plans';
+import { compactServices, getServiceStartingPrice } from '@/data/servicesCompact';
+import { parseCop } from '@/data/cop';
 
 interface PricedServiceOffer {
   name: string;
@@ -82,6 +84,21 @@ const PRICED_PLAN_OFFERS: PricedServiceOffer[] = [
     unitCode: 'MON',
   },
 ];
+
+/** One-off PC services with published prices, quoted as "desde" (minPrice). */
+const PRICED_PC_OFFERS: PricedServiceOffer[] = compactServices.flatMap((service) => {
+  const from = getServiceStartingPrice(service);
+  if (!from) {
+    return [];
+  }
+  return [
+    {
+      name: `${service.title} en Montería`,
+      description: `${service.description} Desde ${from} COP.${service.priceNote ? ` ${service.priceNote}` : ''}`,
+      minPrice: String(parseCop(from)),
+    },
+  ];
+});
 
 function buildPricedOffer({ name, description, price, minPrice, unitCode }: PricedServiceOffer) {
   return {
@@ -177,11 +194,6 @@ export default function LocalBusinessSchema() {
       'Diagnóstico de Hardware y Software',
       'Recuperación de Datos',
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5.0',
-      reviewCount: '92',
-    },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Catálogo de Servicios y Ensambles',
@@ -208,27 +220,11 @@ export default function LocalBusinessSchema() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Mantenimiento Preventivo & Optimización Térmica',
-            description:
-              'Limpieza profunda por ultrasonido/aire comprimido, cambio de pasta térmica de alta conductividad y thermal pads.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
             name: 'Reparación de PC y Portátiles',
             description: 'Diagnóstico completo y reparación de hardware y software.',
           },
         },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Recuperación de Datos',
-            description: 'Rescate de información de discos mecánicos dañados y unidades SSD.',
-          },
-        },
+        ...PRICED_PC_OFFERS.map(buildPricedOffer),
         ...PRICED_PLAN_OFFERS.map(buildPricedOffer),
       ],
     },

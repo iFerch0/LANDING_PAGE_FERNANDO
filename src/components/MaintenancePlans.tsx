@@ -20,7 +20,7 @@ const MaintenancePlans: React.FC = () => {
       <div className={styles.container}>
         {/* Header — same numbered editorial pattern as the other sections */}
         <div className={styles.header} data-reveal="up">
-          <span className={styles.sectionNum}>03</span>
+          <span className={styles.sectionNum}>04</span>
           <div className={styles.headerContent}>
             <h2 id="plans-title" className={styles.title}>
               {PLANS_SECTION.titleLead}{' '}
@@ -49,11 +49,35 @@ const MaintenancePlans: React.FC = () => {
           </a>
         </aside>
 
+        {/* Audience switch: CSS-only (radio + :has), so the section stays a server component */}
+        <div className={styles.audienceSwitch} role="radiogroup" aria-label="Tipo de cliente">
+          <label className={styles.audienceOption}>
+            <input
+              type="radio"
+              name="plan-audience"
+              value="negocio"
+              defaultChecked
+              className={styles.audienceInput}
+            />
+            <span>Negocios y oficinas</span>
+          </label>
+          <label className={styles.audienceOption}>
+            <input
+              type="radio"
+              name="plan-audience"
+              value="hogar"
+              className={styles.audienceInput}
+            />
+            <span>Hogar y gamers</span>
+          </label>
+        </div>
+
         <div className={styles.grid} data-reveal-stagger>
           {maintenancePlans.map((plan) => (
             <article
               key={plan.id}
               className={`${styles.card} ${plan.featured ? styles.cardFeatured : ''}`}
+              data-audience={plan.audience}
               data-reveal="scale"
             >
               {plan.featured && plan.badge ? (
@@ -78,9 +102,7 @@ const MaintenancePlans: React.FC = () => {
                 <span className={styles.quarterlyLabel}>Trimestre anticipado</span>
                 <p className={styles.quarterlyPrice}>
                   <span className={styles.quarterlyValue}>{plan.quarterly.price}</span>
-                  <span className={styles.quarterlySaving}>
-                    Ahorre {plan.quarterly.saving}
-                  </span>
+                  <span className={styles.quarterlySaving}>Ahorre {plan.quarterly.saving}</span>
                 </p>
                 <p className={styles.quarterlyBonus}>{plan.quarterly.bonus}</p>
               </div>
@@ -138,9 +160,7 @@ const MaintenancePlans: React.FC = () => {
           <summary className={styles.conditionsSummary}>
             <span className={styles.conditionsLabel}>{PLANS_SECTION.conditionsTitle}</span>
             <span className={styles.conditionsFacts}>{PLANS_SECTION.conditionsFacts}</span>
-            <span className={styles.conditionsHint}>
-              Ver los {planConditions.length} puntos
-            </span>
+            <span className={styles.conditionsHint}>Ver los {planConditions.length} puntos</span>
           </summary>
 
           <ul className={styles.conditionsList} aria-label="Condiciones de los planes">

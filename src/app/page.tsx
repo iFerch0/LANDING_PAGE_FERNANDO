@@ -34,10 +34,10 @@ export default function HomePage() {
         <Hero />
         <PcPortfolioSlider />
         <ServicesGrid />
-        <MaintenancePlans />
-        <WebDevServices />
         <Testimonials />
+        <MaintenancePlans />
         <AboutFernando />
+        <WebDevServices />
         <ContactForm />
       </main>
     </>

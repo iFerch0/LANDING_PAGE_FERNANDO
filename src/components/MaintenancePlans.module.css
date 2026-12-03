@@ -475,6 +475,64 @@
   line-height: var(--leading-normal);
 }
 
+/* ── Hogar / Negocios switch (CSS-only) ── */
+.audienceSwitch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.audienceOption {
+  position: relative;
+  cursor: pointer;
+}
+
+.audienceOption span {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-secondary);
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.audienceInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audienceInput:checked + span {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.audienceInput:focus-visible + span {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+.plans:has(.audienceInput[value='negocio']:checked) .card[data-audience='hogar'],
+.plans:has(.audienceInput[value='hogar']:checked) .card[data-audience='negocio'] {
+  display: none;
+}
+
+/* One visible card (Hogar) should not sit alone in a 4-column grid. */
+.plans:has(.audienceInput[value='hogar']:checked) .grid {
+  grid-template-columns: minmax(0, 420px);
+}
+
+.plans:has(.audienceInput[value='negocio']:checked) .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 /* ── Paid audit banner ── */
 .audit {
   display: grid;
@@ -660,5 +718,13 @@
     flex-direction: column;
     align-items: flex-start;
     padding: var(--space-5);
+  }
+}
+
+/* The audience-switch grid rules above out-rank the base breakpoints; restate them. */
+@media (max-width: 1024px) {
+  .plans:has(.audienceInput[value='negocio']:checked) .grid,
+  .plans:has(.audienceInput[value='hogar']:checked) .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

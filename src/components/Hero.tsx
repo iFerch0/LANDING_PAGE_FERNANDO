@@ -6,6 +6,8 @@ import HeroSliderStatic from './HeroSliderStatic';
 import styles from './Hero.module.css';
 import { CONTACT, whatsappUrl } from '@/data/contact';
 import { BUSINESS_HOURS_COMPACT } from '@/data/schedule';
+import { TRUST } from '@/data/trust';
+import { cheapestPlan } from '@/data/plans';
 import { usedEquipmentList } from '@/data/usedEquipment';
 import UsedEquipmentBanner from './UsedEquipmentBanner';
 import UsedEquipmentModal from './UsedEquipmentModal';
@@ -37,7 +39,7 @@ const Hero: React.FC = () => {
             <div className={styles.headlines}>
               <p className={styles.question}>¿Su PC tarda más de 5 minutos en encender?</p>
               <h1 className={styles.title}>
-                <span className={styles.titleLine}>Lo arreglamos</span>
+                <span className={styles.titleLine}>Lo revisamos</span>
                 <span className={styles.titleEmphasis}>HOY mismo</span>
               </h1>
             </div>
@@ -50,7 +52,8 @@ const Hero: React.FC = () => {
 
             {/* Description */}
             <p className={styles.description}>
-              Diagnóstico, reparación y mantenimiento de PCs, portátiles y equipos de escritorio. Repuestos originales y garantía en cada reparación.
+              Diagnóstico gratis en taller el mismo día. Reparación y mantenimiento de PCs,
+              portátiles y equipos de escritorio con repuestos originales y garantía de 30 días.
             </p>
 
             {/* CTAs */}
@@ -63,7 +66,7 @@ const Hero: React.FC = () => {
               >
                 <WhatsAppIcon className={styles.ctaIcon} />
                 Diagnóstico Gratuito
-                <span className={styles.ctaSub}>Respuesta en minutos</span>
+                <span className={styles.ctaSub}>En taller · Respuesta en minutos</span>
               </a>
               <a href={`tel:${CONTACT.phone}`} className={`${styles.cta} ${styles.ctaSecondary}`}>
                 <PhoneIcon className={styles.ctaIcon} />
@@ -71,6 +74,10 @@ const Hero: React.FC = () => {
                 <span className={styles.ctaSub}>{BUSINESS_HOURS_COMPACT}</span>
               </a>
             </div>
+
+            <a href="#planes" className={styles.plansLink}>
+              ¿Tiene un negocio u oficina? Planes de mantenimiento desde {cheapestPlan.price}/mes →
+            </a>
           </div>
 
           {/* Slider Column */}
@@ -85,7 +92,8 @@ const Hero: React.FC = () => {
         <div className={styles.statsGrid}>
           <div className={`${styles.statItem} ${styles.statHighlight}`}>
             <span className={styles.statNumber}>
-              500<span className={styles.statUnit}>+</span>
+              {TRUST.pcsRepaired.replace('+', '')}
+              <span className={styles.statUnit}>+</span>
             </span>
             <span className={styles.statLabel}>PCs Reparadas</span>
             <span className={styles.statSub}>Clientes satisfechos</span>
@@ -93,21 +101,24 @@ const Hero: React.FC = () => {
 
           <div className={styles.statItem}>
             <span className={styles.statNumber}>
-              4.9<span className={styles.statUnit}>/5</span>
+              {TRUST.rating}
+              <span className={styles.statUnit}>/{TRUST.ratingScale}</span>
             </span>
             <span className={styles.statLabel}>Calificación</span>
           </div>
 
           <div className={styles.statItem}>
             <span className={styles.statNumberSmall}>
-              &lt;24<span className={styles.statUnit}>h</span>
+              {TRUST.responseTime}
+              <span className={styles.statUnit}>h</span>
             </span>
             <span className={styles.statLabel}>Tiempo de Respuesta</span>
           </div>
 
           <div className={styles.statItem}>
             <span className={styles.statNumberSmall}>
-              30<span className={styles.statUnit}>d</span>
+              {TRUST.warrantyDays}
+              <span className={styles.statUnit}>d</span>
             </span>
             <span className={styles.statLabel}>Garantía</span>
           </div>

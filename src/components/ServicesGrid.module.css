@@ -454,6 +454,150 @@
   color: var(--color-text-inverse);
 }
 
+/* ── Service prices: "Desde" + closed native disclosure ── */
+.servicePricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.serviceFrom {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-tertiary);
+}
+
+.serviceFrom strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: normal;
+  color: var(--color-accent);
+}
+
+.priceSummary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.priceSummary:hover {
+  color: var(--color-accent);
+}
+
+.priceSummary:focus-visible,
+.comboStripLink:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+.priceList {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.priceRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.priceAmount {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  color: var(--color-text);
+}
+
+.priceNote {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  line-height: var(--leading-normal);
+}
+
+/* ── PC combo strip (same frame as the console banner) ── */
+.comboStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-8);
+  margin-top: var(--space-8);
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-left: 3px solid var(--color-accent);
+}
+
+.comboStripMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.comboStripTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.comboStripPrice {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-tertiary);
+}
+
+.comboStripPrice strong {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-accent);
+}
+
+.comboStripSavings {
+  color: var(--color-success);
+  font-weight: var(--weight-semibold);
+}
+
+.comboStripOthers {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.comboStripLink,
+.comboStripLink:link,
+.comboStripLink:visited {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.comboStripLink:hover {
+  color: var(--color-accent);
+}
+
 /* ── Responsive ── */
 @media (max-width: 1024px) {
   .servicesList {
@@ -500,6 +644,7 @@
   }
 
   .promo,
+  .comboStrip,
   .consoleBanner {
     flex-direction: column;
     text-align: left;

@@ -7,6 +7,7 @@ import MaintenanceFaq from '../MaintenanceFaq';
 import { metadata as homeMetadata } from '@/app/page';
 import { buildLlmsTxt } from '@/data/llmsTxt';
 import { maintenanceFaq } from '@/data/faq';
+import { compactServices, getServiceStartingPrice } from '@/data/servicesCompact';
 import {
   BACKUP_PRICE,
   FEES,
@@ -55,7 +56,7 @@ describe('SEO schemas and metadata', () => {
     expect(data.sameAs.length).toBeGreaterThanOrEqual(4);
   });
 
-  it('declares exactly the priced offer in plan order, audit and add-on last', () => {
+  it('declares exactly the priced offers: PC services, plans in order, audit and add-on last', () => {
     const { data, offers } = getOffers();
 
     expect(data['@id']).toBe(`${SITE_URL}/#localbusiness`);
@@ -63,13 +64,17 @@ describe('SEO schemas and metadata', () => {
     expect(data.hasMap).toBe('https://share.google/MTkICNETWOdxkKq9o');
 
     const priced = offers.filter(
-      (offer) => offer.priceSpecification?.price || offer.priceSpecification?.minPrice,
+      (offer) => offer.priceSpecification?.price || offer.priceSpecification?.minPrice
     );
     const prices = priced.map(
-      (offer) => offer.priceSpecification.price ?? offer.priceSpecification.minPrice,
+      (offer) => offer.priceSpecification.price ?? offer.priceSpecification.minPrice
     );
 
     expect(prices).toEqual([
+      ...compactServices.flatMap((service) => {
+        const from = getServiceStartingPrice(service);
+        return from ? [copAmount(from)] : [];
+      }),
       ...maintenancePlans.map((plan) => copAmount(plan.price)),
       copAmount(corporatePlan.floorPerEquipo),
       copAmount(auditOffer.price),
@@ -124,7 +129,7 @@ describe('SEO schemas and metadata', () => {
   it('keeps Next.js static assets, images, and fonts crawlable in robots.txt', () => {
     const robotsSource = fs.readFileSync(
       path.join(process.cwd(), 'src/app/robots.txt/route.ts'),
-      'utf8',
+      'utf8'
     );
     expect(robotsSource).not.toContain('Disallow: /_next/static/');
     expect(robotsSource).not.toContain('Disallow: /_next/image/');

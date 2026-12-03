@@ -19,6 +19,6 @@ describe('ServicesGrid Component', () => {
 
   it('shows duration info', () => {
     render(<ServicesGrid />);
-    expect(screen.getByText('Mismo día')).toBeInTheDocument();
+    expect(screen.getByText('Diagnóstico el mismo día')).toBeInTheDocument();
   });
 });

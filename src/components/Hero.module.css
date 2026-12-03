@@ -161,6 +161,27 @@
   padding-top: var(--space-2);
 }
 
+.plansLink,
+.plansLink:link,
+.plansLink:visited {
+  align-self: flex-start;
+  margin-top: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.plansLink:hover {
+  color: var(--color-text);
+}
+
+.plansLink:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
 .cta {
   display: inline-flex;
   align-items: center;

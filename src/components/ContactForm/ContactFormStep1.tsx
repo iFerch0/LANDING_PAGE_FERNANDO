@@ -50,8 +50,8 @@ export default function ContactFormStep1({
               </option>
             ))}
           </optgroup>
-          <optgroup label="Para Empresas">
-            {SERVICE_OPTIONS.filter((s) => s.group === 'Empresas').map((s) => (
+          <optgroup label="Planes de mantenimiento">
+            {SERVICE_OPTIONS.filter((s) => s.group === 'Planes').map((s) => (
               <option key={s.value} value={s.value}>
                 {s.label}
               </option>

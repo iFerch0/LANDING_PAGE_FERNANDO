@@ -5,7 +5,14 @@ import Link from 'next/link';
 import { ClockIcon, CheckCircleIcon, GamepadIcon, WhatsAppIcon } from './Icons';
 import styles from './ServicesGrid.module.css';
 import { whatsappUrl } from '@/data/contact';
-import { compactServices } from '@/data/servicesCompact';
+import {
+  compactServices,
+  featuredPcCombo,
+  getPcComboWhatsAppUrl,
+  getServiceStartingPrice,
+  getServiceWhatsAppUrl,
+  pcCombos,
+} from '@/data/servicesCompact';
 import { CONSOLE_STARTING_PRICE, formatCop, maxConsoleComboSavings } from '@/data/consoles';
 
 const ServicesGrid: React.FC = () => {
@@ -30,15 +37,16 @@ const ServicesGrid: React.FC = () => {
           <div>
             <p className={styles.featuredLabel}>Servicio más solicitado · HW-REP-01</p>
             <h3 className={styles.featuredTitle}>Reparación de Hardware</h3>
-            <p className={styles.featuredSub}>Diagnóstico y reparación el mismo día</p>
+            <p className={styles.featuredSub}>Diagnóstico gratis el mismo día</p>
             <p className={styles.featuredDesc}>
               Diagnóstico y reparación de componentes dañados, reemplazo de piezas con repuestos
-              originales. Mismo día en la mayoría de casos.
+              originales. El tiempo de reparación depende del daño y se lo confirmamos con el
+              diagnóstico.
             </p>
             <div className={styles.featuredMeta}>
               <span className={styles.featuredDuration}>
                 <ClockIcon size={14} />
-                Mismo día
+                Diagnóstico el mismo día
               </span>
             </div>
             <a
@@ -74,6 +82,7 @@ const ServicesGrid: React.FC = () => {
         <div className={styles.servicesList} data-reveal-stagger>
           {compactServices.map((service) => {
             const IconComponent = service.icon;
+            const startingPrice = getServiceStartingPrice(service);
             return (
               <article
                 key={service.title}
@@ -98,8 +107,29 @@ const ServicesGrid: React.FC = () => {
                     </div>
                   ))}
                 </div>
+                {startingPrice && service.prices ? (
+                  <div className={styles.servicePricing}>
+                    <p className={styles.serviceFrom}>
+                      Desde <strong>{startingPrice}</strong> COP
+                    </p>
+                    <details className={styles.priceDetails}>
+                      <summary className={styles.priceSummary}>Ver precios</summary>
+                      <ul className={styles.priceList}>
+                        {service.prices.map((row) => (
+                          <li key={row.id} className={styles.priceRow}>
+                            <span>{row.label}</span>
+                            <span className={styles.priceAmount}>{row.price}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {service.priceNote ? (
+                        <p className={styles.priceNote}>{service.priceNote}</p>
+                      ) : null}
+                    </details>
+                  </div>
+                ) : null}
                 <a
-                  href={whatsappUrl('Hola, necesito ayuda con mi computador')}
+                  href={getServiceWhatsAppUrl(service)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.serviceCta}
@@ -119,6 +149,47 @@ const ServicesGrid: React.FC = () => {
               </article>
             );
           })}
+        </div>
+
+        {/* PC combos: one strip, featured combo first */}
+        <div className={styles.comboStrip} data-reveal="up">
+          <div className={styles.comboStripMain}>
+            <span className={styles.consoleBannerBadge}>Combo · {featuredPcCombo.name}</span>
+            <p className={styles.comboStripTitle}>{featuredPcCombo.includes.join(' + ')}</p>
+            <p className={styles.comboStripPrice}>
+              <strong>{formatCop(featuredPcCombo.price)}</strong>{' '}
+              <s>{formatCop(featuredPcCombo.regularPrice)}</s>{' '}
+              <span className={styles.comboStripSavings}>
+                Ahorre {formatCop(featuredPcCombo.savings)}
+              </span>
+            </p>
+            <p className={styles.comboStripOthers}>
+              También:{' '}
+              {pcCombos
+                .filter((combo) => combo.id !== featuredPcCombo.id)
+                .map((combo, index) => (
+                  <React.Fragment key={combo.id}>
+                    {index > 0 ? ' · ' : null}
+                    <a
+                      href={getPcComboWhatsAppUrl(combo)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.comboStripLink}
+                    >
+                      {combo.name} {formatCop(combo.price)}
+                    </a>
+                  </React.Fragment>
+                ))}
+            </p>
+          </div>
+          <a
+            href={getPcComboWhatsAppUrl(featuredPcCombo)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.consoleBannerCta}
+          >
+            Pedir combo →
+          </a>
         </div>
 
         {/* Console Maintenance Callout */}

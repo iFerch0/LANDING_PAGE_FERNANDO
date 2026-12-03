@@ -1,6 +1,7 @@
 import React from 'react';
 import { SendIcon, WhatsAppIcon } from '@/components/Icons';
 import type { ContactFormData, FormErrors } from '@/types/forms';
+import { TRUST } from '@/data/trust';
 import styles from '@/components/ContactForm.module.css';
 
 const MAX_DESCRIPTION_LENGTH = 500;
@@ -50,7 +51,10 @@ export default function ContactFormStep2({
       </div>
 
       <div className={styles.socialProof}>
-        <strong>★★★★★ 4.9/5</strong> — 50+ clientes satisfechos
+        <strong>
+          ★★★★★ {TRUST.rating}/{TRUST.ratingScale}
+        </strong>{' '}
+        — {TRUST.pcsRepaired} PCs reparadas en Montería
       </div>
 
       <div className={styles.stepActions}>

@@ -1,6 +1,7 @@
 import { CONTACT, SITE_URL } from './contact';
 import { auditOffer, backupAddOn, corporatePlan, maintenancePlans, planConditions } from './plans';
 import { consoleCombos, consoleServices, formatCop } from './consoles';
+import { compactServices, pcCombos } from './servicesCompact';
 
 /**
  * Canonical facts for AI assistants, generated from the same data the page
@@ -32,6 +33,21 @@ ${plans}
 - Plan Corporativo: desde ${corporatePlan.floorPerEquipo} COP por equipo al mes para ${corporatePlan.minEquipos} o más equipos.
 - ${auditOffer.label}: ${auditOffer.price} COP, abonable al 100% a la primera mensualidad al activar un plan empresarial.
 - ${backupAddOn.label}: ${backupAddOn.price} COP por equipo al mes.
+
+## Servicios técnicos de PC (precios por servicio)
+
+${compactServices
+  .flatMap((service) =>
+    (service.prices ?? []).map((row) => `- ${service.title} — ${row.label}: ${row.price} COP.`)
+  )
+  .join('\n')}
+${pcCombos
+  .map(
+    (combo) =>
+      `- Combo ${combo.name}: ${formatCop(combo.price)} COP (${combo.includes.join(' + ')}; ahorra ${formatCop(combo.savings)} COP).`
+  )
+  .join('\n')}
+- Diagnóstico en taller gratis. Recuperación de datos solo por daño lógico y solo se cobra si se recupera la información; no atendemos daño físico del disco.
 
 ## Mantenimiento de consolas
 

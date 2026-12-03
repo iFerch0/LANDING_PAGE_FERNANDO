@@ -1,5 +1,6 @@
 import { whatsappUrl } from './contact';
 import { FEES } from './plans';
+import { formatCop, parseCop } from './cop';
 
 /**
  * Pricing pattern for /consolas:
@@ -64,12 +65,7 @@ export interface ConsoleFaqItem {
   answer: string;
 }
 
-/** Formats a COP amount the way the site prints prices: 84900 -> "$84.900". */
-export const formatCop = (amount: number): string =>
-  `$${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
-
-/** Parses a printed COP price back to a number: "$84.900" -> 84900. */
-export const parseCop = (formatted: string): number => Number(formatted.replace(/\D/g, ''));
+export { formatCop, parseCop };
 
 /** Hook: a disk, SSD, system or joystick service added to a maintenance. */
 const ADD_ON = 20_000;
@@ -226,7 +222,9 @@ export const consoleServices: ConsoleServiceItem[] = [
 
 const serviceById = (id: string): ConsoleServiceItem => {
   const item = consoleServices.find((service) => service.id === id);
-  if (!item) {throw new Error(`Unknown console service: ${id}`);}
+  if (!item) {
+    throw new Error(`Unknown console service: ${id}`);
+  }
   return item;
 };
 

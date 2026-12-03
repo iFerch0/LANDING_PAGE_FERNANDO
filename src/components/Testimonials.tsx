@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Script from 'next/script';
 import { elfsightConfig } from '@/data/testimonials';
+import { TRUST } from '@/data/trust';
 import styles from './Testimonials.module.css';
 
 const Testimonials = () => {
@@ -37,7 +38,7 @@ const Testimonials = () => {
       <div className={styles.container}>
         {/* Header — numbered */}
         <div className={styles.header} data-reveal="up">
-          <span className={styles.sectionNum}>05</span>
+          <span className={styles.sectionNum}>03</span>
           <div className={styles.headerContent}>
             <h2 className={styles.title}>
               Lo que dicen <span className={styles.titleAccent}>nuestros clientes</span>
@@ -75,7 +76,7 @@ const Testimonials = () => {
           <span className={styles.trustDivider} aria-hidden="true" />
 
           <div className={styles.trustItem}>
-            <span className={styles.trustValue}>4.9</span>
+            <span className={styles.trustValue}>{TRUST.rating}</span>
             <div className={styles.trustStars}>
               {[1, 2, 3, 4, 5].map((star) => (
                 <svg key={star} width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
