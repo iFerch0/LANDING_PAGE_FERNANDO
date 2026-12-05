@@ -12,6 +12,8 @@ export const CONTACT = {
   longitude: '-75.8903534',
 } as const;
 
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/iFerch0/';
+
 export const SITE_URL = 'https://www.ferchotecnico.com';
 
 export const whatsappUrl = (message: string) =>

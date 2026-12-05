@@ -4,7 +4,6 @@ import React, { useState, useEffect, useCallback, useRef, useSyncExternalStore }
 import Image from 'next/image';
 import Link from 'next/link';
 import { HERO_SLIDES, type HeroSlide } from '../data/heroSlides';
-import ConsoleBlueprint from './ConsoleBlueprint';
 import styles from './HeroSlider.module.css';
 import { ChevronLeftIcon, ChevronRightIcon, WhatsAppIcon } from './Icons';
 
@@ -18,15 +17,41 @@ const subscribeToReducedMotion = (onChange: () => void) => {
 };
 const getReducedMotion = () => window.matchMedia?.(REDUCED_MOTION_QUERY).matches ?? false;
 
-function SlideVisual({ slide, priority }: { slide: HeroSlide; priority: boolean }) {
-  if (slide.kind === 'consoles') {
-    return (
-      <div className={styles.consolesVisual} role="img" aria-label={slide.alt}>
-        <ConsoleBlueprint />
-      </div>
-    );
-  }
+/** Small inline icons for the panel; aria-hidden because the text says it all. */
+const CheckIcon = () => (
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="3"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
 
+const ArrowIcon = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="12 5 19 12 12 19" />
+  </svg>
+);
+
+function SlideVisual({ slide, priority }: { slide: HeroSlide; priority: boolean }) {
   if (slide.kind === 'beforeAfter' && slide.beforeSrc && slide.afterSrc) {
     return (
       <div className={styles.beforeAfter} role="img" aria-label={slide.alt}>
@@ -189,12 +214,23 @@ const HeroSliderStatic: React.FC = () => {
           </div>
         ))}
 
-        <div className={styles.topBar}>
+        {/* Bottom fade: the photo melts into the panel below */}
+        <div className={styles.fade} aria-hidden="true" />
+
+        {/* Pill toolbar: ‹ 1/4 › | pause */}
+        <div className={styles.toolbar}>
+          <button className={styles.navButton} onClick={prev} aria-label="Anterior" type="button">
+            <ChevronLeftIcon className={styles.navIcon} />
+          </button>
           <div className={styles.counter} aria-hidden="true">
             <span className={styles.counterCurrent}>{current + 1}</span>
             <span className={styles.counterDivider}>/</span>
             <span className={styles.counterTotal}>{slides.length}</span>
           </div>
+          <button className={styles.navButton} onClick={next} aria-label="Siguiente" type="button">
+            <ChevronRightIcon className={styles.navIcon} />
+          </button>
+          <span className={styles.toolbarDivider} aria-hidden="true" />
           {/* Pause / play: autoplay must be stoppable without a mouse */}
           <button
             className={styles.pauseButton}
@@ -206,66 +242,79 @@ const HeroSliderStatic: React.FC = () => {
             {isUserPaused ? '▶' : '❚❚'}
           </button>
         </div>
+
+        {/* One segment per slide: shows progress and jumps to that slide */}
+        <div className={styles.segments}>
+          {slides.map((slide, index) => {
+            const isCurrent = index === current;
+            return (
+              <button
+                key={slide.id}
+                className={`${styles.segment} ${isCurrent ? styles.segmentCurrent : ''}`}
+                onClick={() => goTo(index)}
+                aria-label={`Ir a imagen ${index + 1}: ${slide.title}`}
+                aria-current={isCurrent ? 'true' : undefined}
+                type="button"
+              >
+                <span
+                  key={isCurrent ? progressKey : 'idle'}
+                  className={`${styles.segmentFill} ${isCurrent && isPlaying ? styles.animate : ''}`}
+                />
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* ── Panel: offer + CTA on a solid surface, below the photo ── */}
-      <div className={styles.panel}>
-        <div className={styles.progress} aria-hidden="true">
-          <div
-            key={progressKey}
-            className={`${styles.progressFill} ${isPlaying ? styles.animate : ''}`}
-          />
-        </div>
+      <div
+        key={active.id}
+        className={styles.panel}
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label={`${current + 1} de ${slides.length}: ${active.title}`}
+        aria-live={isPlaying ? 'off' : 'polite'}
+      >
+        <span className={styles.captionTag}>{active.tag}</span>
+        <p className={styles.captionTitle}>{active.title}</p>
 
-        <div
-          key={active.id}
-          className={styles.caption}
-          role="group"
-          aria-roledescription="diapositiva"
-          aria-label={`${current + 1} de ${slides.length}: ${active.title}`}
-          aria-live={isPlaying ? 'off' : 'polite'}
-        >
-          <span className={styles.captionTag}>{active.tag}</span>
-          <p className={styles.captionTitle}>{active.title}</p>
-          <div className={styles.captionRow}>
-            <p className={styles.captionOffer}>{active.offer}</p>
-            {active.cta.external ? (
-              <a
-                href={active.cta.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.captionCta}
-              >
-                <WhatsAppIcon size={14} />
-                {active.cta.label}
-              </a>
-            ) : (
-              <Link href={active.cta.href} className={styles.captionCta}>
-                {active.cta.label} →
-              </Link>
-            )}
-          </div>
-        </div>
+        <ul className={styles.highlights}>
+          {active.highlights.map((item) => (
+            <li key={item} className={styles.highlight}>
+              <CheckIcon />
+              {item}
+            </li>
+          ))}
+        </ul>
 
-        <div className={styles.controls}>
-          <button className={styles.navButton} onClick={prev} aria-label="Anterior" type="button">
-            <ChevronLeftIcon className={styles.navIcon} />
-          </button>
-          <div className={styles.dots}>
-            {slides.map((slide, index) => (
-              <button
-                key={slide.id}
-                className={`${styles.dot} ${index === current ? styles.active : ''}`}
-                onClick={() => goTo(index)}
-                aria-label={`Ir a imagen ${index + 1}: ${slide.title}`}
-                aria-current={index === current ? 'true' : undefined}
-                type="button"
-              />
-            ))}
-          </div>
-          <button className={styles.navButton} onClick={next} aria-label="Siguiente" type="button">
-            <ChevronRightIcon className={styles.navIcon} />
-          </button>
+        <div className={styles.captionRow}>
+          <p className={styles.price}>
+            {active.price.label ? (
+              <span className={styles.priceLabel}>{active.price.label}</span>
+            ) : null}
+            <span className={styles.priceLine}>
+              <span className={styles.priceAmount}>{active.price.amount}</span>
+              {active.price.suffix ? (
+                <span className={styles.priceSuffix}>{active.price.suffix}</span>
+              ) : null}
+            </span>
+          </p>
+          {active.cta.external ? (
+            <a
+              href={active.cta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.captionCta}
+            >
+              <WhatsAppIcon size={16} />
+              {active.cta.label}
+            </a>
+          ) : (
+            <Link href={active.cta.href} className={styles.captionCta}>
+              {active.cta.label}
+              <ArrowIcon />
+            </Link>
+          )}
         </div>
       </div>
     </div>

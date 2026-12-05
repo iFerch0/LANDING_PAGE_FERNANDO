@@ -16,6 +16,7 @@ import {
   cheapestPlan,
   copAmount,
   corporatePlan,
+  schoolDayOffer,
   maintenancePlans,
   planConditions,
   priciestPlan,
@@ -77,6 +78,7 @@ describe('SEO schemas and metadata', () => {
       }),
       ...maintenancePlans.map((plan) => copAmount(plan.price)),
       copAmount(corporatePlan.floorPerEquipo),
+      copAmount(schoolDayOffer.pricePerEquipo),
       copAmount(auditOffer.price),
       copAmount(backupAddOn.price),
     ]);

@@ -294,6 +294,14 @@
   margin-bottom: var(--space-8);
 }
 
+.schoolTitle {
+  margin: var(--space-1) 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
 .corporateText {
   font-family: var(--font-body);
   font-size: var(--text-sm);

@@ -244,6 +244,16 @@
   z-index: 40;
 }
 
+/* Invisible bridge over the gap, so the pointer never leaves the dropdown on its way down */
+.dropdownMenu::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
 .dropdownMenuOpen {
   opacity: 1;
   visibility: visible;
@@ -497,6 +507,10 @@
     visibility: visible;
     transform: none;
     pointer-events: auto;
+    display: none;
+  }
+
+  .dropdownMenu::before {
     display: none;
   }
 

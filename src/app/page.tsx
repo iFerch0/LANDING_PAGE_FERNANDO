@@ -36,8 +36,8 @@ export default function HomePage() {
         <ServicesGrid />
         <Testimonials />
         <MaintenancePlans />
-        <AboutFernando />
         <WebDevServices />
+        <AboutFernando />
         <ContactForm />
       </main>
     </>

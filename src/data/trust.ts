@@ -5,8 +5,12 @@
  * for LocalBusiness; the real reviews come from the Google widget.
  */
 export const TRUST = {
-  rating: '4.9',
+  /** Matches the Google Business profile (the review widget shows the live value). */
+  rating: '5.0',
   ratingScale: '5',
+  /** Rounded down on purpose so it stays true as new reviews arrive. */
+  googleReviewsCount: '100+',
+  googleReviewsUrl: 'https://share.google/lhu08fZ7BkXA9JMeB',
   pcsRepaired: '500+',
   /** The only time promise on the site: diagnosis, not repair, is same-day. */
   sameDayPromise: 'Diagnóstico el mismo día',

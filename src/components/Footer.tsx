@@ -2,7 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './Footer.module.css';
-import { CONTACT, whatsappUrl } from '@/data/contact';
+import { CONTACT, LINKEDIN_URL, whatsappUrl } from '@/data/contact';
 import { businessHours } from '@/data/footer';
 
 const Footer = () => {
@@ -58,7 +58,7 @@ const Footer = () => {
                   </svg>
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/iFerch0/"
+                  href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"

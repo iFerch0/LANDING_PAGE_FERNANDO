@@ -7,7 +7,7 @@ describe('Hero Component', () => {
 
     const title = screen.getByRole('heading', { level: 1 });
     expect(title).toBeInTheDocument();
-    expect(title).toHaveTextContent(/Lo revisamos/i);
+    expect(title).toHaveTextContent(/Lo reviso/i);
   });
 
   it('displays contact buttons', () => {

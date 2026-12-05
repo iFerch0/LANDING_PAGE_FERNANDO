@@ -5,7 +5,13 @@ import Image from 'next/image';
 import ImageZoom from '../ImageZoom';
 import styles from './PcPortfolioSlider.module.css';
 import { whatsappUrl } from '@/data/contact';
-import { builds, maintenance, PortfolioMaintenance } from '@/data/portfolio';
+import {
+  builds,
+  getBuildDeliveryLabel,
+  maintenance,
+  PortfolioMaintenance,
+  type PcSpec,
+} from '@/data/portfolio';
 import { CpuIcon, WrenchIcon, DiagnosticIcon, CheckCircleIcon, ZapIcon } from '../Icons';
 
 const isVideo = (src: string) => /\.(mp4|webm|ogg|mov)$/i.test(src);
@@ -16,6 +22,9 @@ const isVideo = (src: string) => /\.(mp4|webm|ogg|mov)$/i.test(src);
  * slider never needs to fetch video bytes just to paint a frame.
  */
 const posterFor = (src: string) => src.replace(/\.(mp4|webm|ogg|mov)$/i, '.poster.jpg');
+
+/** Shown up front; the rest of the parts stay behind "Ver todas las piezas". */
+const MAIN_SPEC_LABELS = new Set(['CPU', 'GPU', 'iGPU', 'RAM', 'SSD']);
 
 type TabType = 'builds' | 'maintenance';
 
@@ -75,6 +84,17 @@ const PcPortfolioSlider: React.FC = () => {
 
   // Current build data
   const build = builds[currentBuildIdx] || builds[0];
+  const mainSpecs = build.specs.filter((spec) => MAIN_SPEC_LABELS.has(spec.label));
+  const otherSpecs = build.specs.filter((spec) => !MAIN_SPEC_LABELS.has(spec.label));
+  const renderSpec = (spec: PcSpec) => (
+    <div key={spec.label} className={styles.specRow}>
+      <span className={styles.specLabel}>{spec.label}</span>
+      <div className={styles.specContent}>
+        <span className={styles.specValue}>{spec.value}</span>
+        <span className={styles.specDetail}>{spec.detail}</span>
+      </div>
+    </div>
+  );
   const totalBuildImages = build.images ? build.images.length : 0;
   const safeBuildImageIndex = currentBuildImage < totalBuildImages ? currentBuildImage : 0;
   const hasBuildImages = totalBuildImages > 0 && Boolean(build.images[safeBuildImageIndex]);
@@ -118,7 +138,7 @@ const PcPortfolioSlider: React.FC = () => {
               </h2>
               <p className={styles.subtitle}>
                 {activeTab === 'builds'
-                  ? 'Builds personalizados, especificados y ensamblados para cada cliente'
+                  ? 'PCs armados a la medida de cada cliente, con fotos reales del ensamble'
                   : 'Evidencia real de limpieza profunda, repaste térmico y optimización de hardware'}
               </p>
             </div>
@@ -149,16 +169,112 @@ const PcPortfolioSlider: React.FC = () => {
 
         {/* Slider Area */}
         <div className={styles.slider}>
+          {/* Navigation Controls — above the card so visitors see there are more */}
+          {totalItems > 1 && (
+            <div className={styles.navigation}>
+              {/* Botón Ensamble Anterior */}
+              <button
+                onClick={prev}
+                className={`${styles.navBtn} ${styles.navBtnPrev}`}
+                aria-label={
+                  activeTab === 'builds' ? 'Ver ensamble anterior' : 'Ver mantenimiento anterior'
+                }
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+                <span className={styles.navBtnText}>
+                  {activeTab === 'builds' ? 'Ensamble Anterior' : 'Anterior'}
+                </span>
+              </button>
+
+              {/* Indicador Central: Badge y Barra de Segmentos */}
+              <div className={styles.navCenter}>
+                <div className={styles.navCounterBadge}>
+                  <span className={styles.navCounterIcon} aria-hidden="true">
+                    {activeTab === 'builds' ? <CpuIcon size={14} /> : <WrenchIcon size={14} />}
+                  </span>
+                  <span className={styles.navCounterText}>
+                    {activeTab === 'builds' ? 'Ensamble' : 'Proyecto'}{' '}
+                    <strong className={styles.navCounterHighlight}>{currentIdx + 1}</strong> de{' '}
+                    <span>{totalItems}</span>
+                  </span>
+                </div>
+
+                <div
+                  className={styles.dots}
+                  role="tablist"
+                  aria-label={
+                    activeTab === 'builds' ? 'Lista de ensambles' : 'Lista de mantenimientos'
+                  }
+                >
+                  {Array.from({ length: totalItems }).map((_, i) => {
+                    const itemTitle =
+                      activeTab === 'builds'
+                        ? builds[i]?.name || `Ensamble ${i + 1}`
+                        : maintenance[i]?.title || `Mantenimiento ${i + 1}`;
+                    return (
+                      <button
+                        key={i}
+                        role="tab"
+                        aria-selected={i === currentIdx}
+                        className={`${styles.dot} ${i === currentIdx ? styles.dotActive : ''}`}
+                        onClick={() => goTo(i)}
+                        aria-label={`Ir al ${activeTab === 'builds' ? 'ensamble' : 'mantenimiento'} ${i + 1}: ${itemTitle}`}
+                        title={`${i + 1}. ${itemTitle}`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Botón Siguiente Ensamble (Destacado) */}
+              <button
+                onClick={next}
+                className={`${styles.navBtn} ${styles.navBtnNext}`}
+                aria-label={
+                  activeTab === 'builds' ? 'Ver siguiente ensamble' : 'Ver siguiente mantenimiento'
+                }
+              >
+                <span className={styles.navBtnText}>
+                  {activeTab === 'builds' ? 'Siguiente Ensamble' : 'Siguiente'}
+                </span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          )}
+
           {activeTab === 'builds' ? (
             /* ── Builds Card ── */
-            <div
-              className={styles.slide}
-              style={{ '--build-accent': build.accentColor } as React.CSSProperties}
-            >
+            <div className={styles.slide}>
               {/* Left column — photo gallery */}
               <div className={styles.visual}>
                 <div className={styles.buildBadge}>
-                  <span className={styles.buildId}>{build.id}</span>
+                  <span className={styles.buildId}>
+                    {getBuildDeliveryLabel(build.id) ?? build.id}
+                  </span>
                   <span className={styles.buildCategory} style={{ color: build.accentColor }}>
                     {build.category}
                   </span>
@@ -345,17 +461,15 @@ const PcPortfolioSlider: React.FC = () => {
               {/* Right column — specs + FPS + CTAs */}
               <div className={styles.specs}>
                 {/* Spec table */}
-                <div className={styles.specTable}>
-                  {build.specs.map((spec) => (
-                    <div key={spec.label} className={styles.specRow}>
-                      <span className={styles.specLabel}>{spec.label}</span>
-                      <div className={styles.specContent}>
-                        <span className={styles.specValue}>{spec.value}</span>
-                        <span className={styles.specDetail}>{spec.detail}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <div className={styles.specTable}>{mainSpecs.map(renderSpec)}</div>
+                {otherSpecs.length > 0 ? (
+                  <details key={build.id} className={styles.specMore}>
+                    <summary className={styles.specMoreSummary}>
+                      Ver todas las piezas ({build.specs.length})
+                    </summary>
+                    <div className={styles.specTable}>{otherSpecs.map(renderSpec)}</div>
+                  </details>
+                ) : null}
 
                 {/* Performance block */}
                 <div className={styles.performance}>
@@ -375,25 +489,41 @@ const PcPortfolioSlider: React.FC = () => {
 
                 {/* CTAs */}
                 <div className={styles.actions}>
+                  {build.budget ? (
+                    <p className={styles.budget}>
+                      Inversión aproximada: <strong>{build.budget}</strong>
+                    </p>
+                  ) : null}
+                  {build.clientSuppliedParts ? (
+                    <p className={styles.budget}>
+                      El cliente compró las piezas y me contrató solo el ensamble.{' '}
+                      <strong>¿Ya tiene sus piezas? Se las armo.</strong>
+                    </p>
+                  ) : null}
                   <a
                     href={whatsappUrl(
-                      `Hola, me interesa armar un PC personalizado similar al ${build.name} (${build.id})`
+                      `Hola, me interesa un PC como el ${build.name} (${build.id})`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.ctaPrimary}
                   >
-                    Hablemos de su Próximo PC
+                    Quiero un PC así
+                  </a>
+                  <a
+                    href={whatsappUrl('Hola, quiero armar un PC. Mi presupuesto es de: ')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.budgetLink}
+                  >
+                    ¿Otro presupuesto? Dígame cuánto quiere invertir y se lo armo →
                   </a>
                 </div>
               </div>
             </div>
           ) : (
             /* ── Maintenance (Before/After) Card ── */
-            <div
-              className={styles.slide}
-              style={{ '--build-accent': 'var(--color-accent)' } as React.CSSProperties}
-            >
+            <div className={styles.slide}>
               {/* Left column — Before/After Interactive Slider */}
               <div className={styles.visual}>
                 <div className={styles.buildBadge}>
@@ -551,104 +681,6 @@ const PcPortfolioSlider: React.FC = () => {
                   </a>
                 </div>
               </div>
-            </div>
-          )}
-
-          {/* Navigation Controls */}
-          {totalItems > 1 && (
-            <div
-              className={styles.navigation}
-              style={
-                activeTab === 'builds'
-                  ? ({ '--slider-accent': build.accentColor } as React.CSSProperties)
-                  : ({ '--slider-accent': 'var(--color-accent)' } as React.CSSProperties)
-              }
-            >
-              {/* Botón Ensamble Anterior */}
-              <button
-                onClick={prev}
-                className={`${styles.navBtn} ${styles.navBtnPrev}`}
-                aria-label={activeTab === 'builds' ? 'Ver ensamble anterior' : 'Ver mantenimiento anterior'}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-                <span className={styles.navBtnText}>
-                  {activeTab === 'builds' ? 'Ensamble Anterior' : 'Anterior'}
-                </span>
-              </button>
-
-              {/* Indicador Central: Badge y Barra de Segmentos */}
-              <div className={styles.navCenter}>
-                <div className={styles.navCounterBadge}>
-                  <span className={styles.navCounterIcon} aria-hidden="true">
-                    {activeTab === 'builds' ? <CpuIcon size={14} /> : <WrenchIcon size={14} />}
-                  </span>
-                  <span className={styles.navCounterText}>
-                    {activeTab === 'builds' ? 'Ensamble' : 'Proyecto'}{' '}
-                    <strong className={styles.navCounterHighlight}>{currentIdx + 1}</strong> de{' '}
-                    <span>{totalItems}</span>
-                  </span>
-                </div>
-
-                <div
-                  className={styles.dots}
-                  role="tablist"
-                  aria-label={activeTab === 'builds' ? 'Lista de ensambles' : 'Lista de mantenimientos'}
-                >
-                  {Array.from({ length: totalItems }).map((_, i) => {
-                    const itemTitle =
-                      activeTab === 'builds'
-                        ? builds[i]?.name || `Ensamble ${i + 1}`
-                        : maintenance[i]?.title || `Mantenimiento ${i + 1}`;
-                    return (
-                      <button
-                        key={i}
-                        role="tab"
-                        aria-selected={i === currentIdx}
-                        className={`${styles.dot} ${i === currentIdx ? styles.dotActive : ''}`}
-                        onClick={() => goTo(i)}
-                        aria-label={`Ir al ${activeTab === 'builds' ? 'ensamble' : 'mantenimiento'} ${i + 1}: ${itemTitle}`}
-                        title={`${i + 1}. ${itemTitle}`}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Botón Siguiente Ensamble (Destacado) */}
-              <button
-                onClick={next}
-                className={`${styles.navBtn} ${styles.navBtnNext}`}
-                aria-label={activeTab === 'builds' ? 'Ver siguiente ensamble' : 'Ver siguiente mantenimiento'}
-              >
-                <span className={styles.navBtnText}>
-                  {activeTab === 'builds' ? 'Siguiente Ensamble' : 'Siguiente'}
-                </span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M9 18l6-6-6-6" />
-                </svg>
-              </button>
             </div>
           )}
         </div>

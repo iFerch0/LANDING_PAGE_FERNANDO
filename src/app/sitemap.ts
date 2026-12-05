@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/data/contact';
+import { WEB_PAGE_URL } from '@/data/webServices';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -16,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
+    },
+    {
+      url: WEB_PAGE_URL,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
   ];
 }

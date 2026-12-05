@@ -16,17 +16,24 @@ describe('AboutFernando', () => {
     });
   });
 
-  it('renders values with icons', () => {
+  it('renders the three concrete promises', () => {
     render(<AboutFernando />);
-    expect(screen.getByText('Metodología profesional')).toBeInTheDocument();
-    expect(screen.getByText('Entregas por fases')).toBeInTheDocument();
-    expect(screen.getByText('Resultados medibles')).toBeInTheDocument();
+    expect(screen.getByText('Diagnóstico gratis y precio antes de tocar')).toBeInTheDocument();
+    expect(screen.getByText('Fotos del antes y después')).toBeInTheDocument();
+    expect(screen.getByText('Garantía por escrito')).toBeInTheDocument();
+  });
+
+  it('presents Fernando in first person as a one-person shop', () => {
+    render(<AboutFernando />);
+    expect(screen.getByText('Sobre mí')).toBeInTheDocument();
+    expect(screen.getByText(/Trabajo solo/)).toBeInTheDocument();
   });
 
   it('renders WhatsApp CTA with correct link', () => {
     render(<AboutFernando />);
-    const cta = screen.getByText('Hablemos de su proyecto').closest('a');
+    const cta = screen.getByText('Escríbame por WhatsApp').closest('a');
     expect(cta).toHaveAttribute('href', expect.stringContaining('wa.me'));
+    expect(cta).toHaveAttribute('href', expect.stringContaining('revise%20mi%20equipo'));
     expect(cta).toHaveAttribute('target', '_blank');
     expect(cta).toHaveAttribute('rel', 'noopener noreferrer');
   });

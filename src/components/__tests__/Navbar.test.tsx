@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import Navbar from '../Navbar';
 import { isOpenNow } from '@/data/schedule';
 
@@ -28,7 +28,7 @@ describe('Navbar — Rendering', () => {
     );
     expect(screen.getByRole('menuitem', { name: /Consolas/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Planes/ })).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: /Web/ })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: /Web/ })).toHaveAttribute('href', '/desarrollo-web');
     expect(screen.getByRole('menuitem', { name: /Testimonios/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Sobre mí/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Contacto/ })).toBeInTheDocument();
@@ -63,6 +63,42 @@ describe('Navbar — Services dropdown', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
 
     fireEvent.click(document.body);
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  });
+});
+
+describe('Navbar — Services dropdown on hover', () => {
+  afterEach(() => jest.useRealTimers());
+
+  it('stays open while the pointer briefly leaves, then closes', () => {
+    jest.useFakeTimers();
+    render(<Navbar />);
+    const trigger = screen.getByRole('menuitem', { name: /Servicios/ });
+    const wrapper = trigger.closest('li') as HTMLElement;
+
+    fireEvent.mouseEnter(wrapper);
+    fireEvent.mouseLeave(wrapper);
+    act(() => jest.advanceTimersByTime(100));
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.mouseEnter(wrapper);
+    act(() => jest.advanceTimersByTime(1000));
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.mouseLeave(wrapper);
+    act(() => jest.advanceTimersByTime(300));
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('does not close on the first click after opening by hover', () => {
+    render(<Navbar />);
+    const trigger = screen.getByRole('menuitem', { name: /Servicios/ });
+
+    fireEvent.mouseEnter(trigger.closest('li') as HTMLElement);
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 });

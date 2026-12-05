@@ -1,7 +1,22 @@
 import { CONTACT, SITE_URL } from './contact';
-import { auditOffer, backupAddOn, corporatePlan, maintenancePlans, planConditions } from './plans';
+import {
+  auditOffer,
+  backupAddOn,
+  corporatePlan,
+  FEES,
+  schoolDayOffer,
+  maintenancePlans,
+  planConditions,
+} from './plans';
 import { consoleCombos, consoleServices, formatCop } from './consoles';
 import { compactServices, pcCombos } from './servicesCompact';
+import {
+  WEB_PAGE_URL,
+  WEB_PLAN_DISCOUNT_PERCENT,
+  webMaintenance,
+  webPackages,
+  webPresencePack,
+} from './webServices';
 
 /**
  * Canonical facts for AI assistants, generated from the same data the page
@@ -31,6 +46,7 @@ export function buildLlmsTxt(): string {
 
 ${plans}
 - Plan Corporativo: desde ${corporatePlan.floorPerEquipo} COP por equipo al mes para ${corporatePlan.minEquipos} o más equipos.
+- ${schoolDayOffer.title}: ${schoolDayOffer.pricePerEquipo} COP por equipo desde ${schoolDayOffer.minEquipos} equipos.
 - ${auditOffer.label}: ${auditOffer.price} COP, abonable al 100% a la primera mensualidad al activar un plan empresarial.
 - ${backupAddOn.label}: ${backupAddOn.price} COP por equipo al mes.
 
@@ -47,7 +63,7 @@ ${pcCombos
       `- Combo ${combo.name}: ${formatCop(combo.price)} COP (${combo.includes.join(' + ')}; ahorra ${formatCop(combo.savings)} COP).`
   )
   .join('\n')}
-- Diagnóstico en taller gratis. Recuperación de datos solo por daño lógico y solo se cobra si se recupera la información; no atendemos daño físico del disco.
+- Diagnóstico en taller gratis. Recogida y entrega a domicilio en Montería: ${FEES.travel} ida y vuelta; si el cliente trae el equipo no paga domicilio. Repuestos genéricos de calidad con garantía de hasta 6 meses. Windows con la licencia del cliente o una OEM económica; antivirus premium opcional con costo adicional. Recuperación de datos solo por daño lógico y solo se cobra si se recupera la información; no se atiende daño físico del disco.
 
 ## Mantenimiento de consolas
 
@@ -64,7 +80,17 @@ ${consoleCombos
       `- Combo ${combo.name}: ${formatCop(combo.price)} COP (${combo.includes.join(' + ')}; ahorra ${formatCop(combo.savings)} COP).`
   )
   .join('\n')}
-- No realizamos reparación de placas ni micro-soldadura.
+- No se realiza reparación de placas ni micro-soldadura.
+
+## Desarrollo web
+
+- Ruta dedicada: ${WEB_PAGE_URL}
+${webPackages
+  .map((item) => `- ${item.name}: desde ${formatCop(item.price)} COP (entrega ${item.delivery}).`)
+  .join('\n')}
+- ${webPresencePack.name}: ${formatCop(webPresencePack.price)} COP (${webPresencePack.includes.join('; ')}).
+- ${webMaintenance.name}: ${formatCop(webMaintenance.monthlyPrice)} COP al mes.
+- ${WEB_PLAN_DISCOUNT_PERCENT} % de descuento para negocios con plan de mantenimiento. Tiempos de entrega estimados, sujetos a los requerimientos. Dominio, alojamiento, correo y cualquier servicio con pago recurrente los paga el cliente directamente, a su nombre.
 
 ## Condiciones
 

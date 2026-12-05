@@ -104,7 +104,49 @@ function collectSourceFiles(dir: string): string[] {
   });
 }
 
+/**
+ * Fernando speaks for himself: the copy uses "yo", never a corporate "nosotros".
+ * Inclusive forms such as "Hablemos" are fine and are not listed.
+ */
+const PLURAL_VOICE = [
+  'nuestro',
+  'nuestra',
+  'nuestros',
+  'nuestras',
+  'nosotros',
+  'escríbanos',
+  'cuéntenos',
+  'contáctenos',
+  'llámenos',
+  'hacemos',
+  'revisamos',
+  'armamos',
+  'recogemos',
+  'entregamos',
+  'atendemos',
+  'realizamos',
+  'abonamos',
+];
+const PLURAL_PATTERNS = PLURAL_VOICE.map((term) => ({ term, re: wordRe(term, 'iu') }));
+
 describe('Visible copy register', () => {
+  it('speaks in first person singular, never as a corporate "nosotros"', () => {
+    const violations: string[] = [];
+    for (const file of collectSourceFiles(SRC_ROOT)) {
+      const relative = path.relative(SRC_ROOT, file).replace(/\\/g, '/');
+      fs.readFileSync(file, 'utf8')
+        .split(/\r?\n/)
+        .forEach((line, index) => {
+          for (const { term, re } of PLURAL_PATTERNS) {
+            if (re.test(line)) {
+              violations.push(`${relative}:${index + 1} [${term}] ${line.trim()}`);
+            }
+          }
+        });
+    }
+    expect(violations.join('\n')).toBe('');
+  });
+
   it('addresses the visitor as usted, never with voseo or tuteo', () => {
     const violations: string[] = [];
 

@@ -39,7 +39,7 @@ const Hero: React.FC = () => {
             <div className={styles.headlines}>
               <p className={styles.question}>¿Su PC tarda más de 5 minutos en encender?</p>
               <h1 className={styles.title}>
-                <span className={styles.titleLine}>Lo revisamos</span>
+                <span className={styles.titleLine}>Lo reviso</span>
                 <span className={styles.titleEmphasis}>HOY mismo</span>
               </h1>
             </div>
@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
             {/* Description */}
             <p className={styles.description}>
               Diagnóstico gratis en taller el mismo día. Reparación y mantenimiento de PCs,
-              portátiles y equipos de escritorio con repuestos originales y garantía de 30 días.
+              portátiles y equipos de escritorio con repuestos de calidad y garantía.
             </p>
 
             {/* CTAs */}

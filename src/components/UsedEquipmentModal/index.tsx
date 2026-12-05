@@ -300,7 +300,7 @@ export default function UsedEquipmentModal({ isOpen, onClose }: UsedEquipmentMod
             </div>
             <h3 className={styles.emptyTitle}>No hay equipos disponibles en esta categoría</h3>
             <p className={styles.emptyText}>
-              Por el momento no contamos con unidades en stock para esta categoría. Si buscas un modelo específico o deseas encargar uno, escríbenos directamente.
+              Por el momento no tengo unidades disponibles en esta categoría. Si busca un modelo específico o desea encargar uno, escríbame directamente.
             </p>
             <button
               type="button"

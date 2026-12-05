@@ -9,6 +9,9 @@ import {
   consoleCombos,
   consoleConditions,
   consoleFaq,
+  consoleHeroPhotos,
+  consoleWorkGallery,
+  getReadyGallerySlots,
   consoleServices,
   featuredConsoleCombo,
   formatCop,
@@ -83,8 +86,8 @@ describe('Console maintenance page and SEO', () => {
   it('filters services by console and links each card to WhatsApp with its price', () => {
     render(<ConsoleService />);
 
-    expect(screen.getByText('Lo que sí hacemos')).toBeInTheDocument();
-    expect(screen.getByText('Lo que no hacemos')).toBeInTheDocument();
+    expect(screen.getByText('Lo que sí hago')).toBeInTheDocument();
+    expect(screen.getByText('Lo que no hago')).toBeInTheDocument();
 
     // First FAQ item starts open; clicking the second toggles it.
     const faqButtons = consoleFaq.map(({ question }) =>
@@ -156,5 +159,29 @@ describe('Console maintenance page and SEO', () => {
     const llms = buildLlmsTxt();
     expect(llms).toContain(`${SITE_URL}/consolas`);
     expect(llms).toContain('Combo PS4 fresca y rápida: $84.900 COP');
+  });
+});
+
+describe('Console page imagery', () => {
+  it('shows every product photo in the header', () => {
+    render(<ConsoleService />);
+    consoleHeroPhotos.forEach((photo) => {
+      expect(screen.getByAltText(photo.alt)).toBeInTheDocument();
+    });
+  });
+
+  it('keeps the workshop gallery hidden until there is a real photo', () => {
+    render(<ConsoleService />);
+    expect(getReadyGallerySlots(consoleWorkGallery)).toHaveLength(0);
+    expect(screen.queryByText('Trabajos en el taller')).not.toBeInTheDocument();
+  });
+
+  it('shows a slot once it has a photo or a complete before/after pair', () => {
+    const base = { id: 'x', title: 't', caption: 'c' };
+    expect(getReadyGallerySlots([{ ...base, image: '/a.webp' }])).toHaveLength(1);
+    expect(getReadyGallerySlots([{ ...base, beforeImage: '/a.webp' }])).toHaveLength(0);
+    expect(
+      getReadyGallerySlots([{ ...base, beforeImage: '/a.webp', afterImage: '/b.webp' }])
+    ).toHaveLength(1);
   });
 });

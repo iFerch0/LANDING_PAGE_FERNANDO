@@ -206,7 +206,7 @@
 /* ── Services List (varied, NOT uniform cards) ── */
 .servicesList {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-1);
   margin-bottom: var(--space-10);
 }
@@ -324,6 +324,7 @@
   justify-content: space-between;
   gap: var(--space-8);
   padding: var(--space-6) var(--space-8);
+  margin-top: var(--space-8);
   background: var(--color-accent);
   color: var(--color-text-inverse);
 }
@@ -393,7 +394,30 @@
   border-left: 3px solid var(--color-accent);
 }
 
+.consoleBannerThumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 120px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--color-surface-sunken);
+}
+
+.consoleBannerImage {
+  object-fit: cover;
+}
+
+/* Fades the photo's light studio background into the dark card */
+.consoleBannerThumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 52%, var(--color-surface) 100%);
+  pointer-events: none;
+}
+
 .consoleBannerMain {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -452,6 +476,33 @@
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-text-inverse);
+}
+
+/* The combo is the sale on this block: solid button */
+.comboStripCta,
+.comboStripCta:link,
+.comboStripCta:visited {
+  flex-shrink: 0;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.comboStripCta:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.comboStripCta:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
 }
 
 /* ── Service prices: "Desde" + closed native disclosure ── */
@@ -599,6 +650,12 @@
 }
 
 /* ── Responsive ── */
+@media (max-width: 1200px) {
+  .servicesList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 1024px) {
   .servicesList {
     grid-template-columns: repeat(2, 1fr);

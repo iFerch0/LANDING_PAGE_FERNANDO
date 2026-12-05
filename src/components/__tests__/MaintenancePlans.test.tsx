@@ -6,10 +6,14 @@ import {
   backupAddOn,
   corporatePlan,
   getAuditWhatsAppUrl,
+  getComercioMonthlyTotal,
   getCorporatePlanWhatsAppUrl,
   getPlanWhatsAppUrl,
+  getSchoolDayWhatsAppUrl,
   maintenancePlans,
+  OFICINA_MAX_EQUIPOS,
   planConditions,
+  schoolDayOffer,
 } from '@/data/plans';
 
 const cardFor = (name: string): HTMLElement => {
@@ -33,7 +37,7 @@ describe('MaintenancePlans Component', () => {
       screen.getByRole('heading', {
         level: 2,
         name: `${PLANS_SECTION.titleLead} ${PLANS_SECTION.titleAccent}`,
-      }),
+      })
     ).toBeInTheDocument();
     expect(screen.getByText(PLANS_SECTION.subtitle)).toBeInTheDocument();
   });
@@ -103,9 +107,11 @@ describe('MaintenancePlans Component', () => {
       expect(cta.getAttribute('rel')).toMatch(/noopener/);
     });
 
-    // One CTA per plan, plus the audit banner and the corporate one.
-    const whatsappLinks = container.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]');
-    expect(whatsappLinks).toHaveLength(maintenancePlans.length + 2);
+    // One CTA per plan, plus the audit banner, the corporate one and the school day.
+    const whatsappLinks = container.querySelectorAll<HTMLAnchorElement>(
+      'a[href^="https://wa.me/"]'
+    );
+    expect(whatsappLinks).toHaveLength(maintenancePlans.length + 3);
   });
 
   it('offers the corporate plan with its own WhatsApp link', () => {
@@ -199,14 +205,44 @@ describe('MaintenancePlans — contract alignment', () => {
 
   const findPlan = (id: string) => maintenancePlans.find((plan) => plan.id === id)!;
 
-  it('keeps the corporate floor above Oficina and below Comercio at the same headcount', () => {
-    const equipos = corporatePlan.minEquipos;
-    const corporativo = equipos * toNumber(corporatePlan.floorPerEquipo);
+  it('caps Oficina at 5 equipment and keeps it cheaper than Comercio at that size', () => {
+    const oficina = findPlan('oficina-consultorio');
+    expect(oficina.coverage).toContain(`máximo ${OFICINA_MAX_EQUIPOS}`);
+    expect(totalAt(oficina, OFICINA_MAX_EQUIPOS)).toBeLessThan(
+      getComercioMonthlyTotal(OFICINA_MAX_EQUIPOS)!
+    );
+  });
 
-    expect(totalAt(findPlan('oficina-consultorio'), equipos)).toBeLessThan(corporativo);
-    expect(corporativo).toBeLessThan(totalAt(findPlan('comercio-pyme'), equipos));
+  it('grows Comercio with a volume discount: total rises, average per equipment falls', () => {
+    expect(getComercioMonthlyTotal(5)).toBe(299_000);
+    expect(getComercioMonthlyTotal(10)).toBe(544_000);
+    expect(getComercioMonthlyTotal(20)).toBe(994_000);
+    expect(getComercioMonthlyTotal(21)).toBeNull();
+
+    let previousAverage = Infinity;
+    for (let n = 6; n <= 20; n += 1) {
+      const total = getComercioMonthlyTotal(n)!;
+      expect(total).toBeGreaterThan(getComercioMonthlyTotal(n - 1) ?? 0);
+      expect(total / n).toBeLessThan(previousAverage);
+      previousAverage = total / n;
+    }
+  });
+
+  it('starts the corporate quote right after the Comercio ladder, never above its price per equipment', () => {
+    expect(corporatePlan.minEquipos).toBe(21);
+    expect(toNumber(corporatePlan.floorPerEquipo)).toBeLessThanOrEqual(45_000);
     expect(corporatePlan.text).toContain(corporatePlan.floorPerEquipo);
-    expect(corporatePlan.text).toContain(`${equipos} o más equipos`);
+    expect(corporatePlan.text).toContain('más de 20 equipos');
+  });
+
+  it('offers the school lab day below the single desktop maintenance price', () => {
+    render(<MaintenancePlans />);
+    expect(screen.getByText(schoolDayOffer.title)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: byLabel(schoolDayOffer.ctaLabel) })).toHaveAttribute(
+      'href',
+      getSchoolDayWhatsAppUrl()
+    );
+    expect(toNumber(schoolDayOffer.pricePerEquipo)).toBeLessThan(69_900);
   });
 
   it('publishes the value the contract already grants to Oficina and Comercio', () => {
@@ -214,10 +250,12 @@ describe('MaintenancePlans — contract alignment', () => {
     const comercio = findPlan('comercio-pyme');
 
     expect(
-      oficina.features.some(({ value }) => /20% de descuento en repuestos y reparaciones mayores/.test(value)),
+      oficina.features.some(({ value }) =>
+        /20% de descuento en repuestos y reparaciones mayores/.test(value)
+      )
     ).toBe(true);
     expect(
-      comercio.features.some(({ value }) => /hoja de vida e informe fotográfico/i.test(value)),
+      comercio.features.some(({ value }) => /hoja de vida e informe fotográfico/i.test(value))
     ).toBe(true);
   });
 
@@ -230,7 +268,7 @@ describe('MaintenancePlans — contract alignment', () => {
 
   it('caps the Gamer incident support the contract quantifies', () => {
     const support = findPlan('gamer-home-office').features.find(
-      ({ label }) => label === 'Soporte técnico',
+      ({ label }) => label === 'Soporte técnico'
     )!;
     expect(support.value).toContain('2 asistencias');
   });
@@ -248,11 +286,9 @@ describe('MaintenancePlans — contract alignment', () => {
   it('makes the month-one benefit exclusive to the quarterly prepayment', () => {
     const joined = planConditions.join('\n');
 
+    expect(joined).toMatch(/puesta a punto[\s\S]*?únicamente con pago trimestral anticipado/i);
     expect(joined).toMatch(
-      /puesta a punto[\s\S]*?únicamente con pago trimestral anticipado/i,
-    );
-    expect(joined).toMatch(
-      /auditoría inicial de red[\s\S]*?únicamente con pago trimestral anticipado/i,
+      /auditoría inicial de red[\s\S]*?únicamente con pago trimestral anticipado/i
     );
   });
 
@@ -266,8 +302,8 @@ describe('MaintenancePlans — contract alignment', () => {
   it('describes the Comercio printer support as logical, matching the hardware exclusion', () => {
     const comercio = findPlan('comercio-pyme');
 
-    expect(
-      comercio.features.some(({ value }) => /Soporte lógico de impresoras/.test(value)),
-    ).toBe(true);
+    expect(comercio.features.some(({ value }) => /Soporte lógico de impresoras/.test(value))).toBe(
+      true
+    );
   });
 });

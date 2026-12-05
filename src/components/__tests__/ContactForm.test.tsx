@@ -77,7 +77,7 @@ function fillStep2(problem: string) {
 describe('ContactForm — Rendering', () => {
   it('renders the form heading', () => {
     renderForm();
-    expect(screen.getByRole('heading', { name: /Cuéntenos/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Cuénteme/i })).toBeInTheDocument();
   });
 
   it('renders step 0 fields', () => {

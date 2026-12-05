@@ -24,8 +24,18 @@ describe('PC service pricing data', () => {
     const maintenance = compactServices.find((s) => s.title === 'Mantenimiento Preventivo')!;
     expect(getServiceStartingPrice(maintenance)).toBe('$69.900');
     const assembly = compactServices.find((s) => s.title.startsWith('Ensamble'))!;
-    expect(getServiceStartingPrice(assembly)).toBeUndefined();
+    expect(getServiceStartingPrice(assembly)).toBe('$149.900');
     expect(decodeURIComponent(getServiceWhatsAppUrl(maintenance))).toContain('desde $69.900 COP');
+  });
+
+  it('lists the most requested services first and never promises original parts', () => {
+    expect(compactServices.slice(0, 3).map((s) => s.title)).toEqual([
+      'Mantenimiento Preventivo',
+      'Formateo e Instalación',
+      'Eliminación de Virus',
+    ]);
+    expect(compactServices.every((s) => s.prices?.length)).toBe(true);
+    expect(JSON.stringify(compactServices)).not.toMatch(/original|Windows 10|Antivirus premium'/);
   });
 
   it('keeps every combo cheaper than its parts', () => {
@@ -35,13 +45,17 @@ describe('PC service pricing data', () => {
     });
     expect(formatCop(featuredPcCombo.price)).toBe('$149.900');
     expect(formatCop(featuredPcCombo.savings)).toBe('$29.900');
+    const speed = pcCombos.find((combo) => combo.id === 'pc-rapido')!;
+    expect(formatCop(speed.regularPrice)).toBe('$159.800');
+    expect(formatCop(speed.price)).toBe('$139.900');
+    expect(speed.includes.join(' ')).toContain('disco aparte');
   });
 
   it('offers data recovery for logical damage only', () => {
     const recovery = compactServices.find((s) => s.title === 'Recuperación de Datos')!;
-    expect(recovery.priceNote).toMatch(/No atendemos daño físico/);
+    expect(recovery.priceNote).toMatch(/No atiendo daño físico/);
     expect(recovery.description).not.toMatch(/dañados/);
-    expect(buildLlmsTxt()).toContain('no atendemos daño físico');
+    expect(buildLlmsTxt()).toContain('no se atiende daño físico');
   });
 });
 

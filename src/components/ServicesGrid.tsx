@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ClockIcon, CheckCircleIcon, GamepadIcon, WhatsAppIcon } from './Icons';
 import styles from './ServicesGrid.module.css';
@@ -14,6 +15,7 @@ import {
   pcCombos,
 } from '@/data/servicesCompact';
 import { CONSOLE_STARTING_PRICE, formatCop, maxConsoleComboSavings } from '@/data/consoles';
+import { FEES } from '@/data/plans';
 
 const ServicesGrid: React.FC = () => {
   return (
@@ -27,7 +29,9 @@ const ServicesGrid: React.FC = () => {
               ¿Qué necesita <span className={styles.titleAccent}>su computador?</span>
             </h2>
             <p className={styles.subtitle}>
-              Soluciones profesionales con diagnóstico gratuito incluido en todos los servicios.
+              Diagnóstico gratuito incluido en todos los servicios. Si no puede traer su equipo, lo
+              recojo y se lo entrego a domicilio en Montería por {FEES.travel} ida y vuelta; si lo
+              trae usted, no paga domicilio.
             </p>
           </div>
         </div>
@@ -35,12 +39,12 @@ const ServicesGrid: React.FC = () => {
         {/* Featured Service — Hardware Repair */}
         <article className={styles.featured} data-reveal="scale">
           <div>
-            <p className={styles.featuredLabel}>Servicio más solicitado · HW-REP-01</p>
+            <p className={styles.featuredLabel}>Servicio más solicitado</p>
             <h3 className={styles.featuredTitle}>Reparación de Hardware</h3>
             <p className={styles.featuredSub}>Diagnóstico gratis el mismo día</p>
             <p className={styles.featuredDesc}>
-              Diagnóstico y reparación de componentes dañados, reemplazo de piezas con repuestos
-              originales. El tiempo de reparación depende del daño y se lo confirmamos con el
+              Diagnóstico y reparación de componentes dañados, con repuestos de calidad y garantía
+              de hasta 6 meses. El tiempo de reparación depende del daño y se lo confirmo con el
               diagnóstico.
             </p>
             <div className={styles.featuredMeta}>
@@ -66,7 +70,7 @@ const ServicesGrid: React.FC = () => {
               {[
                 'Diagnóstico gratuito sin compromiso',
                 'Reparación de componentes',
-                'Repuestos originales garantizados',
+                'Repuestos de calidad con garantía de hasta 6 meses',
                 'Pruebas de funcionamiento completas',
               ].map((item) => (
                 <li key={item} className={styles.includesItem}>
@@ -134,7 +138,7 @@ const ServicesGrid: React.FC = () => {
                   rel="noopener noreferrer"
                   className={styles.serviceCta}
                 >
-                  Cotizar
+                  {startingPrice ? 'Agendar' : 'Cotizar'}
                   <svg
                     width="12"
                     height="12"
@@ -186,7 +190,7 @@ const ServicesGrid: React.FC = () => {
             href={getPcComboWhatsAppUrl(featuredPcCombo)}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.consoleBannerCta}
+            className={styles.comboStripCta}
           >
             Pedir combo →
           </a>
@@ -194,6 +198,15 @@ const ServicesGrid: React.FC = () => {
 
         {/* Console Maintenance Callout */}
         <div className={styles.consoleBanner} data-reveal="up">
+          <div className={styles.consoleBannerThumb}>
+            <Image
+              src="/img/consolas/ps4-mini.webp"
+              alt="PlayStation 4 negra con un control rojo y un control negro"
+              fill
+              sizes="120px"
+              className={styles.consoleBannerImage}
+            />
+          </div>
           <div className={styles.consoleBannerMain}>
             <span className={styles.consoleBannerBadge}>
               Nuevo · Consolas desde {CONSOLE_STARTING_PRICE}
@@ -217,7 +230,7 @@ const ServicesGrid: React.FC = () => {
           <div className={styles.promoContent}>
             <p className={styles.promoTitle}>¿No sabe qué servicio necesita?</p>
             <p className={styles.promoDesc}>
-              Escríbanos por WhatsApp y le oriento sin compromiso. Diagnóstico inicial gratuito.
+              Escríbame por WhatsApp y le oriento sin compromiso. Diagnóstico inicial gratuito.
             </p>
           </div>
           <a

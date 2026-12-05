@@ -70,8 +70,8 @@ class ErrorBoundary extends Component<Props, State> {
           <h2 className={styles.title}>Algo salió mal</h2>
 
           <p className={styles.message}>
-            Lo sentimos, hemos encontrado un error inesperado. Nuestro equipo ha sido notificado y
-            trabajaremos para solucionarlo.
+            Lo siento, ocurrió un error inesperado. Intente de nuevo o escríbame por WhatsApp y le
+            ayudo de inmediato.
           </p>
 
           <div className={styles.actions}>

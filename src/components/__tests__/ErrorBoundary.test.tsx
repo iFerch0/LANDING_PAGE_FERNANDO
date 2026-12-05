@@ -30,7 +30,7 @@ describe('ErrorBoundary', () => {
       </ErrorBoundary>
     );
     expect(screen.getByText('Algo salió mal')).toBeInTheDocument();
-    expect(screen.getByText(/hemos encontrado un error inesperado/i)).toBeInTheDocument();
+    expect(screen.getByText(/ocurrió un error inesperado/i)).toBeInTheDocument();
   });
 
   it('renders custom fallback when provided', () => {

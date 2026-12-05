@@ -10,7 +10,12 @@ const PLAN_OPTIONS = [
   })),
   {
     value: 'plan-corporativo',
-    label: '🏆 Plan Corporativo a medida (6+ equipos)',
+    label: '🏆 Plan Corporativo a medida (más de 20 equipos)',
+    group: 'Planes',
+  },
+  {
+    value: 'jornada-colegios',
+    label: '🏫 Jornada de mantenimiento para colegios',
     group: 'Planes',
   },
   { value: 'auditoria', label: '🔍 Auditoría Técnica Inicial en sitio', group: 'Planes' },
@@ -28,10 +33,11 @@ export const SERVICE_OPTIONS = [
   { value: 'datos', label: '💾 Recuperación de Datos', group: 'Reparación' },
   { value: 'formateo', label: '💿 Formateo e Instalación', group: 'Reparación' },
   { value: 'virus', label: '🦠 Eliminación de Virus', group: 'Reparación' },
+  { value: 'ssd', label: '⚡ Cambio a SSD y más RAM', group: 'Reparación' },
   { value: 'remoto', label: '📡 Soporte Remoto', group: 'Reparación' },
   { value: 'consolas', label: '🎮 Mantenimiento de Consolas', group: 'Reparación' },
   ...PLAN_OPTIONS,
-  { value: 'web', label: '🌐 Desarrollo Web', group: 'Desarrollo' },
+  { value: 'web', label: '🌐 Página web para su negocio', group: 'Desarrollo' },
   { value: 'otro', label: '📝 Otro servicio', group: '' },
 ];
 

@@ -7,6 +7,7 @@ import {
   GlobeIcon,
   ShieldCheckIcon,
   WrenchIcon,
+  ZapIcon,
 } from '@/components/Icons';
 import { whatsappUrl } from './contact';
 import { formatCop, parseCop } from './cop';
@@ -39,16 +40,6 @@ export interface CompactService {
 
 export const compactServices: CompactService[] = [
   {
-    icon: CpuIcon,
-    title: 'Ensamble & Armado de PC',
-    description:
-      'Ensamblaje profesional de PC Gamer y Workstations a medida. Selección de componentes, gestión de cables y pruebas de estabilidad.',
-    duration: '1-2 días',
-    features: ['Hardware garantizado', 'Optimización y pruebas térmicas'],
-    accent: 'accentTeal',
-    iconBox: 'iconBoxTeal',
-  },
-  {
     icon: WrenchIcon,
     title: 'Mantenimiento Preventivo',
     description:
@@ -68,29 +59,11 @@ export const compactServices: CompactService[] = [
     ],
   },
   {
-    icon: DatabaseIcon,
-    title: 'Recuperación de Datos',
-    description:
-      'Recuperación de archivos borrados por error o de discos formateados accidentalmente.',
-    duration: '1-3 días',
-    features: ['Evaluación sin costo', 'Entrega en USB/Nube'],
-    accent: 'accentTeal',
-    iconBox: 'iconBoxTeal',
-    prices: [
-      {
-        id: 'recuperacion-logica',
-        label: 'Daño lógico (borrado o formateo accidental)',
-        price: '$149.900',
-      },
-    ],
-    priceNote: 'Solo paga si recuperamos su información. No atendemos daño físico del disco.',
-  },
-  {
     icon: DeviceIcon,
     title: 'Formateo e Instalación',
-    description: 'Instalación limpia de Windows, configuración completa y programas esenciales.',
+    description: 'Instalación limpia de Windows 11, configuración completa y programas esenciales.',
     duration: '3-4 horas',
-    features: ['Windows 10/11 original', 'Drivers actualizados'],
+    features: ['Con su licencia o una OEM económica', 'Drivers actualizados'],
     accent: 'accentGreen',
     iconBox: 'iconBoxGreen',
     prices: [
@@ -110,13 +83,53 @@ export const compactServices: CompactService[] = [
     title: 'Eliminación de Virus',
     description: 'Limpieza profunda de malware, virus, adware y optimización de seguridad.',
     duration: '2 horas',
-    features: ['Escaneo completo', 'Antivirus premium'],
+    features: ['Escaneo completo', 'Antivirus estándar incluido'],
     accent: 'accentRed',
     iconBox: 'iconBoxRed',
     prices: [
       { id: 'virus-basica', label: 'Limpieza básica', price: '$59.900' },
       { id: 'virus-profunda', label: 'Limpieza profunda', price: '$99.900' },
     ],
+    priceNote: 'Antivirus premium opcional, con costo adicional.',
+  },
+  {
+    icon: ZapIcon,
+    title: 'Cambio a SSD y más RAM',
+    description:
+      '¿Su computador está lento? Un disco sólido lo hace arrancar y abrir programas varias veces más rápido.',
+    duration: '2-3 horas',
+    features: ['Arranque en segundos', 'Sus archivos intactos al clonar'],
+    accent: 'accentAmber',
+    iconBox: 'iconBoxAmber',
+    prices: [
+      { id: 'ram', label: 'Instalación de memoria RAM', price: '$29.900' },
+      { id: 'ssd-windows-nuevo', label: 'Cambio a SSD con Windows nuevo', price: '$69.900' },
+      {
+        id: 'ssd-clonado',
+        label: 'Cambio a SSD clonando su sistema (no pierde nada)',
+        price: '$89.900',
+      },
+    ],
+    priceNote:
+      'Precio de mano de obra. El disco y la memoria se cotizan aparte, o puede traer los suyos.',
+  },
+  {
+    icon: DatabaseIcon,
+    title: 'Recuperación de Datos',
+    description:
+      'Recuperación de archivos borrados por error o de discos formateados accidentalmente.',
+    duration: '1-3 días',
+    features: ['Evaluación sin costo', 'Entrega en USB/Nube'],
+    accent: 'accentTeal',
+    iconBox: 'iconBoxTeal',
+    prices: [
+      {
+        id: 'recuperacion-logica',
+        label: 'Daño lógico (borrado o formateo accidental)',
+        price: '$149.900',
+      },
+    ],
+    priceNote: 'Solo paga si recupero su información. No atiendo daño físico del disco.',
   },
   {
     icon: GlobeIcon,
@@ -129,6 +142,22 @@ export const compactServices: CompactService[] = [
     prices: [{ id: 'remoto-sesion', label: 'Sesión de hasta 45 minutos', price: '$39.900' }],
   },
   {
+    icon: CpuIcon,
+    title: 'Ensamble & Armado de PC',
+    description:
+      'Ensamblaje profesional de PC Gamer y Workstations a medida. Selección de componentes, gestión de cables y pruebas de estabilidad.',
+    duration: '1-2 días',
+    features: ['Gestión de cables', 'Pruebas térmicas y de estabilidad'],
+    accent: 'accentTeal',
+    iconBox: 'iconBoxTeal',
+    prices: [
+      { id: 'ensamble', label: 'Ensamble con sus piezas', price: '$149.900' },
+      { id: 'ensamble-windows', label: 'Ensamble + Windows 11 y drivers', price: '$199.900' },
+    ],
+    priceNote:
+      'Refrigeración líquida: +$30.000. Licencia de Windows aparte: la suya o una OEM económica.',
+  },
+  {
     icon: ConsultingIcon,
     title: 'Asesoría de Compra',
     description:
@@ -137,6 +166,8 @@ export const compactServices: CompactService[] = [
     features: ['Evaluación personalizada', 'Mejor relación precio-calidad'],
     accent: 'accentBlue',
     iconBox: 'iconBoxBlue',
+    prices: [{ id: 'asesoria', label: 'Asesoría de 30 a 60 minutos', price: '$39.900' }],
+    priceNote: 'Gratis si armo su PC: se descuenta del ensamble.',
   },
 ];
 
@@ -157,7 +188,9 @@ export const getServiceWhatsAppUrl = (service: CompactService): string => {
 
 const priceById = (id: string): number => {
   const row = compactServices.flatMap((service) => service.prices ?? []).find((p) => p.id === id);
-  if (!row) {throw new Error(`Unknown service price: ${id}`);}
+  if (!row) {
+    throw new Error(`Unknown service price: ${id}`);
+  }
   return parseCop(row.price);
 };
 
@@ -186,11 +219,11 @@ const pcComboDefinitions: PcComboDefinition[] = [
     featured: true,
   },
   {
-    id: 'limpieza-total',
-    name: 'Limpieza total',
-    includes: ['Eliminación de virus profunda', 'Respaldo de información'],
-    partIds: ['virus-profunda', 'respaldo'],
-    price: 119_900,
+    id: 'pc-rapido',
+    name: 'PC rápido',
+    includes: ['Cambio a SSD clonando su sistema (disco aparte)', 'Mantenimiento de escritorio'],
+    partIds: ['ssd-clonado', 'mantenimiento-escritorio'],
+    price: 139_900,
   },
   {
     id: 'gamer-a-punto',

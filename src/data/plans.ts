@@ -52,6 +52,21 @@ export const FEES = {
   gamerSetup: '$50.000',
 } as const;
 
+/**
+ * Headcount ladder for business plans. Oficina stops at 5 equipment; Comercio
+ * grows with a volume discount, so the average price per equipment falls as the
+ * client adds machines; above 20 the price is quoted after an audit.
+ */
+export const OFICINA_INCLUDED_EQUIPOS = 3;
+export const OFICINA_MAX_EQUIPOS = 5;
+export const OFICINA_EXTRA_PRICE = '$45.000';
+export const COMERCIO_INCLUDED_EQUIPOS = 5;
+export const COMERCIO_VOLUME_TIERS = [
+  { from: 6, to: 10, pricePerEquipo: '$49.000' },
+  { from: 11, to: 20, pricePerEquipo: '$45.000' },
+] as const;
+export const COMERCIO_MAX_EQUIPOS = COMERCIO_VOLUME_TIERS[COMERCIO_VOLUME_TIERS.length - 1].to;
+
 /** Cloud backup monitoring add-on, per equipment and month. */
 export const BACKUP_PRICE = '$25.000';
 
@@ -84,7 +99,8 @@ export const maintenancePlans: MaintenancePlan[] = [
       },
       {
         label: 'Mantenimiento físico',
-        value: 'Cada 4 meses en taller: limpieza interna + pasta térmica',
+        value:
+          'En taller: limpieza interna + pasta térmica. Con pago mensual, cada 4 meses; con trimestre anticipado, cuando usted lo pida',
       },
       {
         label: 'Soporte técnico',
@@ -99,7 +115,7 @@ export const maintenancePlans: MaintenancePlan[] = [
     quarterly: {
       price: '$139.900',
       saving: '$9.800',
-      bonus: 'Limpieza física inmediata, sin esperar al mes 3',
+      bonus: 'Limpieza física cuando usted quiera, sin esperar al mes 4',
     },
     ctaLabel: 'Quiero el Plan Gamer & Home Office',
     whatsappMessage:
@@ -147,7 +163,7 @@ export const maintenancePlans: MaintenancePlan[] = [
     name: 'Oficina & Consultorio',
     price: '$149.000',
     period: 'mes',
-    coverage: 'Hasta 3 equipos (+$45.000 por equipo extra)',
+    coverage: `Hasta ${OFICINA_INCLUDED_EQUIPOS} equipos (+${OFICINA_EXTRA_PRICE} por equipo extra, máximo ${OFICINA_MAX_EQUIPOS})`,
     idealFor: 'Consultorios médicos y odontológicos, abogados, contadores, inmobiliarias',
     featured: true,
     badge: 'Recomendado',
@@ -186,7 +202,9 @@ export const maintenancePlans: MaintenancePlan[] = [
     name: 'Comercio & PyME',
     price: '$299.000',
     period: 'mes',
-    coverage: 'Hasta 5 equipos + red e impresoras (+$55.000 por equipo extra)',
+    coverage: `Hasta ${COMERCIO_INCLUDED_EQUIPOS} equipos + red e impresoras (${COMERCIO_VOLUME_TIERS.map(
+      (tier) => `+${tier.pricePerEquipo} por equipo del ${tier.from} al ${tier.to}`
+    ).join('; ')})`,
     idealFor: 'Ferreterías, droguerías, restaurantes con POS, colegios pequeños, IPS',
     features: [
       {
@@ -238,7 +256,7 @@ export const auditOffer = {
   label: 'Auditoría Técnica Inicial',
   price: AUDIT_PRICE,
   title: '¿Aún no está seguro de qué plan necesita su negocio?',
-  text: `Solicite una Auditoría Técnica Inicial en sitio por ${AUDIT_PRICE} COP: reviso el estado real de sus equipos, discos y red en Montería y le entrego un diagnóstico profesional. Si decide activar cualquiera de nuestros planes empresariales, abonamos esos ${AUDIT_PRICE} al 100% a su primera mensualidad. El diagnóstico en nuestro taller sigue siendo gratis.`,
+  text: `Solicite una Auditoría Técnica Inicial en sitio por ${AUDIT_PRICE} COP: reviso el estado real de sus equipos, discos y red en Montería y le entrego un diagnóstico profesional. Si decide activar cualquiera de mis planes empresariales, le abono esos ${AUDIT_PRICE} al 100% a su primera mensualidad. El diagnóstico en mi taller sigue siendo gratis.`,
   ctaLabel: `Agendar Auditoría Abonable de ${AUDIT_PRICE}`,
   whatsappMessage: `Hola Fernando, me gustaría agendar la Auditoría Técnica Inicial (${AUDIT_PRICE} abonables a un plan) para mi negocio en Montería.`,
 };
@@ -251,27 +269,57 @@ export const backupAddOn = {
 };
 
 /**
- * Corporate tier floor and headcount threshold. The floor sits above the Oficina
- * marginal price per extra equipment so the published ladder stays monotonic:
- * at the threshold, Corporativo costs more than Oficina and less than Comercio.
- * `MaintenancePlans.test.tsx` pins that ordering with arithmetic.
+ * Monthly total of the Comercio plan for a headcount, or null above the ladder
+ * (quoted after an audit). Every extra equipment adds its tier price.
  */
-const CORPORATE_MIN_EQUIPOS = 6;
-const CORPORATE_FLOOR_PER_EQUIPO = '$55.000';
+export const getComercioMonthlyTotal = (equipos: number): number | null => {
+  if (equipos > COMERCIO_MAX_EQUIPOS) {
+    return null;
+  }
+  const comercio = maintenancePlans.find((plan) => plan.id === 'comercio-pyme');
+  let total = Number(copAmount(comercio?.price ?? '0'));
+  for (let n = COMERCIO_INCLUDED_EQUIPOS + 1; n <= equipos; n += 1) {
+    const tier = COMERCIO_VOLUME_TIERS.find((t) => n >= t.from && n <= t.to);
+    total += Number(copAmount(tier?.pricePerEquipo ?? '0'));
+  }
+  return total;
+};
+
+/**
+ * Above the Comercio ladder the price is quoted after an audit. The floor is the
+ * lowest tier of the ladder, so a bigger client never pays more per equipment.
+ */
+const CORPORATE_MIN_EQUIPOS = COMERCIO_MAX_EQUIPOS + 1;
+const CORPORATE_FLOOR_PER_EQUIPO =
+  COMERCIO_VOLUME_TIERS[COMERCIO_VOLUME_TIERS.length - 1].pricePerEquipo;
 
 /** Pitch for businesses that exceed the standard coverage. */
 export const corporatePlan = {
   minEquipos: CORPORATE_MIN_EQUIPOS,
   floorPerEquipo: CORPORATE_FLOOR_PER_EQUIPO,
-  text: `¿Su empresa o colegio tiene ${CORPORATE_MIN_EQUIPOS} o más equipos? Escríbanos y armamos un Plan Corporativo a medida desde ${CORPORATE_FLOOR_PER_EQUIPO} COP/equipo/mes.`,
+  text: `¿Su empresa o colegio tiene más de ${COMERCIO_MAX_EQUIPOS} equipos o varias sedes? Le hago una auditoría y le armo un Plan Corporativo a medida desde ${CORPORATE_FLOOR_PER_EQUIPO} COP por equipo al mes.`,
   ctaLabel: 'Armar mi plan corporativo',
-  whatsappMessage: `Hola Fernando, mi empresa o colegio tiene ${CORPORATE_MIN_EQUIPOS} o más equipos y me interesa un Plan Corporativo a medida (desde ${CORPORATE_FLOOR_PER_EQUIPO} COP/equipo/mes).`,
+  whatsappMessage: `Hola Fernando, mi empresa o colegio tiene más de ${COMERCIO_MAX_EQUIPOS} equipos y me interesa un Plan Corporativo a medida (desde ${CORPORATE_FLOOR_PER_EQUIPO} COP por equipo al mes).`,
+};
+
+/** One-off maintenance day for school computer labs, usually in the June or December break. */
+const SCHOOL_DAY_PRICE = '$49.900';
+const SCHOOL_DAY_MIN_EQUIPOS = 10;
+
+export const schoolDayOffer = {
+  label: 'Colegios',
+  title: 'Jornada de mantenimiento para salas de sistemas',
+  pricePerEquipo: SCHOOL_DAY_PRICE,
+  minEquipos: SCHOOL_DAY_MIN_EQUIPOS,
+  text: `En las vacaciones de junio o diciembre dejo lista su sala de sistemas: limpieza interna, pasta térmica, revisión de software y antivirus estándar en cada equipo, con informe por equipo para la rectoría. ${SCHOOL_DAY_PRICE} COP por equipo desde ${SCHOOL_DAY_MIN_EQUIPOS} equipos, sin costo de desplazamiento dentro del perímetro urbano de Montería.`,
+  ctaLabel: 'Cotizar jornada para mi colegio',
+  whatsappMessage: `Hola Fernando, me interesa la Jornada de mantenimiento para la sala de sistemas de mi colegio (${SCHOOL_DAY_PRICE} por equipo desde ${SCHOOL_DAY_MIN_EQUIPOS} equipos).`,
 };
 
 /** Transparent terms shown as fine print under the plans. */
 export const planConditions: string[] = [
   'Horario de soporte: lunes a viernes de 8:00 a. m. a 6:00 p. m. y sábados de 8:00 a. m. a 12:00 m. Las solicitudes recibidas fuera de horario, domingos o festivos se atienden a partir del siguiente día hábil.',
-  `Modalidad y adelantos: en Gamer el primer físico llega al mes 3 con pago mensual, o de inmediato con trimestral anticipado o alistamiento de ${FEES.gamerSetup}. En Micro-Negocio y Oficina la puesta a punto del mes 1 se incluye únicamente con pago trimestral anticipado o alistamiento de ${FEES.businessSetup} por equipo. En Comercio, la auditoría inicial de red se incluye únicamente con pago trimestral anticipado.`,
+  `Modalidad y adelantos: en Gamer, con pago mensual, el mantenimiento físico se hace al mes 4; con trimestral anticipado o alistamiento de ${FEES.gamerSetup}, se hace cuando usted lo pida. En Micro-Negocio y Oficina la puesta a punto del mes 1 se incluye únicamente con pago trimestral anticipado o alistamiento de ${FEES.businessSetup} por equipo. En Comercio, la auditoría inicial de red se incluye únicamente con pago trimestral anticipado.`,
   `Desplazamiento: las visitas incluidas no tienen recargo dentro del perímetro urbano de Montería. Fuera del perímetro (Garzones, El Sabanal, Mateo Gómez, Cereté y municipios aledaños) se cobran ${FEES.travel} por visita. En el Plan Gamer & Home Office la recogida y entrega del equipo a domicilio tiene un recargo de ${FEES.travel} ida y vuelta dentro de la ciudad.`,
   'Alcance remoto: el soporte remoto cubre incidencias puntuales de hasta 30 minutos por sesión sobre los equipos registrados; es ilimitado en Micro-Negocio, Oficina, Comercio y Corporativo, y en el Plan Gamer & Home Office incluye hasta 2 asistencias por incidencias al mes. No incluye formateos completos, migraciones, desinfección severa de ransomware ni compra de licencias de software.',
   `Repuestos y respaldos: las piezas físicas (SSD, RAM, fuentes, pantallas, tintas) se cotizan aparte con su descuento preferencial. Usted es responsable de conservar un respaldo de su información crítica; puede añadir el monitoreo de respaldo en la nube por +${BACKUP_PRICE} COP/equipo/mes.`,
@@ -285,3 +333,5 @@ export const getPlanWhatsAppUrl = (plan: MaintenancePlan): string =>
 export const getAuditWhatsAppUrl = (): string => whatsappUrl(auditOffer.whatsappMessage);
 
 export const getCorporatePlanWhatsAppUrl = (): string => whatsappUrl(corporatePlan.whatsappMessage);
+
+export const getSchoolDayWhatsAppUrl = (): string => whatsappUrl(schoolDayOffer.whatsappMessage);

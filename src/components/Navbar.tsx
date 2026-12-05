@@ -35,10 +35,13 @@ const serviceSubItems: NavLinkItem[] = [
   { id: 'servicios', label: 'Soporte PC', href: '#servicios', icon: WrenchIcon },
   { id: 'consolas', label: 'Consolas', href: '/consolas', icon: GamepadIcon },
   { id: 'planes', label: 'Planes', href: '#planes', icon: ShieldCheckIcon },
-  { id: 'desarrollo-web', label: 'Web', href: '#desarrollo-web', icon: CodeIcon },
+  { id: 'desarrollo-web', label: 'Web', href: '/desarrollo-web', icon: CodeIcon },
 ];
 
 const SERVICE_SECTION_IDS = new Set(serviceSubItems.map((item) => item.id));
+
+/** Sub-items that are their own route rather than a section of the home page. */
+const ROUTE_SUB_ITEMS = serviceSubItems.filter((item) => item.href.startsWith('/'));
 
 const secondaryNavItems: NavLinkItem[] = [
   { id: 'testimonios', label: 'Testimonios', href: '#testimonios', icon: StarOutlineIcon },
@@ -52,6 +55,9 @@ const ALL_SCROLL_IDS = [
   ...secondaryNavItems.map((item) => item.id),
 ];
 
+/** Grace period before the hover dropdown closes, so a stray mouse path does not lose it. */
+const DROPDOWN_CLOSE_DELAY_MS = 250;
+
 const subscribeToMinuteTick = (onChange: () => void) => {
   const intervalId = window.setInterval(onChange, 60_000);
   return () => window.clearInterval(intervalId);
@@ -60,12 +66,13 @@ const subscribeToMinuteTick = (onChange: () => void) => {
 const Navbar = () => {
   const pathname = usePathname();
   const isHome = pathname === null || pathname === '/';
-  const isConsolas = pathname?.startsWith('/consolas') ?? false;
+  const currentRouteId =
+    ROUTE_SUB_ITEMS.find((item) => pathname?.startsWith(item.href))?.id ?? null;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState(isConsolas ? 'consolas' : 'inicio');
+  const [activeSection, setActiveSection] = useState(currentRouteId ?? 'inicio');
   // null on the server and during hydration (the page is prerendered at build
   // time), then the live America/Bogota status, refreshed every minute.
   const openNow = useSyncExternalStore(subscribeToMinuteTick, isOpenNow, () => null);
@@ -75,6 +82,41 @@ const Navbar = () => {
   const dropdownTriggerRef = useRef<HTMLButtonElement>(null);
   const navDrawerRef = useRef<HTMLUListElement>(null);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<number | undefined>(undefined);
+  // True while the dropdown is open because of hover and has not been clicked yet.
+  const openedByHoverRef = useRef(false);
+
+  const cancelScheduledClose = () => window.clearTimeout(closeTimerRef.current);
+
+  const handleDropdownMouseEnter = () => {
+    cancelScheduledClose();
+    if (!isServicesOpen) {
+      openedByHoverRef.current = true;
+      setIsServicesOpen(true);
+    }
+  };
+
+  const handleDropdownMouseLeave = () => {
+    cancelScheduledClose();
+    closeTimerRef.current = window.setTimeout(() => {
+      openedByHoverRef.current = false;
+      setIsServicesOpen(false);
+    }, DROPDOWN_CLOSE_DELAY_MS);
+  };
+
+  const handleDropdownClick = () => {
+    cancelScheduledClose();
+    // The first click on a hover-opened menu (or a tap, which also fires
+    // mouseenter) keeps it open instead of closing it right away.
+    if (openedByHoverRef.current) {
+      openedByHoverRef.current = false;
+      setIsServicesOpen(true);
+      return;
+    }
+    setIsServicesOpen((prev) => !prev);
+  };
+
+  useEffect(() => () => window.clearTimeout(closeTimerRef.current), []);
 
   const resolveHref = useCallback(
     (href: string) => (href.startsWith('#') && !isHome ? `/${href}` : href),
@@ -225,7 +267,7 @@ const Navbar = () => {
     }
   };
 
-  const isServicesActive = SERVICE_SECTION_IDS.has(activeSection) || isConsolas;
+  const isServicesActive = SERVICE_SECTION_IDS.has(activeSection) || currentRouteId !== null;
 
   const statusIndicator =
     openNow === null ? null : (
@@ -296,8 +338,8 @@ const Navbar = () => {
             ref={dropdownRef}
             className={`${styles.navItem} ${styles.dropdownWrapper}`}
             role="none"
-            onMouseEnter={() => setIsServicesOpen(true)}
-            onMouseLeave={() => setIsServicesOpen(false)}
+            onMouseEnter={handleDropdownMouseEnter}
+            onMouseLeave={handleDropdownMouseLeave}
           >
             <button
               ref={dropdownTriggerRef}
@@ -307,7 +349,7 @@ const Navbar = () => {
               }`}
               aria-expanded={isServicesOpen}
               aria-haspopup="menu"
-              onClick={() => setIsServicesOpen((prev) => !prev)}
+              onClick={handleDropdownClick}
               onKeyDown={handleDropdownKeyDown}
               role="menuitem"
             >
@@ -330,8 +372,7 @@ const Navbar = () => {
             >
               {serviceSubItems.map((sub) => {
                 const href = resolveHref(sub.href);
-                const isSubActive =
-                  activeSection === sub.id || (sub.id === 'consolas' && isConsolas);
+                const isSubActive = activeSection === sub.id || sub.id === currentRouteId;
 
                 return (
                   <li key={sub.id} role="none">

@@ -37,7 +37,7 @@ export default function ContactFormStep2({
         <textarea
           id="cf-problem"
           name="problem"
-          placeholder="Cuéntenos qué problema tiene su equipo, qué síntomas presenta, hace cuánto..."
+          placeholder="Cuénteme qué problema tiene su equipo, qué síntomas presenta, hace cuánto..."
           value={formData.problem}
           onChange={onChange}
           onBlur={onBlur}

@@ -246,7 +246,7 @@
 /* The carousel sizes itself: a 4:3 photo plus the offer panel below it. */
 .sliderWrapper {
   position: relative;
-  border-radius: var(--radius-4);
+  border-radius: 14px;
   overflow: hidden;
 }
 

@@ -41,10 +41,10 @@ const Testimonials = () => {
           <span className={styles.sectionNum}>03</span>
           <div className={styles.headerContent}>
             <h2 className={styles.title}>
-              Lo que dicen <span className={styles.titleAccent}>nuestros clientes</span>
+              Lo que dicen <span className={styles.titleAccent}>mis clientes</span>
             </h2>
             <p className={styles.subtitle}>
-              Opiniones reales verificadas de personas que confiaron en nuestro servicio.
+              Opiniones reales publicadas en Google por personas que confiaron en mi servicio.
             </p>
           </div>
         </div>
@@ -88,10 +88,16 @@ const Testimonials = () => {
 
           <span className={styles.trustDivider} aria-hidden="true" />
 
-          <div className={styles.trustItem}>
-            <span className={styles.trustValue}>50+</span>
-            <span className={styles.trustLabel}>Opiniones verificadas</span>
-          </div>
+          {/* Also the fallback when the widget is blocked or out of views */}
+          <a
+            href={TRUST.googleReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${styles.trustItem} ${styles.trustLink}`}
+          >
+            <span className={styles.trustValue}>{TRUST.googleReviewsCount}</span>
+            <span className={styles.trustLabel}>Reseñas en Google · Ver todas →</span>
+          </a>
         </div>
 
         {/* Widget */}

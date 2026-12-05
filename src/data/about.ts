@@ -1,10 +1,10 @@
 export const specialties: string[] = [
-  'Ensamble de PC Gamer',
-  'Workstations de Alto Rendimiento',
-  'Reparación de Computadores',
-  'Mantenimiento & Repaste Térmico',
-  'Soporte Empresarial',
-  'Desarrollo Web',
+  'Ensamble de PC gamer',
+  'Mantenimiento y cambio de pasta térmica',
+  'Reparación de computadores',
+  'Mantenimiento de consolas',
+  'Soporte para empresas y colegios',
+  'Desarrollo web',
 ];
 
 export interface Value {
@@ -15,18 +15,18 @@ export interface Value {
 
 export const values: Value[] = [
   {
-    icon: '📋',
-    title: 'Metodología profesional',
-    desc: 'Diagnóstico documentado y presupuesto claro antes de cualquier intervención.',
+    icon: '🔍',
+    title: 'Diagnóstico gratis y precio antes de tocar',
+    desc: 'No hago nada sin que usted apruebe el valor.',
   },
   {
-    icon: '📦',
-    title: 'Entregas por fases',
-    desc: 'Trabajo organizado en etapas con avances visibles y resultados medibles.',
+    icon: '📸',
+    title: 'Fotos del antes y después',
+    desc: 'Usted ve exactamente qué se hizo en su equipo.',
   },
   {
-    icon: '📊',
-    title: 'Resultados medibles',
-    desc: 'Cada servicio incluye evidencia documentada del antes y después.',
+    icon: '🛡️',
+    title: 'Garantía por escrito',
+    desc: '30 días en el servicio y hasta 6 meses en repuestos.',
   },
 ];

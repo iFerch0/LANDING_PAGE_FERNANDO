@@ -10,8 +10,10 @@ import {
   getAuditWhatsAppUrl,
   getCorporatePlanWhatsAppUrl,
   getPlanWhatsAppUrl,
+  getSchoolDayWhatsAppUrl,
   maintenancePlans,
   planConditions,
+  schoolDayOffer,
 } from '@/data/plans';
 
 const MaintenancePlans: React.FC = () => {
@@ -149,6 +151,24 @@ const MaintenancePlans: React.FC = () => {
           >
             <WhatsAppIcon size={16} />
             {corporatePlan.ctaLabel}
+          </a>
+        </div>
+
+        {/* One-off lab maintenance for schools: the door to a monthly plan */}
+        <div className={styles.corporate} data-reveal="up">
+          <div>
+            <span className={styles.addOnLabel}>{schoolDayOffer.label}</span>
+            <p className={styles.schoolTitle}>{schoolDayOffer.title}</p>
+            <p className={styles.corporateText}>{schoolDayOffer.text}</p>
+          </div>
+          <a
+            href={getSchoolDayWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.corporateCta}
+          >
+            <WhatsAppIcon size={16} />
+            {schoolDayOffer.ctaLabel}
           </a>
         </div>
 

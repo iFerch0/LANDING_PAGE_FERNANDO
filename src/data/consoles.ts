@@ -81,13 +81,13 @@ export const CONSOLE_FILTERS: { id: ConsoleFamily | 'todas'; label: string }[] =
 ];
 
 export const consoleScopeSplit = {
-  includedTitle: 'Lo que sí hacemos',
+  includedTitle: 'Lo que sí hago',
   included: [
     'Mantenimiento preventivo interno (limpieza y pasta térmica o metal líquido en PS5)',
     'Actualización de firmware, reinstalación de sistema y respaldo de partidas',
     'Cambio de discos HDD/SSD, SSD M.2 NVMe y piezas modulares sin soldadura (ventiladores, fuentes modulares, baterías, Joy-Con / DualSense Edge)',
   ],
-  excludedTitle: 'Lo que no hacemos',
+  excludedTitle: 'Lo que no hago',
   excluded: [
     'Micro-soldadura ni reparación electrónica de placas base',
     'Cambio de puertos HDMI o puertos USB soldados a la placa',
@@ -307,12 +307,36 @@ export const consoleProcessSteps = [
   {
     step: '02',
     title: 'Taller o recogida en Montería',
-    text: `Traiga su equipo a nuestro taller o solicite recogida y entrega en el perímetro urbano (${FEES.travel} ida y vuelta).`,
+    text: `Traiga su equipo a mi taller o solicite recogida y entrega en el perímetro urbano (${FEES.travel} ida y vuelta).`,
   },
   {
     step: '03',
     title: 'Limpieza con evidencia y garantía',
-    text: 'Enviamos fotos del antes y después, realizamos pruebas de temperatura y entregamos 30 días de garantía.',
+    text: 'Le envío fotos del antes y después, hago pruebas de temperatura y le doy 30 días de garantía.',
+  },
+];
+
+/** Product photos for the page header; they are not presented as finished jobs. */
+export const consoleHeroPhotos = [
+  {
+    src: '/img/consolas/ps5-slim.webp',
+    alt: 'PlayStation 5 Slim blanca en posición vertical junto a un control morado y un peluche de Kratos',
+    label: 'PS5',
+  },
+  {
+    src: '/img/consolas/ps4-controles.webp',
+    alt: 'PlayStation 4 negra con un control rojo y un control negro',
+    label: 'PS4',
+  },
+  {
+    src: '/img/consolas/switch-joycon.webp',
+    alt: 'Controles Joy-Con azul y rojo de Nintendo Switch montados en su soporte',
+    label: 'Switch',
+  },
+  {
+    src: '/img/consolas/xbox-one-s.webp',
+    alt: 'Consola Xbox One S gris con dos controles sobre un fondo claro',
+    label: 'Xbox',
   },
 ];
 
@@ -347,13 +371,13 @@ export const consoleFaq: ConsoleFaqItem[] = [
     answer: `La mano de obra para cambio de HDD o SSD con instalación de sistema en PS3 o PS4 cuesta ${serviceById('cambio-hdd-ssd-consola').price} COP, y la instalación de SSD M.2 NVMe en PS5 ${serviceById('instalacion-nvme-ps5').price} COP. Si lo hace junto con el mantenimiento interno, cualquiera de los dos cuesta solo ${CONSOLE_ADD_ON_PRICE} COP adicionales. El disco lo aporta el cliente o se cotiza aparte.`,
   },
   {
-    question: '¿Tienen servicio a domicilio en Montería y garantía?',
-    answer: `Sí. Puede entregar su consola en nuestro taller en Montería o solicitar recogida y entrega a domicilio dentro del perímetro urbano por ${FEES.travel} COP ida y vuelta. Todos los mantenimientos cuentan con 30 días de garantía sobre el trabajo térmico y de ensamblaje realizado.`,
+    question: '¿Tiene servicio a domicilio en Montería y garantía?',
+    answer: `Sí. Puede entregar su consola en mi taller en Montería o solicitar recogida y entrega a domicilio dentro del perímetro urbano por ${FEES.travel} COP ida y vuelta. Todos los mantenimientos cuentan con 30 días de garantía sobre el trabajo térmico y de ensamblaje realizado.`,
   },
 ];
 
 export const consoleConditions: string[] = [
-  'Insumos certificados: utilizamos pasta térmica de alta conductividad y metal líquido certificado en PlayStation 5, con registro fotográfico del antes y después.',
+  'Insumos certificados: utilizo pasta térmica de alta conductividad y metal líquido certificado en PlayStation 5, con registro fotográfico del antes y después.',
   'Discos y repuestos: los valores publicados en cambio de HDD/SSD y piezas modulares corresponden a mano de obra; el repuesto o unidad de almacenamiento lo aporta el cliente o se cotiza aparte.',
   `Garantía y traslados: garantía de 30 días sobre el servicio ejecutado. La recogida y entrega en el perímetro urbano de Montería cuesta ${FEES.travel} COP ida y vuelta.`,
 ];
@@ -362,3 +386,7 @@ export const getConsoleItemWhatsAppUrl = (item: ConsoleServiceItem): string =>
   whatsappUrl(
     `Hola Fernando, vi la página de consolas en ferchotecnico.com y me interesa: ${item.name} (${item.price} COP${item.priceNote ? ` · ${item.priceNote.toLowerCase()}` : ''}) en Montería.`
   );
+
+/** Only slots with a real photo are shown; the gallery stays hidden until there is one. */
+export const getReadyGallerySlots = (slots: ConsoleGallerySlot[]): ConsoleGallerySlot[] =>
+  slots.filter((slot) => Boolean(slot.image || (slot.beforeImage && slot.afterImage)));

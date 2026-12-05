@@ -18,7 +18,8 @@ describe('HeroSliderStatic — Content', () => {
     render(<HeroSliderStatic />);
     // The panel shows only the active slide's offer; step through all of them.
     HERO_SLIDES.forEach((slide) => {
-      expect(screen.getByText(slide.offer)).toBeInTheDocument();
+      expect(screen.getByText(slide.price.amount)).toBeInTheDocument();
+      slide.highlights.forEach((item) => expect(screen.getByText(item)).toBeInTheDocument());
       expect(screen.getByRole('link', { name: new RegExp(slide.cta.label) })).toHaveAttribute(
         'href',
         slide.cta.href
@@ -31,7 +32,8 @@ describe('HeroSliderStatic — Content', () => {
     render(<HeroSliderStatic />);
     const media = carousel().querySelector('.media') as HTMLElement;
     expect(media).not.toBeNull();
-    expect(media.textContent).not.toContain(HERO_SLIDES[0].offer);
+    expect(media.textContent).not.toContain(HERO_SLIDES[0].price.amount);
+    expect(media.textContent).not.toContain(HERO_SLIDES[0].title);
   });
 
   it('skips a photo slide whose photo is still pending', () => {
@@ -69,7 +71,7 @@ describe('HeroSliderStatic — Content', () => {
 });
 
 describe('HeroSliderStatic — Controls', () => {
-  it('renders prev/next, pause and one dot per slide', () => {
+  it('renders prev/next, pause and one progress segment per slide', () => {
     render(<HeroSliderStatic />);
     expect(screen.getByRole('button', { name: 'Anterior' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Siguiente' })).toBeInTheDocument();
@@ -79,17 +81,17 @@ describe('HeroSliderStatic — Controls', () => {
     );
   });
 
-  it('navigates with buttons and dots, wrapping around', () => {
+  it('navigates with buttons and segments, wrapping around', () => {
     render(<HeroSliderStatic />);
     fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
     expect(counterText()).toBe('2');
     fireEvent.click(screen.getByRole('button', { name: 'Anterior' }));
     fireEvent.click(screen.getByRole('button', { name: 'Anterior' }));
     expect(counterText()).toBe(String(HERO_SLIDES.length));
-    const dots = screen.getAllByRole('button', { name: /Ir a imagen/i });
-    fireEvent.click(dots[2]);
+    const segments = screen.getAllByRole('button', { name: /Ir a imagen/i });
+    fireEvent.click(segments[2]);
     expect(counterText()).toBe('3');
-    expect(dots[2]).toHaveAttribute('aria-current', 'true');
+    expect(segments[2]).toHaveAttribute('aria-current', 'true');
   });
 
   it('handles arrow keys only while the carousel has focus', () => {

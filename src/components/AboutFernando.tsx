@@ -22,25 +22,26 @@ const AboutFernando: React.FC = () => {
                   className={styles.photo}
                   style={{ objectFit: 'cover' }}
                 />
-                <span className={styles.photoCoords}>08°44&apos;N 75°53&apos;W — Montería, CO</span>
+                <span className={styles.photoCoords}>08°45&apos;N 75°53&apos;W — Montería, CO</span>
               </div>
             </div>
           </div>
 
           {/* Content Column */}
           <div className={styles.content}>
-            <span className={styles.overline}>Sobre el profesional</span>
+            <span className={styles.overline}>Sobre mí</span>
 
             <h2 className={styles.name}>
               Fernando <span className={styles.nameAccent}>Rhenals</span>
             </h2>
-            <p className={styles.role}>Ingeniero de Sistemas · Técnico Especialista</p>
+            <p className={styles.role}>
+              Ingeniero de Sistemas · Técnico en computadores y consolas
+            </p>
 
             <p className={styles.bio}>
-              Con más de 10 años de experiencia en Montería, me especializo en soluciones técnicas
-              que combinan conocimiento profesional con atención personalizada. Cada equipo que
-              llega a mis manos recibe el mismo nivel de cuidado y detalle — desde una limpieza
-              preventiva hasta la implementación de infraestructura empresarial completa.
+              Llevo más de 10 años arreglando computadores y consolas en Montería. Trabajo solo: el
+              que recibe su equipo es el mismo que lo revisa, lo arregla y le responde por WhatsApp.
+              Sin intermediarios ni sorpresas en el precio.
             </p>
 
             {/* Specialties — tech-style labels */}
@@ -67,13 +68,13 @@ const AboutFernando: React.FC = () => {
 
             {/* CTA */}
             <a
-              href={whatsappUrl('Hola Fernando, quiero hablar sobre mi proyecto')}
+              href={whatsappUrl('Hola Fernando, quiero que revise mi equipo')}
               className={styles.cta}
               target="_blank"
               rel="noopener noreferrer"
             >
               <WhatsAppIcon size={20} />
-              Hablemos de su proyecto
+              Escríbame por WhatsApp
             </a>
           </div>
         </div>

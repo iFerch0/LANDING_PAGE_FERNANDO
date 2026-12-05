@@ -7,6 +7,7 @@ import {
   cheapestPlan,
   copAmount,
   corporatePlan,
+  schoolDayOffer,
   maintenancePlans,
 } from '@/data/plans';
 import { compactServices, getServiceStartingPrice } from '@/data/servicesCompact';
@@ -71,6 +72,11 @@ const PRICED_PLAN_OFFERS: PricedServiceOffer[] = [
     description: `Plan Corporativo de mantenimiento preventivo y soporte técnico para empresas o colegios con ${corporatePlan.minEquipos} o más equipos en Montería, desde ${corporatePlan.floorPerEquipo} COP por equipo al mes.`,
     minPrice: copAmount(corporatePlan.floorPerEquipo),
     unitCode: 'MON',
+  },
+  {
+    name: 'Jornada de Mantenimiento para Salas de Sistemas de Colegios en Montería',
+    description: schoolDayOffer.text,
+    price: copAmount(schoolDayOffer.pricePerEquipo),
   },
   {
     name: 'Auditoría Técnica Inicial en Sitio (Abonable a Plan)',

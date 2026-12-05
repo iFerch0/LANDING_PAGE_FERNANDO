@@ -17,7 +17,6 @@ import {
   WhatsAppIcon,
   ZapIcon,
 } from './Icons';
-import ConsoleBlueprint from './ConsoleBlueprint';
 import styles from './ConsoleService.module.css';
 import { whatsappUrl } from '@/data/contact';
 import { businessHours } from '@/data/footer';
@@ -29,6 +28,7 @@ import {
   consoleCombos,
   consoleConditions,
   consoleFaq,
+  consoleHeroPhotos,
   consoleProcessSteps,
   consoleScopeSplit,
   consoleServices,
@@ -37,6 +37,7 @@ import {
   formatCop,
   getConsoleComboWhatsAppUrl,
   getConsoleItemWhatsAppUrl,
+  getReadyGallerySlots,
   maxConsoleComboSavings,
   type ConsoleFamily,
   type ConsoleGallerySlot,
@@ -123,6 +124,7 @@ export default function ConsoleService() {
   const hasOrphanCard = visibleServices.length % 3 === 1;
 
   const hook = featuredConsoleCombo;
+  const gallerySlots = getReadyGallerySlots(consoleWorkGallery);
 
   return (
     <article className={styles.page}>
@@ -185,7 +187,7 @@ export default function ConsoleService() {
                 </span>
                 <span className={styles.gamesButtonText}>
                   <strong>¿Busca juegos? Pregunte aquí</strong>
-                  <span>Escríbanos por WhatsApp y le contamos qué hay para su consola</span>
+                  <span>Escríbame por WhatsApp y le cuento qué hay para su consola</span>
                 </span>
               </a>
 
@@ -206,7 +208,21 @@ export default function ConsoleService() {
             </div>
 
             <div className={styles.heroVisual} data-reveal="scale">
-              <ConsoleBlueprint />
+              <div className={styles.mosaic}>
+                {consoleHeroPhotos.map((photo, index) => (
+                  <div key={photo.src} className={styles.mosaicItem}>
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      priority={index === 0}
+                      sizes="(max-width: 1024px) 50vw, 300px"
+                      className={styles.mosaicImage}
+                    />
+                    <span className={styles.mosaicLabel}>{photo.label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -393,50 +409,48 @@ export default function ConsoleService() {
           </ol>
         </section>
 
-        {/* ── TRABAJOS EN EL TALLER ── */}
-        <section
-          className={styles.gallerySection}
-          aria-labelledby="console-gallery-title"
-          data-reveal="up"
-        >
-          <div className={styles.galleryHeader}>
-            <h2 id="console-gallery-title" className={styles.subtitle}>
-              Trabajos en el taller
-            </h2>
-            <p className={styles.galleryLead}>
-              Cada mantenimiento incluye registro fotográfico del antes y después de su consola.
-            </p>
-          </div>
+        {/* ── TRABAJOS EN EL TALLER (solo con fotos reales) ── */}
+        {gallerySlots.length > 0 ? (
+          <section
+            className={styles.gallerySection}
+            aria-labelledby="console-gallery-title"
+            data-reveal="up"
+          >
+            <div className={styles.galleryHeader}>
+              <h2 id="console-gallery-title" className={styles.subtitle}>
+                Trabajos en el taller
+              </h2>
+              <p className={styles.galleryLead}>
+                Cada mantenimiento incluye registro fotográfico del antes y después de su consola.
+              </p>
+            </div>
 
-          <div className={styles.galleryGrid}>
-            {consoleWorkGallery.map((slot) => (
-              <figure key={slot.id} className={styles.galleryCard}>
-                {slot.beforeImage && slot.afterImage ? (
-                  <BeforeAfterSlider slot={slot} />
-                ) : slot.image ? (
-                  <div className={styles.galleryImageWrap}>
-                    <Image
-                      src={slot.image}
-                      alt={slot.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      loading="lazy"
-                      className={styles.galleryImage}
-                    />
-                  </div>
-                ) : (
-                  <div className={styles.galleryPlaceholder} aria-hidden="true">
-                    <CameraIcon size={28} className={styles.galleryIcon} />
-                  </div>
-                )}
-                <figcaption className={styles.galleryCaption}>
-                  <strong className={styles.galleryTitle}>{slot.title}</strong>
-                  <span className={styles.galleryDesc}>{slot.caption}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+            <div className={styles.galleryGrid}>
+              {gallerySlots.map((slot) => (
+                <figure key={slot.id} className={styles.galleryCard}>
+                  {slot.beforeImage && slot.afterImage ? (
+                    <BeforeAfterSlider slot={slot} />
+                  ) : (
+                    <div className={styles.galleryImageWrap}>
+                      <Image
+                        src={slot.image ?? ''}
+                        alt={slot.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        loading="lazy"
+                        className={styles.galleryImage}
+                      />
+                    </div>
+                  )}
+                  <figcaption className={styles.galleryCaption}>
+                    <strong className={styles.galleryTitle}>{slot.title}</strong>
+                    <span className={styles.galleryDesc}>{slot.caption}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {/* ── FAQ ── */}
         <section className={styles.faqSection} aria-labelledby="console-faq-title" data-reveal="up">

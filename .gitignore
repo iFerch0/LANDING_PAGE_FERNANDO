@@ -52,6 +52,9 @@ openspec/
 # CodeGraph index
 .codegraph/
 
+# Original photos, kept locally; only the optimized versions in public/ are published
+/originales/
+
 # Claude/Editor
 .claude/
 .vscode/
