@@ -93,8 +93,8 @@
 }
 
 .beforeAfterHalf:last-child .beforeAfterLabel {
-  background: var(--color-accent);
-  color: var(--color-text-inverse);
+  background: var(--color-button);
+  color: var(--color-text-on-accent);
 }
 
 /* ── Pill toolbar: ‹ 1/4 › | pause ── */
@@ -361,8 +361,8 @@
   gap: var(--space-2);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-4);
-  background: var(--color-accent);
-  color: var(--color-text-inverse);
+  background: var(--color-button);
+  color: var(--color-text-on-accent);
   font-family: var(--font-display);
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
@@ -372,7 +372,7 @@
 }
 
 .captionCta:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-button-hover);
 }
 
 .captionCta:focus-visible,

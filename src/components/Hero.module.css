@@ -194,12 +194,12 @@
 .ctaPrimary:link,
 .ctaPrimary:visited,
 .ctaPrimary:active {
-  background: var(--color-accent);
-  color: #ffffff;
+  background: var(--color-button);
+  color: var(--color-text-on-accent);
 }
 
 .ctaPrimary:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-button-hover);
   color: #ffffff;
   transform: translateY(-1px);
 }

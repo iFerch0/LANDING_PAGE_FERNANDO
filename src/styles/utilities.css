@@ -48,13 +48,13 @@
 
 /* Accent — warm action */
 .btn--accent {
-  background: var(--color-accent);
-  color: var(--color-text-inverse);
+  background: var(--color-button);
+  color: var(--color-text-on-accent);
   border: 1px solid var(--color-accent);
 }
 
 .btn--accent:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-button-hover);
 }
 
 /* Ghost — invisible until hover */

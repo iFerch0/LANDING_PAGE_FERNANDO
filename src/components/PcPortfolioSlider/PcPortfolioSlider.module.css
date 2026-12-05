@@ -837,8 +837,8 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-3) var(--space-5);
-  background: var(--color-accent);
-  color: var(--color-text-inverse);
+  background: var(--color-button);
+  color: var(--color-text-on-accent);
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
@@ -851,9 +851,9 @@
 }
 
 .ctaPrimary:hover {
-  opacity: 0.9;
+  background: var(--color-button-hover);
   transform: translateY(-1px);
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-accent);
 }
 
 .ctaOutline {

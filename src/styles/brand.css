@@ -16,9 +16,9 @@
   /* Small decorative labels above titles: neutral, so copper is kept for what can be clicked */
   --color-label: var(--color-text-secondary);
   --color-text-inverse: var(--color-dark-950);
-  /* Dark text on copper and silver: white on copper is only 3.9:1 */
   --color-text-on-primary: var(--color-dark-950);
-  --color-text-on-accent: var(--color-dark-950);
+  /* White on every filled button; the buttons use a deeper copper so it stays 4.6:1 */
+  --color-text-on-accent: #ffffff;
 
   /* Primary — High Contrast Silver */
   --color-primary: var(--color-dark-50);
@@ -32,6 +32,10 @@
   --color-accent-hover: var(--color-copper-400);
   --color-accent-subtle: rgba(var(--color-copper-500-rgb), 0.12);
   --color-accent-rgb: var(--color-copper-500-rgb);
+  /* Filled buttons and badges with white text. Plain copper with white is only 3.9:1;
+     this deeper copper gives 4.6:1, and darkens a bit more on hover (5.4:1). */
+  --color-button: #b85a2c;
+  --color-button-hover: #a84f25;
   /* Copper for text on raised surfaces (menus, popovers): 6.3:1 instead of 4.4:1 */
   --color-accent-text: var(--color-copper-400);
 
