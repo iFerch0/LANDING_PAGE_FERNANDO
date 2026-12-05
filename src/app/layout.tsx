@@ -7,6 +7,7 @@ import OrganizationSchema from '@/components/OrganizationSchema';
 import WebVitalsReporter from '@/components/WebVitalsReporter';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import ConversionTracker from '@/components/ConversionTracker';
+import { MicrosoftClarity } from '@/components/MicrosoftClarity';
 import Footer from '@/components/Footer';
 import { CONTACT, SITE_URL } from '@/data/contact';
 
@@ -150,6 +151,7 @@ export default function RootLayout({
       <body suppressHydrationWarning={true}>
         <GoogleAnalytics />
         <ConversionTracker />
+        <MicrosoftClarity />
         <LocalBusinessSchema />
         <OrganizationSchema />
         <ClientLayout>{children}</ClientLayout>
