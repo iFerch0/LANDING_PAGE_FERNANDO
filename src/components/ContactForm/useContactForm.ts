@@ -5,6 +5,7 @@ import { SERVICE_OPTIONS, DEVICE_OPTIONS, URGENCY_OPTIONS } from '@/data/formOpt
 import { CONTACT, whatsappUrl } from '@/data/contact';
 import type { ContactFormData, FormErrors } from '@/types/forms';
 import { openWhatsApp } from './openWhatsApp';
+import { trackEvent } from '@/lib/analytics';
 
 const EMPTY_FORM: ContactFormData = {
   name: '',
@@ -30,8 +31,7 @@ function validateField(name: string, value: string): string {
       // 10 digits national, or 12 including the 57 country code.
       const digits = value.replace(/\D/g, '');
       const shapeOk = /^[+]?[\d\s\-()]+$/.test(value);
-      const lengthOk =
-        digits.length === 10 || (digits.length === 12 && digits.startsWith('57'));
+      const lengthOk = digits.length === 10 || (digits.length === 12 && digits.startsWith('57'));
       return shapeOk && lengthOk ? '' : 'Ingrese un número válido (ej. 300 847 4121)';
     }
     case 'service':
@@ -153,6 +153,13 @@ export function useContactForm() {
     if (!validateStep(2)) {
       return;
     }
+
+    // Only the chosen options are sent, never the name, phone or message.
+    trackEvent('contact_form_submit', {
+      form_service: formData.service,
+      form_device: formData.deviceType,
+      form_urgency: formData.urgency,
+    });
 
     openWhatsApp(whatsappUrl(buildWhatsAppMessage(formData)), (url) => {
       window.location.href = url;

@@ -20,9 +20,9 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 0.7fr 1.2fr;
-  gap: var(--space-16);
-  max-width: 900px;
+  grid-template-columns: 1fr 0.8fr 0.8fr 1.1fr;
+  gap: var(--space-12);
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -286,6 +286,12 @@
 }
 
 /* ── Responsive ── */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 768px) {
   .main {
     padding: var(--space-10) 0 var(--space-8);

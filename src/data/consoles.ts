@@ -67,6 +67,8 @@ export interface ConsoleFaqItem {
 
 export { formatCop, parseCop };
 
+export const CONSOLE_PAGE_PATH = '/consolas';
+
 /** Hook: a disk, SSD, system or joystick service added to a maintenance. */
 const ADD_ON = 20_000;
 export const CONSOLE_ADD_ON_PRICE = formatCop(ADD_ON);

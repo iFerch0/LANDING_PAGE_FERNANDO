@@ -3,6 +3,9 @@ import { SITE_URL, whatsappUrl } from './contact';
 /** The plans, the corporate offer and the school day live on their own page. */
 export const EMPRESAS_PAGE_PATH = '/empresas';
 export const EMPRESAS_PAGE_URL = `${SITE_URL}${EMPRESAS_PAGE_PATH}`;
+/** Schools buy differently from businesses (budget, rector, SECOP), so they get their own page. */
+export const SCHOOLS_PAGE_PATH = `${EMPRESAS_PAGE_PATH}/colegios`;
+export const SCHOOLS_PAGE_URL = `${SITE_URL}${SCHOOLS_PAGE_PATH}`;
 
 export interface PlanFeature {
   /** Row label from the comparison table, e.g. "Mantenimiento remoto". */

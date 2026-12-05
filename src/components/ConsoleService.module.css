@@ -456,6 +456,77 @@
 }
 
 /* ── Timeline 01/02/03 ── */
+/* ── Links to the page of each console ── */
+.modelNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.modelNavTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: 90%;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.modelLinks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modelLink,
+.modelLink:link,
+.modelLink:visited {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.modelLink small {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.modelLink:hover {
+  border-color: var(--color-accent);
+}
+
+.modelLink:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .modelLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .modelLinks {
+    grid-template-columns: 1fr;
+  }
+}
+
 .timelineSection {
   padding: var(--space-6) 0;
 }

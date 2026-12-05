@@ -41,10 +41,9 @@ describe('Footer — services links', () => {
     render(<Footer />);
     const nav = screen.getByRole('navigation', { name: 'Servicios' });
     SERVICE_LINKS.forEach((link) => {
-      expect(within(nav).getByRole('link', { name: link.label })).toHaveAttribute(
-        'href',
-        link.href.startsWith('#') ? `/${link.href}` : link.href
-      );
+      expect(
+        within(nav).getByRole('link', { name: link.footerLabel ?? link.label })
+      ).toHaveAttribute('href', link.href.startsWith('#') ? `/${link.href}` : link.href);
     });
   });
 });

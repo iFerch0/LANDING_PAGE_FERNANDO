@@ -4,7 +4,7 @@ import Link from 'next/link';
 import styles from './Footer.module.css';
 import { CONTACT, LINKEDIN_URL, whatsappUrl } from '@/data/contact';
 import { businessHours } from '@/data/footer';
-import { SERVICE_LINKS, absoluteHref } from '@/data/siteNav';
+import { FOOTER_SPECIALTY_LINKS, SERVICE_LINKS, absoluteHref } from '@/data/siteNav';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -90,6 +90,20 @@ const Footer = () => {
                 {SERVICE_LINKS.map((link) => (
                   <li key={link.id}>
                     <Link href={absoluteHref(link.href)} className={styles.serviceLink}>
+                      {link.footerLabel ?? link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* One page per console, schools and guides */}
+            <nav className={styles.servicesBlock} aria-label="Especialidades">
+              <h4 className={styles.sectionTitle}>Especialidades</h4>
+              <ul className={styles.serviceList}>
+                {FOOTER_SPECIALTY_LINKS.map((link) => (
+                  <li key={link.id}>
+                    <Link href={link.href} className={styles.serviceLink}>
                       {link.label}
                     </Link>
                   </li>

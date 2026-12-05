@@ -2,22 +2,17 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import AboutPage from '@/components/AboutPage';
 import { SITE_URL } from '@/data/contact';
+import { pageMetadata } from '@/lib/seo';
 
 const url = `${SITE_URL}/sobre-mi`;
 
-export const metadata: Metadata = {
-  // Layout template appends "| FerchoTécnico".
-  title: 'Sobre mí: Fernando Rhenals, Ingeniero de Sistemas en Montería',
+export const metadata: Metadata = pageMetadata({
+  title: 'Fernando Rhenals, Ingeniero de Sistemas en Montería',
   description:
-    'Ingeniero de Sistemas con más de 10 años reparando, manteniendo y armando computadores y consolas en Montería. Trabajo solo, con precio antes de empezar y garantía.',
-  alternates: { canonical: url },
-  openGraph: {
-    title: 'Sobre mí: Fernando Rhenals, Ingeniero de Sistemas | FerchoTécnico',
-    description: 'Más de 10 años arreglando computadores y consolas en Montería.',
-    url,
-    type: 'profile',
-  },
-};
+    'Ingeniero de Sistemas con más de 10 años reparando computadores y consolas en Montería, y desarrollando páginas web. Precio antes de empezar y garantía.',
+  path: '/sobre-mi',
+  type: 'profile',
+});
 
 const schema = [
   {

@@ -83,7 +83,8 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState(currentRouteId ?? 'inicio');
+  // A page outside the menu (a guide, a 404) highlights nothing instead of "Inicio".
+  const [activeSection, setActiveSection] = useState(currentRouteId ?? (isHome ? 'inicio' : ''));
   // null on the server and during hydration (the page is prerendered at build
   // time), then the live America/Bogota status, refreshed every minute.
   const openNow = useSyncExternalStore(subscribeToMinuteTick, isOpenNow, () => null);

@@ -4,6 +4,7 @@ import {
   backupAddOn,
   corporatePlan,
   EMPRESAS_PAGE_URL,
+  SCHOOLS_PAGE_URL,
   FEES,
   schoolDayOffer,
   maintenancePlans,
@@ -11,6 +12,8 @@ import {
 } from './plans';
 import { consoleCombos, consoleServices, formatCop } from './consoles';
 import { compactServices, pcCombos } from './servicesCompact';
+import { consoleModelPath, consoleModels } from './consoleModels';
+import { guidePath, guides } from './guides';
 import {
   WEB_PAGE_URL,
   WEB_PLAN_DISCOUNT_PERCENT,
@@ -39,13 +42,15 @@ export function buildLlmsTxt(): string {
 
   return `# FerchoTécnico — Fernando Rhenals
 
-> Ingeniero de Sistemas en Montería, Córdoba, Colombia. Ensamble de PC Gamer y
-> workstations a medida, reparación de computadores y planes de mantenimiento
-> preventivo mensual para hogares, oficinas y comercios.
+> Ingeniero de Sistemas en Montería, Córdoba, Colombia. Reparación y mantenimiento
+> de computadores, ensamble de PC Gamer, mantenimiento de consolas (PS5, PS4, Xbox,
+> Nintendo Switch), planes de soporte para empresas y colegios, y desarrollo de
+> páginas web.
 
 ## Planes de mantenimiento preventivo
 
 - Ruta dedicada (empresas, oficinas y colegios): ${EMPRESAS_PAGE_URL}
+- Colegios (jornada para salas de sistemas): ${SCHOOLS_PAGE_URL}
 ${plans}
 - Plan Corporativo: desde ${corporatePlan.floorPerEquipo} COP por equipo al mes para ${corporatePlan.minEquipos} o más equipos.
 - ${schoolDayOffer.title}: ${schoolDayOffer.pricePerEquipo} COP por equipo desde ${schoolDayOffer.minEquipos} equipos.
@@ -70,6 +75,7 @@ ${pcCombos
 ## Mantenimiento de consolas
 
 - Ruta dedicada: ${SITE_URL}/consolas
+${consoleModels.map((model) => `- ${model.fullName} (${model.covers}): ${SITE_URL}${consoleModelPath(model)}`).join('\n')}
 ${consoleServices
   .map(
     (item) =>
@@ -93,6 +99,10 @@ ${webPackages
 - ${webPresencePack.name}: ${formatCop(webPresencePack.price)} COP (${webPresencePack.includes.join('; ')}).
 - ${webMaintenance.name}: ${formatCop(webMaintenance.monthlyPrice)} COP al mes.
 - ${WEB_PLAN_DISCOUNT_PERCENT} % de descuento para negocios con plan de mantenimiento. Tiempos de entrega estimados, sujetos a los requerimientos. Dominio, alojamiento, correo y cualquier servicio con pago recurrente los paga el cliente directamente, a su nombre.
+
+## Guías
+
+${guides.map((guide) => `- ${guide.title}: ${SITE_URL}${guidePath(guide)}`).join('\n')}
 
 ## Condiciones
 
