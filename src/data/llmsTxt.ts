@@ -3,6 +3,7 @@ import {
   auditOffer,
   backupAddOn,
   corporatePlan,
+  EMPRESAS_PAGE_URL,
   FEES,
   schoolDayOffer,
   maintenancePlans,
@@ -44,6 +45,7 @@ export function buildLlmsTxt(): string {
 
 ## Planes de mantenimiento preventivo
 
+- Ruta dedicada (empresas, oficinas y colegios): ${EMPRESAS_PAGE_URL}
 ${plans}
 - Plan Corporativo: desde ${corporatePlan.floorPerEquipo} COP por equipo al mes para ${corporatePlan.minEquipos} o más equipos.
 - ${schoolDayOffer.title}: ${schoolDayOffer.pricePerEquipo} COP por equipo desde ${schoolDayOffer.minEquipos} equipos.
@@ -105,6 +107,8 @@ ${conditions}
 ## Contacto
 
 - Sitio: ${SITE_URL}
+- Página de contacto: ${SITE_URL}/contacto
+- Sobre Fernando: ${SITE_URL}/sobre-mi
 - WhatsApp: ${CONTACT.phoneDisplay}
 - Correo: ${CONTACT.email}
 - Dirección: ${CONTACT.address}, ${CONTACT.city}, ${CONTACT.region}

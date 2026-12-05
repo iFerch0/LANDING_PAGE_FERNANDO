@@ -4,6 +4,7 @@ import Link from 'next/link';
 import styles from './Footer.module.css';
 import { CONTACT, LINKEDIN_URL, whatsappUrl } from '@/data/contact';
 import { businessHours } from '@/data/footer';
+import { SERVICE_LINKS, absoluteHref } from '@/data/siteNav';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -81,6 +82,20 @@ const Footer = () => {
                 </a>
               </div>
             </div>
+
+            {/* Services: links to every page, for visitors and for Google */}
+            <nav className={styles.servicesBlock} aria-label="Servicios">
+              <h4 className={styles.sectionTitle}>Servicios</h4>
+              <ul className={styles.serviceList}>
+                {SERVICE_LINKS.map((link) => (
+                  <li key={link.id}>
+                    <Link href={absoluteHref(link.href)} className={styles.serviceLink}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             {/* Contact */}
             <div className={styles.contactBlock}>
@@ -192,9 +207,14 @@ const Footer = () => {
       <div className={styles.bottom}>
         <div className={styles.bottomContent}>
           <p className={styles.copyright}>© {currentYear} Fernando Rhenals</p>
-          <Link href="/#contacto" className={styles.bottomLink}>
-            Contacto
-          </Link>
+          <div className={styles.bottomLinks}>
+            <Link href="/sobre-mi" className={styles.bottomLink}>
+              Sobre mí
+            </Link>
+            <Link href="/contacto" className={styles.bottomLink}>
+              Contacto
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

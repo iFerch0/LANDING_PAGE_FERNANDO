@@ -16,19 +16,31 @@ describe('Navbar — Rendering', () => {
 
   it('renders grouped top-level navigation and service sub-items', () => {
     render(<Navbar />);
-    expect(screen.getByRole('menuitem', { name: /Inicio/ })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('menuitem', { name: /Inicio/ })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
     expect(screen.getByRole('menuitem', { name: /Servicios/ })).toHaveAttribute(
       'aria-haspopup',
-      'menu',
+      'menu'
     );
-    expect(screen.getByRole('menuitem', { name: /Ensambles/ })).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: /Soporte PC/ })).toHaveAttribute(
+    expect(screen.getByRole('menuitem', { name: /Reparación de PC/ })).toHaveAttribute(
       'href',
-      '#servicios',
+      '#servicios'
+    );
+    expect(screen.getByRole('menuitem', { name: /Armado de PC/ })).toHaveAttribute(
+      'href',
+      '#ensambles'
+    );
+    expect(screen.getByRole('menuitem', { name: /Empresas y colegios/ })).toHaveAttribute(
+      'href',
+      '/empresas'
     );
     expect(screen.getByRole('menuitem', { name: /Consolas/ })).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: /Planes/ })).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: /Web/ })).toHaveAttribute('href', '/desarrollo-web');
+    expect(screen.getByRole('menuitem', { name: /Páginas web/ })).toHaveAttribute(
+      'href',
+      '/desarrollo-web'
+    );
     expect(screen.getByRole('menuitem', { name: /Testimonios/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Sobre mí/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Contacto/ })).toBeInTheDocument();
@@ -212,5 +224,38 @@ describe('Business schedule (America/Bogota)', () => {
     expect(isOpenNow(new Date('2026-12-05T18:00:00Z'))).toBe(false);
     // Sunday 2026-12-06 10:00 America/Bogota -> 15:00 UTC
     expect(isOpenNow(new Date('2026-12-06T15:00:00Z'))).toBe(false);
+  });
+});
+
+describe('Navbar — scroll spy', () => {
+  const addSection = (id: string, top: number) => {
+    const el = document.createElement('section');
+    el.id = id;
+    Object.defineProperty(el, 'offsetTop', { configurable: true, value: top });
+    document.body.appendChild(el);
+  };
+
+  afterEach(() => {
+    document.querySelectorAll('section').forEach((el) => el.remove());
+  });
+
+  it('marks the section on screen even when the menu order differs from the page order', () => {
+    // Page order: Ensambles first, then Servicios. Menu order: Reparación first.
+    addSection('ensambles', 800);
+    addSection('servicios', 1600);
+    render(<Navbar />);
+
+    act(() => {
+      window.scrollY = 1600;
+      fireEvent.scroll(window);
+    });
+
+    expect(screen.getByRole('menuitem', { name: /Reparación de PC/ })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+    expect(screen.getByRole('menuitem', { name: /Armado de PC/ })).not.toHaveAttribute(
+      'aria-current'
+    );
   });
 });

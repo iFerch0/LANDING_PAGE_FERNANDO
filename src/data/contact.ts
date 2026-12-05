@@ -2,7 +2,7 @@ export const CONTACT = {
   phone: '+573008474121',
   phoneDisplay: '+57 300 847 4121',
   whatsapp: '573008474121',
-  email: 'contacto@ferchotecnico.com',
+  email: 'rhenalsf@gmail.com',
   address: 'Dg. 7 #7 - 50',
   addressFull: 'Dg. 7 #7 - 50, Montería, Córdoba',
   city: 'Montería',

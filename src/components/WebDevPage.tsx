@@ -2,8 +2,6 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircleIcon, CodeIcon, GlobeIcon, LayoutIcon, WhatsAppIcon } from './Icons';
-import PointerTracker from './PointerTracker';
-import RotatingWord from './RotatingWord';
 import TechStack from './TechStack';
 import styles from './WebDevPage.module.css';
 import { LINKEDIN_URL } from '@/data/contact';
@@ -27,17 +25,11 @@ import {
   webProjects,
 } from '@/data/webServices';
 
-/** Words that rotate in the headline: what a local business wants from its page. */
-const HERO_WORDS = ['clientes', 'pedidos', 'citas', 'ventas'];
-
 export default function WebDevPage() {
   return (
     <article className={styles.page}>
       {/* ── HERO ── */}
       <section id="web-hero" className={styles.heroSection} aria-labelledby="web-hero-title">
-        <PointerTracker targetId="web-hero" />
-        {/* Mouse light: brightens the grid around the cursor */}
-        <div className={styles.heroSpotlight} aria-hidden="true" />
         <div className={styles.heroInner}>
           <nav className={styles.breadcrumb} aria-label="Ruta de navegación">
             <ol className={styles.breadcrumbList}>
@@ -54,12 +46,9 @@ export default function WebDevPage() {
 
           <div className={styles.heroGrid}>
             <div className={styles.heroContent}>
-              <p className={styles.statusPill}>
-                <span className={styles.statusDot} aria-hidden="true" />
-                Recibiendo proyectos · Montería
-              </p>
+              <p className={styles.eyebrow}>Páginas web en Montería</p>
               <h1 id="web-hero-title" className={styles.title}>
-                Páginas web que le traen <RotatingWord words={HERO_WORDS} />{' '}
+                Páginas web que le traen <span className={styles.accent}>clientes</span>{' '}
                 <span className={styles.titleMuted}>por WhatsApp</span>
               </h1>
               <p className={styles.lead}>
@@ -176,7 +165,6 @@ export default function WebDevPage() {
         {/* ── PRECIOS ── */}
         <section id="precios" className={styles.block} aria-labelledby="web-prices-title">
           <header className={styles.blockHeader}>
-            <p className={styles.eyebrow}>Paquetes</p>
             <h2 id="web-prices-title" className={styles.subtitle}>
               Precios claros, sin sorpresas
             </h2>
@@ -273,7 +261,7 @@ export default function WebDevPage() {
               </div>
               <p className={styles.discount}>
                 ¿Su negocio tiene un{' '}
-                <Link href="/#planes" className={styles.inlineLink}>
+                <Link href="/empresas" className={styles.inlineLink}>
                   plan de mantenimiento
                 </Link>{' '}
                 conmigo? Tiene <strong>{WEB_PLAN_DISCOUNT_PERCENT} % de descuento</strong> en
@@ -286,7 +274,6 @@ export default function WebDevPage() {
         {/* ── EXPERIENCIA ── */}
         <section id="experiencia" className={styles.block} aria-labelledby="web-projects-title">
           <header className={styles.blockHeader}>
-            <p className={styles.eyebrow}>Experiencia</p>
             <h2 id="web-projects-title" className={styles.subtitle}>
               Proyectos en los que he trabajado
             </h2>
@@ -329,7 +316,6 @@ export default function WebDevPage() {
         {/* ── CÓMO TRABAJO ── */}
         <section className={styles.block} aria-labelledby="web-process-title">
           <header className={styles.blockHeader}>
-            <p className={styles.eyebrow}>Cómo trabajo</p>
             <h2 id="web-process-title" className={styles.subtitle}>
               De la idea a su página en cuatro pasos
             </h2>

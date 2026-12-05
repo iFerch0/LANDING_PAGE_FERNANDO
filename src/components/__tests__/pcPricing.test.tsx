@@ -70,17 +70,23 @@ describe('ServicesGrid prices', () => {
     expect(within(card).getByText('Limpieza profunda')).toBeInTheDocument();
   });
 
-  it('shows the featured PC combo with its savings and links to the others', () => {
+  it('shows every PC combo as a service order, featured first, with its saving and link', () => {
     render(<ServicesGrid />);
-    expect(screen.getByText(`Combo · ${featuredPcCombo.name}`)).toBeInTheDocument();
-    expect(screen.getByText(`Ahorre ${formatCop(featuredPcCombo.savings)}`)).toBeInTheDocument();
-    pcCombos
-      .filter((combo) => !combo.featured)
-      .forEach((combo) =>
-        expect(
-          screen.getByRole('link', { name: `${combo.name} ${formatCop(combo.price)}` })
-        ).toHaveAttribute('href', expect.stringContaining('wa.me'))
+    const tickets = screen
+      .getAllByRole('article')
+      .filter((node) => node.textContent?.includes('Orden de servicio'));
+    expect(tickets).toHaveLength(pcCombos.length);
+    expect(tickets[0]).toHaveTextContent(featuredPcCombo.name);
+    expect(tickets[0]).toHaveTextContent('Más pedido');
+    pcCombos.forEach((combo) => {
+      const ticket = tickets.find((node) => node.textContent?.includes(combo.name)) as HTMLElement;
+      expect(ticket).toHaveTextContent(`Ahorra ${formatCop(combo.savings)}`);
+      expect(ticket).toHaveTextContent(formatCop(combo.price));
+      expect(within(ticket).getByRole('link', { name: /Pedir este combo/ })).toHaveAttribute(
+        'href',
+        expect.stringContaining('wa.me')
       );
+    });
   });
 
   it('publishes PC service prices in JSON-LD as minPrice offers', () => {

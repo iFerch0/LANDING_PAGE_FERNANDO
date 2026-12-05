@@ -1,9 +1,9 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { WhatsAppIcon } from './Icons';
 import styles from './AboutFernando.module.css';
 import { whatsappUrl } from '@/data/contact';
-import { specialties, values } from '@/data/about';
 
 const AboutFernando: React.FC = () => {
   return (
@@ -22,7 +22,6 @@ const AboutFernando: React.FC = () => {
                   className={styles.photo}
                   style={{ objectFit: 'cover' }}
                 />
-                <span className={styles.photoCoords}>08°45&apos;N 75°53&apos;W — Montería, CO</span>
               </div>
             </div>
           </div>
@@ -44,38 +43,21 @@ const AboutFernando: React.FC = () => {
               Sin intermediarios ni sorpresas en el precio.
             </p>
 
-            {/* Specialties — tech-style labels */}
-            <div className={styles.specialties}>
-              {specialties.map((s) => (
-                <span key={s} className={styles.specialty}>
-                  {s}
-                </span>
-              ))}
+            {/* Short version: the full story, specialties and promises live on /sobre-mi */}
+            <div className={styles.actions}>
+              <a
+                href={whatsappUrl('Hola Fernando, quiero que revise mi equipo')}
+                className={styles.cta}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon size={20} />
+                Escríbame por WhatsApp
+              </a>
+              <Link href="/sobre-mi" className={styles.moreLink}>
+                Conocer más sobre mí →
+              </Link>
             </div>
-
-            {/* Values — numbered list */}
-            <div className={styles.values}>
-              {values.map((v, i) => (
-                <div key={v.title} className={`${styles.valueItem} value-accent`}>
-                  <span className={styles.valueNum}>{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3 className={styles.valueTitle}>{v.title}</h3>
-                    <p className={styles.valueDesc}>{v.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* CTA */}
-            <a
-              href={whatsappUrl('Hola Fernando, quiero que revise mi equipo')}
-              className={styles.cta}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsAppIcon size={20} />
-              Escríbame por WhatsApp
-            </a>
           </div>
         </div>
       </div>

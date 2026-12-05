@@ -23,18 +23,6 @@
   padding: calc(var(--space-24) + var(--space-8)) 0 var(--space-12);
   border-bottom: 1px solid var(--color-border);
   background-color: var(--color-background);
-  background-image:
-    radial-gradient(
-      ellipse 55% 60% at 78% 42%,
-      rgba(var(--color-accent-rgb), 0.12),
-      transparent 70%
-    ),
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    32px 32px,
-    32px 32px;
 }
 
 /* ── Gamer cursor (variables from PointerTracker; mouse only) ── */
@@ -176,10 +164,8 @@
 }
 
 .breadcrumb {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
 }
 
 .breadcrumbList {
@@ -234,16 +220,15 @@
 
 .eyebrow {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   color: var(--color-accent);
 }
 
 .title {
   margin: 0;
   font-family: var(--font-display);
+  font-stretch: 90%;
   font-size: var(--text-4xl);
   font-weight: var(--weight-bold);
   color: var(--color-text);
@@ -290,6 +275,7 @@
   transition:
     background var(--duration-fast) var(--ease-standard),
     transform var(--duration-fast) var(--ease-standard);
+  border-radius: var(--radius-control);
 }
 
 .heroPrimaryCta:hover {
@@ -315,6 +301,7 @@
   transition:
     border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
+  border-radius: var(--radius-control);
 }
 
 .heroSecondaryCta:hover {
@@ -335,7 +322,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12px;
   color: var(--color-text-secondary);
 }
@@ -384,7 +371,7 @@
   padding: 2px var(--space-2);
   background: rgba(0, 0, 0, 0.72);
   color: var(--color-white);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: var(--tracking-wide);
@@ -419,6 +406,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  border-radius: var(--radius-card);
 }
 
 .scopeColYes {
@@ -431,10 +419,8 @@
 
 .scopeColTitle {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   color: var(--color-text);
 }
 
@@ -509,6 +495,7 @@
   padding: var(--space-5);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
 }
 
 .timelineMarker {
@@ -520,6 +507,7 @@
 
 .timelineNum {
   font-family: var(--font-display);
+  font-stretch: 90%;
   font-size: var(--text-3xl);
   font-weight: var(--weight-bold);
   color: var(--color-accent);
@@ -578,6 +566,7 @@
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-control);
 }
 
 .segmentBtn {
@@ -585,7 +574,7 @@
   background: transparent;
   border: 1px solid transparent;
   color: var(--color-text-secondary);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wide);
@@ -604,6 +593,7 @@
 .segmentBtnActive {
   background: var(--color-button);
   color: var(--color-text-on-accent);
+  border-radius: var(--radius-control);
 }
 
 .segmentBtnActive:hover {
@@ -641,6 +631,7 @@
     transform var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
     box-shadow var(--duration-fast) var(--ease-standard);
+  border-radius: var(--radius-card);
 }
 
 .card:hover {
@@ -685,7 +676,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: var(--tracking-wide);
@@ -728,10 +719,10 @@
   background: var(--color-accent-subtle);
   /* Small copper text on a card: the lighter copper keeps it above 4.5:1 */
   color: var(--color-accent-text);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
+  letter-spacing: var(--tracking-wide);
 }
 
 .cardTitle {
@@ -797,6 +788,7 @@
 
 .priceValue {
   font-family: var(--font-display);
+  font-stretch: 90%;
   font-size: var(--text-3xl);
   font-weight: var(--weight-bold);
   color: var(--color-accent);
@@ -831,6 +823,7 @@
     background var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
+  border-radius: var(--radius-control);
 }
 
 .cta:hover {
@@ -921,7 +914,7 @@
   padding: 2px var(--space-2);
   background: rgba(9, 9, 11, 0.78);
   color: var(--color-text);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 10px;
   text-transform: uppercase;
   pointer-events: none;
@@ -1049,6 +1042,7 @@
   padding: var(--space-4);
   background: var(--color-surface);
   border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
 }
 
 .conditionIcon {
@@ -1085,6 +1079,7 @@
 .finalCtaTitle {
   margin: 0;
   font-family: var(--font-display);
+  font-stretch: 90%;
   font-size: var(--text-2xl);
   font-weight: var(--weight-bold);
   color: var(--color-text);
@@ -1131,6 +1126,7 @@
   text-decoration: none;
   white-space: nowrap;
   transition: background var(--duration-fast) var(--ease-standard);
+  border-radius: var(--radius-control);
 }
 
 .finalCtaButton:hover {
@@ -1157,14 +1153,13 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border-strong);
   color: var(--color-text);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   text-decoration: none;
   transition:
     border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
+  border-radius: var(--radius-control);
 }
 
 .secondaryNavBtn:hover {
@@ -1237,10 +1232,8 @@
 
 .combosEyebrow {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   color: var(--color-accent);
 }
 
@@ -1261,122 +1254,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
-}
-
-.comboCard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-}
-
-.comboCardFeatured {
-  border: 2px solid var(--color-accent);
-  box-shadow: 0 8px 28px rgba(var(--color-accent-rgb), 0.16);
-}
-
-.comboTop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.comboBadge {
-  padding: 2px var(--space-2);
-  background: var(--color-button);
-  color: var(--color-text-on-accent);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
-}
-
-.comboSavings {
-  padding: 2px var(--space-2);
-  background: rgba(var(--color-success-rgb), 0.12);
-  color: var(--color-success);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: var(--weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-}
-
-.comboTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text);
-  line-height: 1.25;
-}
-
-.comboIncludes {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  flex: 1 1 auto;
-}
-
-.comboIncludes li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  line-height: var(--leading-normal);
-}
-
-.comboPriceRow {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  margin: 0;
-}
-
-.comboPrice {
-  font-family: var(--font-display);
-  font-size: var(--text-3xl);
-  font-weight: var(--weight-bold);
-  color: var(--color-accent);
-  letter-spacing: var(--tracking-tighter);
-  line-height: 1;
-}
-
-.comboRegular {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-}
-
-.ctaPrimary,
-.ctaPrimary:link,
-.ctaPrimary:visited {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-button);
-  border: 1px solid var(--color-accent);
-  color: var(--color-text-on-accent);
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-  transition: background var(--duration-fast) var(--ease-standard);
-}
-
-.ctaPrimary:hover {
-  background: var(--color-button-hover);
-  border-color: var(--color-accent-hover);
 }
 
 /* ── "Pregunte por juegos" button ── */
@@ -1424,6 +1301,7 @@
   height: 40px;
   background: var(--color-button);
   color: var(--color-text-on-accent);
+  border-radius: var(--radius-control);
 }
 
 .gamesButtonText {
@@ -1458,10 +1336,8 @@
 }
 
 .filterLabel {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
 }
 

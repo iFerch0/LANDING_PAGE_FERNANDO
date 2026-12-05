@@ -19,6 +19,7 @@ import {
 } from './Icons';
 import ClickBurst from './ClickBurst';
 import PointerTracker from './PointerTracker';
+import ServiceTicket from './ServiceTicket';
 import styles from './ConsoleService.module.css';
 import { whatsappUrl } from '@/data/contact';
 import { businessHours } from '@/data/footer';
@@ -260,7 +261,6 @@ export default function ConsoleService() {
           data-reveal="up"
         >
           <div className={styles.combosHeader}>
-            <p className={styles.combosEyebrow}>Combos de mantenimiento</p>
             <h2 id="console-combos-title" className={styles.subtitle}>
               Aproveche que su consola ya está abierta: ahorre hasta{' '}
               <span className={styles.titleAccent}>{formatCop(maxConsoleComboSavings)}</span>
@@ -272,41 +272,21 @@ export default function ConsoleService() {
           </div>
 
           <div className={styles.combosGrid}>
-            {consoleCombos.map((combo) => {
-              return (
-                <article
-                  key={combo.id}
-                  className={`${styles.comboCard} ${combo.featured ? styles.comboCardFeatured : ''}`}
-                >
-                  <div className={styles.comboTop}>
-                    {combo.featured ? <span className={styles.comboBadge}>Más vendido</span> : null}
-                    <span className={styles.comboSavings}>Ahorre {formatCop(combo.savings)}</span>
-                  </div>
-                  <h3 className={styles.comboTitle}>{combo.name}</h3>
-                  <ul className={styles.comboIncludes}>
-                    {combo.includes.map((line) => (
-                      <li key={line}>
-                        <CheckCircleIcon size={14} className={styles.scopeCheckIcon} />
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className={styles.comboPriceRow}>
-                    <span className={styles.comboPrice}>{formatCop(combo.price)}</span>
-                    <s className={styles.comboRegular}>{formatCop(combo.regularPrice)}</s>
-                  </p>
-                  <a
-                    href={getConsoleComboWhatsAppUrl(combo)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={combo.featured ? styles.ctaPrimary : styles.cta}
-                  >
-                    <WhatsAppIcon size={16} />
-                    Pedir este combo
-                  </a>
-                </article>
-              );
-            })}
+            {consoleCombos.map((combo, index) => (
+              <ServiceTicket
+                key={combo.id}
+                number={`CO-${String(index + 1).padStart(2, '0')}`}
+                title={combo.name}
+                items={combo.includes}
+                regularPrice={combo.regularPrice}
+                price={combo.price}
+                savings={combo.savings}
+                ctaHref={getConsoleComboWhatsAppUrl(combo)}
+                ctaLabel="Pedir este combo"
+                featured={combo.featured}
+                note="Garantía de 30 días"
+              />
+            ))}
           </div>
         </section>
 
@@ -609,7 +589,7 @@ export default function ConsoleService() {
           <Link href="/" className={styles.secondaryNavBtn}>
             ← Volver al inicio
           </Link>
-          <Link href="/#planes" className={styles.secondaryNavBtn}>
+          <Link href="/empresas" className={styles.secondaryNavBtn}>
             Ver planes para PC →
           </Link>
         </div>

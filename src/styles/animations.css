@@ -83,19 +83,6 @@
   transition: border-color 0.25s var(--ease-out);
 }
 
-/* Value item: left border thickens */
-.value-accent {
-  transition:
-    border-left-width 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out);
-  border-left: 2px solid var(--color-border-subtle);
-}
-
-.value-accent:hover {
-  border-left-width: 3px;
-  border-left-color: var(--color-accent);
-}
-
 /* Service item: subtle background shift */
 .service-hover {
   transition:

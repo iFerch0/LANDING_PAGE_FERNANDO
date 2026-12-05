@@ -5,6 +5,8 @@ import LocalBusinessSchema from '../LocalBusinessSchema';
 import OrganizationSchema, { SOCIAL_PROFILES } from '../OrganizationSchema';
 import MaintenanceFaq from '../MaintenanceFaq';
 import { metadata as homeMetadata } from '@/app/page';
+import { metadata as empresasMetadata } from '@/app/empresas/page';
+import sitemap from '@/app/sitemap';
 import { buildLlmsTxt } from '@/data/llmsTxt';
 import { maintenanceFaq } from '@/data/faq';
 import { compactServices, getServiceStartingPrice } from '@/data/servicesCompact';
@@ -14,6 +16,8 @@ import {
   auditOffer,
   backupAddOn,
   cheapestPlan,
+  cheapestBusinessPlan,
+  EMPRESAS_PAGE_URL,
   copAmount,
   corporatePlan,
   schoolDayOffer,
@@ -103,17 +107,26 @@ describe('SEO schemas and metadata', () => {
     });
   });
 
-  it('fits the home title and description inside the results snippet', () => {
+  it('keeps the home title about repairs and inside the results snippet', () => {
     const title = String(homeMetadata.title);
     const description = String(homeMetadata.description);
 
-    expect(title).toContain(cheapestPlan.price);
+    expect(title).toMatch(/Técnico de Computadores/);
     expect(title).toContain('Montería');
+    expect(title).toContain('$69.900');
     expect(title.length).toBeLessThanOrEqual(60);
 
-    expect(description).toContain(cheapestPlan.price);
+    expect(description).toContain('$69.900');
     expect(description.length).toBeLessThanOrEqual(160);
     expect(description).not.toMatch(/diagnóstico gratuito/i);
+  });
+
+  it('gives /empresas its own title, canonical URL and sitemap entry', () => {
+    expect(String(empresasMetadata.title)).toContain(cheapestBusinessPlan.price);
+    expect(String(empresasMetadata.description).length).toBeLessThanOrEqual(200);
+    expect(empresasMetadata.alternates?.canonical).toBe(EMPRESAS_PAGE_URL);
+    expect(sitemap().map((entry) => entry.url)).toContain(EMPRESAS_PAGE_URL);
+    expect(buildLlmsTxt()).toContain(EMPRESAS_PAGE_URL);
   });
 
   it('publishes the Saturday closing time the service conditions promise', () => {

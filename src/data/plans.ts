@@ -1,4 +1,8 @@
-import { whatsappUrl } from './contact';
+import { SITE_URL, whatsappUrl } from './contact';
+
+/** The plans, the corporate offer and the school day live on their own page. */
+export const EMPRESAS_PAGE_PATH = '/empresas';
+export const EMPRESAS_PAGE_URL = `${SITE_URL}${EMPRESAS_PAGE_PATH}`;
 
 export interface PlanFeature {
   /** Row label from the comparison table, e.g. "Mantenimiento remoto". */
@@ -243,6 +247,13 @@ const plansByPrice = [...maintenancePlans].sort(
 
 /** Lowest published monthly tier. */
 export const cheapestPlan = plansByPrice[0];
+
+/** Lowest tier aimed at businesses (the cheapest one overall is for homes). */
+export const cheapestBusinessPlan =
+  plansByPrice.find((plan) => plan.audience === 'negocio') ?? cheapestPlan;
+
+/** The plan for homes and gamers, mentioned on the home page. */
+export const homePlan = plansByPrice.find((plan) => plan.audience === 'hogar') ?? cheapestPlan;
 
 /** Highest published monthly tier. */
 export const priciestPlan = plansByPrice[plansByPrice.length - 1];

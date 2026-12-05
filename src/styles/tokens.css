@@ -74,6 +74,10 @@
   --radius-2: 4px;
   --radius-3: 6px;
   --radius-4: 8px;
+  /* The shape system: two radii only. Controls (buttons, fields, tabs, chips) and
+     cards (panels, media, banners). Circles and pills use 50% / 999px. */
+  --radius-control: 6px;
+  --radius-card: 12px;
 
   /* ── Shadows — sparse, directional ── */
   --shadow-none: none;

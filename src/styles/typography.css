@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 :root {
-  /* Display: geometric, architectural, distinctive */
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  /* Body: system font stack — fast, neutral, readable */
-  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  /* Technical: monospace for data, specs, annotations */
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  /* One family for headings and text (Archivo, loaded by next/font in layout.tsx);
+     headings use its semi-condensed width, see h1-h6 below */
+  --font-display: var(--font-archivo), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: var(--font-archivo), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Data only: prices, specs, order numbers */
+  --font-mono: var(--font-plex-mono), ui-monospace, 'Cascadia Code', monospace;
 
   /* Type Scale (major third) */
   --text-xs: 0.6875rem; /* 11px */
@@ -35,8 +33,8 @@
   --leading-relaxed: 1.75;
 
   /* Letter Spacing */
-  --tracking-tighter: -0.04em;
-  --tracking-tight: -0.02em;
+  --tracking-tighter: -0.02em;
+  --tracking-tight: -0.01em;
   --tracking-normal: 0;
   --tracking-wide: 0.03em;
   --tracking-wider: 0.08em;
@@ -52,6 +50,8 @@ h5,
 h6 {
   margin: 0;
   font-family: var(--font-display);
+  /* Archivo semi-condensed: workshop-signage headings */
+  font-stretch: 90%;
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   color: var(--color-text);
@@ -145,10 +145,8 @@ code {
 
 /* Label — architectural overline */
 .overline {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
   color: var(--color-text-tertiary);
 }

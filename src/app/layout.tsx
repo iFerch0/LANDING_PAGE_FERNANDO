@@ -1,5 +1,6 @@
 import ClientLayout from './ClientLayout';
 import type { Metadata } from 'next';
+import { Archivo, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import LocalBusinessSchema from '@/components/LocalBusinessSchema';
 import OrganizationSchema from '@/components/OrganizationSchema';
@@ -7,6 +8,25 @@ import WebVitalsReporter from '@/components/WebVitalsReporter';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import Footer from '@/components/Footer';
 import { CONTACT } from '@/data/contact';
+
+/**
+ * Archivo: a grotesque with industrial roots and a width axis, so headings can
+ * run semi-condensed (workshop signage) while text stays at normal width.
+ * IBM Plex Mono is only for data: prices, specs, order numbers.
+ * Self-hosted by next/font: no request to Google Fonts at runtime.
+ */
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  display: 'swap',
+  variable: '--font-archivo',
+});
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-plex-mono',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -102,12 +122,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${archivo.variable} ${plexMono.variable}`}>
       <head>
-        {/* Google Fonts preconnect */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
         {/* Preload recursos críticos */}
         <link rel="preload" href="/logo_new.png" as="image" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />

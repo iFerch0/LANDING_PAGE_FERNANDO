@@ -36,8 +36,8 @@ describe('HeroSliderStatic — Content', () => {
     expect(media.textContent).not.toContain(HERO_SLIDES[0].title);
   });
 
-  it('skips a photo slide whose photo is still pending', () => {
-    expect(HERO_SLIDES.some((slide) => slide.id === 'fernando')).toBe(false);
+  it('shows every photo slide that has its photo, including Fernando with a build', () => {
+    expect(HERO_SLIDES.some((slide) => slide.id === 'fernando')).toBe(true);
     HERO_SLIDES.filter((slide) => slide.kind === 'photo').forEach((slide) =>
       expect(slide.src).toBeTruthy()
     );

@@ -1,7 +1,7 @@
 import { formatCop } from './cop';
 import { CONSOLE_STARTING_PRICE } from './consoles';
 import { whatsappUrl } from './contact';
-import { cheapestPlan } from './plans';
+import { EMPRESAS_PAGE_PATH, cheapestBusinessPlan } from './plans';
 import {
   compactServices,
   featuredPcCombo,
@@ -55,13 +55,16 @@ export interface HeroSlide {
 
 const maintenance = compactServices.find((service) => service.title === 'Mantenimiento Preventivo');
 const maintenanceFrom = maintenance ? getServiceStartingPrice(maintenance) : undefined;
+/** Gamer maintenance price, from the same price table as the Servicios section. */
+const gamerMaintenancePrice =
+  maintenance?.prices?.find((row) => row.id === 'mantenimiento-gamer')?.price ?? '$99.900';
 
 const ALL_HERO_SLIDES: HeroSlide[] = [
   {
     id: 'antes-despues',
     kind: 'beforeAfter',
-    beforeSrc: '/img/portfolio/maintenance/MT-2025-08/antes/1.JPG',
-    afterSrc: '/img/portfolio/maintenance/MT-2025-08/despues/1.jpg',
+    beforeSrc: '/img/portfolio/maintenance/MT-2025-08/antes/1.webp',
+    afterSrc: '/img/portfolio/maintenance/MT-2025-08/despues/1.webp',
     alt: 'PC de escritorio con polvo acumulado y telarañas en el fondo y la fuente antes del mantenimiento, y el mismo equipo limpio y ordenado después',
     tag: 'Mantenimiento real · Antes y después',
     title: 'Así queda su equipo por dentro',
@@ -70,9 +73,28 @@ const ALL_HERO_SLIDES: HeroSlide[] = [
     cta: { label: 'Ver precios', href: '#servicios' },
   },
   {
+    // RTX 5070 photographed during the maintenance of a client's gaming PC.
+    id: 'mantenimiento-gamer',
+    kind: 'photo',
+    src: '/img/hero/mantenimiento-gamer.webp',
+    alt: 'Tarjeta de video ASUS TUF Gaming RTX 5070 durante el mantenimiento de un PC gamer',
+    tag: 'PC Gamer',
+    title: 'Mantenimiento para PC Gamer',
+    highlights: ['Limpieza interna', 'Pasta premium', 'Prueba térmica'],
+    price: { label: 'Desde', amount: gamerMaintenancePrice },
+    cta: {
+      label: 'Agendar',
+      href: whatsappUrl(
+        `Hola Fernando, quiero agendar el mantenimiento para mi PC Gamer (${gamerMaintenancePrice}).`
+      ),
+      external: true,
+    },
+    objectPosition: 'center center',
+  },
+  {
     id: 'combo-pc',
     kind: 'photo',
-    src: '/img/hero/0.jpg',
+    src: '/img/hero/0.webp',
     alt: 'PC gamer abierto con ventiladores de luz roja, disipador AMD y fuente Corsair CX750 sobre un escritorio de madera',
     tag: `Combo · ${featuredPcCombo.name}`,
     title: featuredPcCombo.includes.join(' + '),
@@ -87,13 +109,14 @@ const ALL_HERO_SLIDES: HeroSlide[] = [
   {
     id: 'planes-negocios',
     kind: 'photo',
-    src: '/img/hero/10.jpg',
+    src: '/img/hero/10.webp',
     alt: 'Computador de oficina HP abierto durante un mantenimiento, con el disipador y la bahía de discos a la vista',
     tag: 'Negocios y oficinas',
     title: 'Planes de mantenimiento con visitas programadas',
     highlights: ['Limpieza interna', 'Pasta térmica', 'Soporte remoto'],
-    price: { label: 'Desde', amount: cheapestPlan.price, suffix: '/mes' },
-    cta: { label: 'Ver planes', href: '#planes' },
+    // The slide is tagged for businesses, so it quotes the business starting price.
+    price: { label: 'Desde', amount: cheapestBusinessPlan.price, suffix: '/mes' },
+    cta: { label: 'Ver planes', href: EMPRESAS_PAGE_PATH },
     objectPosition: 'center center',
   },
   {
@@ -109,12 +132,11 @@ const ALL_HERO_SLIDES: HeroSlide[] = [
     cta: { label: 'Ver consolas', href: '/consolas' },
   },
   {
-    // Pending: a photo of Fernando's hands working on an open computer.
-    // Put it at public/img/hero/fernando.jpg and set `src` to that path.
+    // Fernando next to one of his builds (FT-2023-08, delivered in August 2023).
     id: 'fernando',
     kind: 'photo',
-    src: null,
-    alt: 'Fernando Rhenals, Ingeniero de Sistemas, trabajando en un computador abierto',
+    src: '/img/hero/fernando.webp',
+    alt: 'Fernando Rhenals junto a un PC armado por él, encendido junto a su monitor',
     tag: 'Ingeniero de Sistemas',
     title: 'Atención directa, sin intermediarios',
     highlights: ['Respuesta rápida', 'Precio antes', 'Garantía 30 días'],

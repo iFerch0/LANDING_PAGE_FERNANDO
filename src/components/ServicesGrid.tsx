@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ClockIcon, CheckCircleIcon, GamepadIcon, WhatsAppIcon } from './Icons';
+import ServiceTicket from './ServiceTicket';
 import styles from './ServicesGrid.module.css';
 import { whatsappUrl } from '@/data/contact';
 import {
@@ -23,7 +24,6 @@ const ServicesGrid: React.FC = () => {
       <div className={styles.container}>
         {/* Header — numbered, editorial */}
         <div className={styles.header} data-reveal="up">
-          <span className={styles.sectionNum}>02</span>
           <div className={styles.headerContent}>
             <h2 id="services-title" className={styles.title}>
               ¿Qué necesita <span className={styles.titleAccent}>su computador?</span>
@@ -155,46 +155,30 @@ const ServicesGrid: React.FC = () => {
           })}
         </div>
 
-        {/* PC combos: one strip, featured combo first */}
-        <div className={styles.comboStrip} data-reveal="up">
-          <div className={styles.comboStripMain}>
-            <span className={styles.consoleBannerBadge}>Combo · {featuredPcCombo.name}</span>
-            <p className={styles.comboStripTitle}>{featuredPcCombo.includes.join(' + ')}</p>
-            <p className={styles.comboStripPrice}>
-              <strong>{formatCop(featuredPcCombo.price)}</strong>{' '}
-              <s>{formatCop(featuredPcCombo.regularPrice)}</s>{' '}
-              <span className={styles.comboStripSavings}>
-                Ahorre {formatCop(featuredPcCombo.savings)}
-              </span>
-            </p>
-            <p className={styles.comboStripOthers}>
-              También:{' '}
-              {pcCombos
-                .filter((combo) => combo.id !== featuredPcCombo.id)
-                .map((combo, index) => (
-                  <React.Fragment key={combo.id}>
-                    {index > 0 ? ' · ' : null}
-                    <a
-                      href={getPcComboWhatsAppUrl(combo)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.comboStripLink}
-                    >
-                      {combo.name} {formatCop(combo.price)}
-                    </a>
-                  </React.Fragment>
-                ))}
-            </p>
+        {/* PC combos as workshop service orders, featured first */}
+        <section className={styles.combos} aria-labelledby="pc-combos-title" data-reveal="up">
+          <h3 id="pc-combos-title" className={styles.combosTitle}>
+            Combos: pida dos servicios juntos y ahorre
+          </h3>
+          <div className={styles.combosGrid}>
+            {[featuredPcCombo, ...pcCombos.filter((combo) => combo.id !== featuredPcCombo.id)].map(
+              (combo, index) => (
+                <ServiceTicket
+                  key={combo.id}
+                  number={`PC-${String(index + 1).padStart(2, '0')}`}
+                  title={combo.name}
+                  items={combo.includes}
+                  regularPrice={combo.regularPrice}
+                  price={combo.price}
+                  savings={combo.savings}
+                  ctaHref={getPcComboWhatsAppUrl(combo)}
+                  ctaLabel="Pedir este combo"
+                  featured={combo.id === featuredPcCombo.id}
+                />
+              )
+            )}
           </div>
-          <a
-            href={getPcComboWhatsAppUrl(featuredPcCombo)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.comboStripCta}
-          >
-            Pedir combo →
-          </a>
-        </div>
+        </section>
 
         {/* Console Maintenance Callout */}
         <div className={styles.consoleBanner} data-reveal="up">

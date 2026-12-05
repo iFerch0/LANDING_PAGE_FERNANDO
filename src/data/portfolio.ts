@@ -52,9 +52,9 @@ export const builds: PcBuild[] = [
     budget: 'Alrededor de $6 millones',
     accentColor: '#e11d48',
     images: [
-      '/img/portfolio/builds/FT-2026-07-II/1.jpg',
-      '/img/portfolio/builds/FT-2026-07-II/2.jpg',
-      '/img/portfolio/builds/FT-2026-07-II/3.jpg',
+      '/img/portfolio/builds/FT-2026-07-II/1.webp',
+      '/img/portfolio/builds/FT-2026-07-II/2.webp',
+      '/img/portfolio/builds/FT-2026-07-II/3.webp',
     ],
     specs: [
       {
@@ -102,9 +102,11 @@ export const builds: PcBuild[] = [
     clientSuppliedParts: true,
     accentColor: '#10b981',
     images: [
-      '/img/portfolio/builds/FT-2026-10/1.jpg',
-      '/img/portfolio/builds/FT-2026-10/2.jpg',
-      '/img/portfolio/builds/FT-2026-10/3.jpg',
+      '/img/portfolio/builds/FT-2026-10/1.webp',
+      '/img/portfolio/builds/FT-2026-10/2.webp',
+      '/img/portfolio/builds/FT-2026-10/3.webp',
+      // ASUS TUF Gaming RTX 5090 of this build
+      '/img/portfolio/builds/FT-2026-10/4.webp',
     ],
     specs: [
       {
@@ -162,12 +164,12 @@ export const builds: PcBuild[] = [
     budget: 'Alrededor de $6 millones',
     accentColor: '#ea580c',
     images: [
-      '/img/portfolio/builds/FT-2026-09-II/1.jpg',
-      '/img/portfolio/builds/FT-2026-09-II/2.jpg',
-      '/img/portfolio/builds/FT-2026-09-II/3.jpg',
-      '/img/portfolio/builds/FT-2026-09-II/4.jpg',
-      '/img/portfolio/builds/FT-2026-09-II/5.jpg',
-      '/img/portfolio/builds/FT-2026-09-II/6.jpg',
+      '/img/portfolio/builds/FT-2026-09-II/1.webp',
+      '/img/portfolio/builds/FT-2026-09-II/2.webp',
+      '/img/portfolio/builds/FT-2026-09-II/3.webp',
+      '/img/portfolio/builds/FT-2026-09-II/4.webp',
+      '/img/portfolio/builds/FT-2026-09-II/5.webp',
+      '/img/portfolio/builds/FT-2026-09-II/6.webp',
     ],
     specs: [
       {
@@ -212,10 +214,10 @@ export const builds: PcBuild[] = [
     accentColor: '#c86432',
     images: [
       '/img/portfolio/builds/FT-2026-09/1.webp',
-      '/img/portfolio/builds/FT-2026-09/2.jpg',
-      '/img/portfolio/builds/FT-2026-09/3.jpg',
+      '/img/portfolio/builds/FT-2026-09/2.webp',
+      '/img/portfolio/builds/FT-2026-09/3.webp',
       '/img/portfolio/builds/FT-2026-09/4.webp',
-      '/img/portfolio/builds/FT-2026-09/5.jpg',
+      '/img/portfolio/builds/FT-2026-09/5.webp',
       '/img/portfolio/builds/FT-2026-09/6.webp',
     ],
     specs: [
@@ -238,7 +240,7 @@ export const builds: PcBuild[] = [
     subtitle: 'Render 3D, edición pesada y juegos en 1440p',
     category: 'Trabajo pesado y gaming',
     accentColor: '#f97316',
-    images: ['/img/portfolio/builds/FT-2026-07/1.jpg', '/img/portfolio/builds/FT-2026-07/2.jpg'],
+    images: ['/img/portfolio/builds/FT-2026-07/1.webp', '/img/portfolio/builds/FT-2026-07/2.webp'],
     specs: [
       {
         label: 'CPU',
@@ -271,9 +273,9 @@ export const builds: PcBuild[] = [
     images: [
       '/img/portfolio/builds/FT-2025-11/1.mp4',
       '/img/portfolio/builds/FT-2025-11/2.mp4',
-      '/img/portfolio/builds/FT-2025-11/3.jpg',
-      '/img/portfolio/builds/FT-2025-11/3.5.jpg',
-      '/img/portfolio/builds/FT-2025-11/4.jpg',
+      '/img/portfolio/builds/FT-2025-11/3.webp',
+      '/img/portfolio/builds/FT-2025-11/3.5.webp',
+      '/img/portfolio/builds/FT-2025-11/4.webp',
     ],
     specs: [
       {
@@ -321,10 +323,10 @@ export const builds: PcBuild[] = [
     category: 'Programación y oficina',
     accentColor: '#06b6d4',
     images: [
-      '/img/portfolio/builds/FT-2025-10/1.jpg',
+      '/img/portfolio/builds/FT-2025-10/1.webp',
       '/img/portfolio/builds/FT-2025-10/2.mp4',
-      '/img/portfolio/builds/FT-2025-10/3.jpg',
-      '/img/portfolio/builds/FT-2025-10/4.jpg',
+      '/img/portfolio/builds/FT-2025-10/3.webp',
+      '/img/portfolio/builds/FT-2025-10/4.webp',
     ],
     specs: [
       {
@@ -371,9 +373,9 @@ export const builds: PcBuild[] = [
     category: 'Gaming competitivo',
     accentColor: '#eab308',
     images: [
-      '/img/portfolio/builds/FT-2025-07/1.jpg',
-      '/img/portfolio/builds/FT-2025-07/2.jpg',
-      '/img/portfolio/builds/FT-2025-07/3.jpg',
+      '/img/portfolio/builds/FT-2025-07/1.webp',
+      '/img/portfolio/builds/FT-2025-07/2.webp',
+      '/img/portfolio/builds/FT-2025-07/3.webp',
     ],
     specs: [
       {
@@ -420,9 +422,9 @@ export const builds: PcBuild[] = [
     category: 'Gaming 1080p',
     accentColor: '#84cc16',
     images: [
-      '/img/portfolio/builds/FT-2025-02/1.jpg',
-      '/img/portfolio/builds/FT-2025-02/2.jpg',
-      '/img/portfolio/builds/FT-2025-02/3.jpg',
+      '/img/portfolio/builds/FT-2025-02/1.webp',
+      '/img/portfolio/builds/FT-2025-02/2.webp',
+      '/img/portfolio/builds/FT-2025-02/3.webp',
     ],
     specs: [
       { label: 'CPU', value: 'AMD Ryzen 5 5500', detail: '6 núcleos / 12 hilos · hasta 4.2 GHz' },
@@ -453,11 +455,11 @@ export const builds: PcBuild[] = [
     category: 'Diseño y gaming ligero',
     accentColor: '#38bdf8',
     images: [
-      '/img/portfolio/builds/FT-2024-08/1.jpg',
-      '/img/portfolio/builds/FT-2024-08/2.jpg',
-      '/img/portfolio/builds/FT-2024-08/3.jpg',
-      '/img/portfolio/builds/FT-2024-08/4.jpg',
-      '/img/portfolio/builds/FT-2024-08/5.jpg',
+      '/img/portfolio/builds/FT-2024-08/1.webp',
+      '/img/portfolio/builds/FT-2024-08/2.webp',
+      '/img/portfolio/builds/FT-2024-08/3.webp',
+      '/img/portfolio/builds/FT-2024-08/4.webp',
+      '/img/portfolio/builds/FT-2024-08/5.webp',
     ],
     specs: [
       { label: 'CPU', value: 'AMD Ryzen 5 8500G', detail: '6 núcleos / 12 hilos · hasta 5.0 GHz' },
@@ -480,11 +482,11 @@ export const builds: PcBuild[] = [
     category: 'Programación y multitarea',
     accentColor: '#10b981',
     images: [
-      '/img/portfolio/builds/FT-2024-08-II/1.jpg',
-      '/img/portfolio/builds/FT-2024-08-II/2.jpg',
-      '/img/portfolio/builds/FT-2024-08-II/3.jpg',
-      '/img/portfolio/builds/FT-2024-08-II/4.jpg',
-      '/img/portfolio/builds/FT-2024-08-II/5.jpg',
+      '/img/portfolio/builds/FT-2024-08-II/1.webp',
+      '/img/portfolio/builds/FT-2024-08-II/2.webp',
+      '/img/portfolio/builds/FT-2024-08-II/3.webp',
+      '/img/portfolio/builds/FT-2024-08-II/4.webp',
+      '/img/portfolio/builds/FT-2024-08-II/5.webp',
     ],
     specs: [
       {
@@ -523,8 +525,8 @@ export const builds: PcBuild[] = [
     category: 'Gaming y creación · Gama alta',
     accentColor: '#ef4444',
     images: [
-      '/img/portfolio/builds/FT-2023-08/1.jpg',
-      '/img/portfolio/builds/FT-2023-08/2.jpg',
+      '/img/portfolio/builds/FT-2023-08/1.webp',
+      '/img/portfolio/builds/FT-2023-08/2.webp',
       '/img/portfolio/builds/FT-2023-08/3.mp4',
     ],
     specs: [
@@ -571,14 +573,27 @@ export const getBuildDeliveryLabel = (id: string): string | null => {
 
 export const maintenance: PortfolioMaintenance[] = [
   {
+    id: 'MT-2025-10',
+    category: 'maintenance',
+    title: 'Mini PC de oficina · Cambio de disco duro a SSD',
+    description:
+      'Mini PC de oficina con disco duro mecánico. Lo cambié por un SSD para que arranque y abra los programas mucho más rápido.',
+    year: 2025,
+    beforeImages: ['/img/portfolio/maintenance/MT-2025-10/antes/1.webp'],
+    afterImages: ['/img/portfolio/maintenance/MT-2025-10/despues/1.webp'],
+    problem:
+      'Disco duro mecánico de 2,5": la causa más común de lentitud al encender y al abrir programas.',
+    solution: 'Reemplazo del disco duro Seagate por un SSD ADATA SU650.',
+  },
+  {
     id: 'MT-2025-08',
     category: 'maintenance',
     title: 'Torre Oficina - Limpieza Integral & Overhaul',
     description:
       'Mantenimiento preventivo y correctivo completo a equipo de oficina con acumulación crítica de polvo y suciedad tras uso prolongado.',
     year: 2025,
-    beforeImages: ['/img/portfolio/maintenance/MT-2025-08/antes/1.JPG'],
-    afterImages: ['/img/portfolio/maintenance/MT-2025-08/despues/1.jpg'],
+    beforeImages: ['/img/portfolio/maintenance/MT-2025-08/antes/1.webp'],
+    afterImages: ['/img/portfolio/maintenance/MT-2025-08/despues/1.webp'],
     problem:
       'Acumulación masiva de polvo y suciedad en todos los componentes internos, obstrucción del flujo de aire y sobrecalentamiento en tareas de oficina.',
     solution:

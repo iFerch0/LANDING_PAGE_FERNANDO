@@ -334,8 +334,8 @@ export const consoleHeroPhotos = [
     label: 'Switch',
   },
   {
-    src: '/img/consolas/xbox-one-s.webp',
-    alt: 'Consola Xbox One S gris con dos controles sobre un fondo claro',
+    src: '/img/consolas/xbox-series-x.webp',
+    alt: 'Consola Xbox Series X blanca de pie, con un control negro decorado al lado',
     label: 'Xbox',
   },
 ];

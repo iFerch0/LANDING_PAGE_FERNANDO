@@ -58,7 +58,7 @@ describe('PcPortfolioSlider — video assets', () => {
     const mainVideo = container.querySelector('video');
     expect(mainVideo).toBeTruthy();
     expect(mainVideo).toHaveAttribute('autoPlay');
-    expect(mainVideo).toHaveAttribute('poster', '/img/portfolio/builds/FT-2025-11/1.poster.jpg');
+    expect(mainVideo).toHaveAttribute('poster', '/img/portfolio/builds/FT-2025-11/1.poster.webp');
   });
 
   it('never preloads thumbnail videos and gives them a poster', () => {
@@ -68,7 +68,7 @@ describe('PcPortfolioSlider — video assets', () => {
     expect(thumbs.length).toBeGreaterThan(0);
     thumbs.forEach((video) => {
       expect(video).toHaveAttribute('preload', 'none');
-      expect(video).toHaveAttribute('poster', expect.stringMatching(/\.poster\.jpg$/));
+      expect(video).toHaveAttribute('poster', expect.stringMatching(/\.poster\.webp$/));
     });
   });
 });

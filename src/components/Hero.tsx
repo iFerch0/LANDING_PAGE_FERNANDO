@@ -7,7 +7,8 @@ import styles from './Hero.module.css';
 import { CONTACT, whatsappUrl } from '@/data/contact';
 import { BUSINESS_HOURS_COMPACT } from '@/data/schedule';
 import { TRUST } from '@/data/trust';
-import { cheapestPlan } from '@/data/plans';
+import Link from 'next/link';
+import { EMPRESAS_PAGE_PATH, cheapestBusinessPlan } from '@/data/plans';
 import { usedEquipmentList } from '@/data/usedEquipment';
 import UsedEquipmentBanner from './UsedEquipmentBanner';
 import UsedEquipmentModal from './UsedEquipmentModal';
@@ -75,9 +76,10 @@ const Hero: React.FC = () => {
               </a>
             </div>
 
-            <a href="#planes" className={styles.plansLink}>
-              ¿Tiene un negocio u oficina? Planes de mantenimiento desde {cheapestPlan.price}/mes →
-            </a>
+            <Link href={EMPRESAS_PAGE_PATH} className={styles.plansLink}>
+              ¿Tiene un negocio, oficina o colegio? Planes de mantenimiento desde{' '}
+              {cheapestBusinessPlan.price}/mes →
+            </Link>
           </div>
 
           {/* Slider Column */}

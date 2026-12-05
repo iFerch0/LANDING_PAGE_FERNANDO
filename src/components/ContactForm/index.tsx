@@ -9,16 +9,8 @@ import ContactFormStep1 from './ContactFormStep1';
 import ContactFormStep2 from './ContactFormStep2';
 
 const ContactForm = () => {
-  const {
-    step,
-    formData,
-    errors,
-    handleChange,
-    handleBlur,
-    nextStep,
-    prevStep,
-    handleSubmit,
-  } = useContactForm();
+  const { step, formData, errors, handleChange, handleBlur, nextStep, prevStep, handleSubmit } =
+    useContactForm();
 
   return (
     <section id="contacto" className={styles.contactForm}>
@@ -26,7 +18,6 @@ const ContactForm = () => {
         {/* Header */}
         <div className={styles.header} data-reveal="up">
           <div className={styles.headerTop}>
-            <span className={styles.sectionNum}>06</span>
             <h2 className={styles.title}>
               Cuénteme <span className={styles.titleAccent}>qué necesita</span>
             </h2>

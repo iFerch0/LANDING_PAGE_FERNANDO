@@ -37,7 +37,7 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   text-decoration: none;
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-control);
   transition: top 150ms var(--ease-standard);
 }
 
@@ -118,12 +118,10 @@
 }
 
 .brandTitle {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 11px;
   font-weight: var(--weight-regular);
   color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -242,6 +240,7 @@
     transform 160ms var(--ease-standard),
     visibility 160ms var(--ease-standard);
   z-index: 40;
+  border-radius: var(--radius-card);
 }
 
 /* Invisible bridge over the gap, so the pointer never leaves the dropdown on its way down */
@@ -317,7 +316,7 @@
   text-decoration: none;
   border: 1px solid var(--color-accent);
   background: var(--color-button);
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-control);
   white-space: nowrap;
   transition:
     background 180ms var(--ease-standard),
@@ -546,7 +545,7 @@
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     text-decoration: none;
-    border-radius: var(--radius-2);
+    border-radius: var(--radius-control);
   }
 
   .toggle {

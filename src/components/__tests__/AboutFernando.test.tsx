@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import AboutFernando from '../AboutFernando';
-import { specialties } from '../../data/about';
 
 describe('AboutFernando', () => {
   it('renders name and role', () => {
@@ -9,18 +8,14 @@ describe('AboutFernando', () => {
     expect(screen.getByText(/Ingeniero de Sistemas/)).toBeInTheDocument();
   });
 
-  it('renders all specialties', () => {
+  it('stays short on the home page and links to the full page', () => {
     render(<AboutFernando />);
-    specialties.forEach((specialty) => {
-      expect(screen.getByText(specialty)).toBeInTheDocument();
-    });
-  });
-
-  it('renders the three concrete promises', () => {
-    render(<AboutFernando />);
-    expect(screen.getByText('Diagnóstico gratis y precio antes de tocar')).toBeInTheDocument();
-    expect(screen.getByText('Fotos del antes y después')).toBeInTheDocument();
-    expect(screen.getByText('Garantía por escrito')).toBeInTheDocument();
+    // Promises and specialties live on /sobre-mi now.
+    expect(screen.queryByText('Garantía por escrito')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Conocer más sobre mí/ })).toHaveAttribute(
+      'href',
+      '/sobre-mi'
+    );
   });
 
   it('presents Fernando in first person as a one-person shop', () => {

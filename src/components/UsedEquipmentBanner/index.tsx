@@ -41,9 +41,7 @@ export default function UsedEquipmentBanner({ onOpenModal }: UsedEquipmentBanner
             <div className={styles.headline}>
               Equipos de segunda testeados y listos para entrega
             </div>
-            <div className={styles.subtext}>
-              Torres Gamer • Portátiles • PCs
-            </div>
+            <div className={styles.subtext}>Torres Gamer • Portátiles • PCs</div>
           </div>
         </div>
 
@@ -55,7 +53,13 @@ export default function UsedEquipmentBanner({ onOpenModal }: UsedEquipmentBanner
               <span className={styles.checkIcon}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-                  <path d="M8 12.5l2.5 2.5L16 9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M8 12.5l2.5 2.5L16 9"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </span>
               <div className={styles.metricText}>
@@ -68,7 +72,13 @@ export default function UsedEquipmentBanner({ onOpenModal }: UsedEquipmentBanner
               <span className={styles.checkIcon}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-                  <path d="M8 12.5l2.5 2.5L16 9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M8 12.5l2.5 2.5L16 9"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </span>
               <div className={styles.metricText}>
@@ -81,7 +91,13 @@ export default function UsedEquipmentBanner({ onOpenModal }: UsedEquipmentBanner
               <span className={styles.checkIcon}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-                  <path d="M8 12.5l2.5 2.5L16 9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M8 12.5l2.5 2.5L16 9"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </span>
               <div className={styles.metricText}>
@@ -102,7 +118,14 @@ export default function UsedEquipmentBanner({ onOpenModal }: UsedEquipmentBanner
             aria-label="Ver equipos de segunda disponibles con garantía"
           >
             <span className={styles.gridIcon} aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+              >
                 <rect x="3" y="3" width="7" height="7" rx="1" />
                 <rect x="14" y="3" width="7" height="7" rx="1" />
                 <rect x="14" y="14" width="7" height="7" rx="1" />
@@ -111,7 +134,16 @@ export default function UsedEquipmentBanner({ onOpenModal }: UsedEquipmentBanner
             </span>
             <span className={styles.btnLabel}>VER EQUIPOS</span>
             <span className={styles.arrowIcon} aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg>

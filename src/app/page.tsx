@@ -2,25 +2,27 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import PcPortfolioSlider from '@/components/PcPortfolioSlider';
 import ServicesGrid from '@/components/ServicesGrid';
-import MaintenancePlans from '@/components/MaintenancePlans';
+import EmpresasTeaser from '@/components/EmpresasTeaser';
 import WebDevServices from '@/components/WebDevServices';
 import Testimonials from '@/components/Testimonials';
 import AboutFernando from '@/components/AboutFernando';
 import ContactForm from '@/components/ContactForm';
 import { Metadata } from 'next';
+import { compactServices, getServiceStartingPrice } from '@/data/servicesCompact';
+
+const maintenance = compactServices.find((service) => service.title === 'Mantenimiento Preventivo');
+const maintenanceFrom = (maintenance && getServiceStartingPrice(maintenance)) ?? '$69.900';
 
 export const metadata: Metadata = {
   // The layout's title template appends "| FerchoTécnico".
-  title: 'Planes de Mantenimiento PC en Montería desde $49.900/mes',
-  description:
-    'Planes de mantenimiento preventivo desde $49.900 COP/mes para hogares, oficinas y comercios en Montería. Soporte técnico, PC Gamer y auditoría en sitio.',
+  title: `Técnico de Computadores en Montería desde ${maintenanceFrom}`,
+  description: `Reparación y mantenimiento de computadores y portátiles en Montería desde ${maintenanceFrom}. Diagnóstico en taller sin costo, formateo, cambio a SSD y garantía.`,
   alternates: {
     canonical: 'https://www.ferchotecnico.com',
   },
   openGraph: {
-    title: 'Planes de Mantenimiento PC desde $49.900/mes en Montería | FerchoTécnico',
-    description:
-      'Mantenimiento preventivo mensual para computadores en Montería desde $49.900 COP/mes. Cuatro planes, auditoría en sitio y soporte remoto.',
+    title: `Técnico de Computadores en Montería desde ${maintenanceFrom} | FerchoTécnico`,
+    description: `Reparación, mantenimiento, formateo y cambio a SSD en Montería desde ${maintenanceFrom}. Diagnóstico en taller sin costo y garantía.`,
     url: 'https://www.ferchotecnico.com',
     type: 'website',
   },
@@ -32,10 +34,11 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero />
-        <PcPortfolioSlider />
+        {/* Repairs first, in the same order as the Servicios menu */}
         <ServicesGrid />
+        <PcPortfolioSlider />
         <Testimonials />
-        <MaintenancePlans />
+        <EmpresasTeaser />
         <WebDevServices />
         <AboutFernando />
         <ContactForm />

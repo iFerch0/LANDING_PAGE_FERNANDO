@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import styles from './Navbar.module.css';
 import { whatsappUrl } from '@/data/contact';
 import { isOpenNow } from '@/data/schedule';
+import { SERVICE_LINKS } from '@/data/siteNav';
 import {
   WhatsAppIcon,
   HomeIcon,
@@ -30,13 +31,18 @@ interface NavLinkItem {
   icon: IconComponent;
 }
 
-const serviceSubItems: NavLinkItem[] = [
-  { id: 'ensambles', label: 'Ensambles', href: '#ensambles', icon: CpuIcon },
-  { id: 'servicios', label: 'Soporte PC', href: '#servicios', icon: WrenchIcon },
-  { id: 'consolas', label: 'Consolas', href: '/consolas', icon: GamepadIcon },
-  { id: 'planes', label: 'Planes', href: '#planes', icon: ShieldCheckIcon },
-  { id: 'desarrollo-web', label: 'Web', href: '/desarrollo-web', icon: CodeIcon },
-];
+const SERVICE_ICONS: Record<string, IconComponent> = {
+  servicios: WrenchIcon,
+  ensambles: CpuIcon,
+  empresas: ShieldCheckIcon,
+  consolas: GamepadIcon,
+  'desarrollo-web': CodeIcon,
+};
+
+const serviceSubItems: NavLinkItem[] = SERVICE_LINKS.map((link) => ({
+  ...link,
+  icon: SERVICE_ICONS[link.id] ?? WrenchIcon,
+}));
 
 const SERVICE_SECTION_IDS = new Set(serviceSubItems.map((item) => item.id));
 
@@ -45,14 +51,20 @@ const ROUTE_SUB_ITEMS = serviceSubItems.filter((item) => item.href.startsWith('/
 
 const secondaryNavItems: NavLinkItem[] = [
   { id: 'testimonios', label: 'Testimonios', href: '#testimonios', icon: StarOutlineIcon },
-  { id: 'sobre-mi', label: 'Sobre mí', href: '#sobre-mi', icon: UserIcon },
-  { id: 'contacto', label: 'Contacto', href: '#contacto', icon: ContactIcon },
+  { id: 'sobre-mi', label: 'Sobre mí', href: '/sobre-mi', icon: UserIcon },
+  { id: 'contacto', label: 'Contacto', href: '/contacto', icon: ContactIcon },
 ];
 
 const ALL_SCROLL_IDS = [
   'inicio',
   ...serviceSubItems.filter((item) => item.href.startsWith('#')).map((item) => item.id),
-  ...secondaryNavItems.map((item) => item.id),
+  ...secondaryNavItems.filter((item) => item.href.startsWith('#')).map((item) => item.id),
+];
+
+/** Every menu entry that is its own page, for the active state off the home page. */
+const ROUTE_ITEMS = [
+  ...ROUTE_SUB_ITEMS,
+  ...secondaryNavItems.filter((item) => item.href.startsWith('/')),
 ];
 
 /** Grace period before the hover dropdown closes, so a stray mouse path does not lose it. */
@@ -66,8 +78,7 @@ const subscribeToMinuteTick = (onChange: () => void) => {
 const Navbar = () => {
   const pathname = usePathname();
   const isHome = pathname === null || pathname === '/';
-  const currentRouteId =
-    ROUTE_SUB_ITEMS.find((item) => pathname?.startsWith(item.href))?.id ?? null;
+  const currentRouteId = ROUTE_ITEMS.find((item) => pathname?.startsWith(item.href))?.id ?? null;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
@@ -134,12 +145,21 @@ const Navbar = () => {
 
       const scrollPosition = window.scrollY + 140;
 
-      for (let i = ALL_SCROLL_IDS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(ALL_SCROLL_IDS[i]);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(ALL_SCROLL_IDS[i]);
-          return;
+      // The active section is the lowest one already scrolled past. Compare
+      // positions instead of trusting the list order: the menu order (Reparación
+      // before Armado) is not the page order (Ensambles comes first).
+      let current: string | null = null;
+      let currentTop = -Infinity;
+      for (const id of ALL_SCROLL_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPosition && el.offsetTop > currentTop) {
+          current = id;
+          currentTop = el.offsetTop;
         }
+      }
+      if (current) {
+        setActiveSection(current);
+        return;
       }
       if (window.scrollY < 100) {
         setActiveSection('inicio');
@@ -267,7 +287,9 @@ const Navbar = () => {
     }
   };
 
-  const isServicesActive = SERVICE_SECTION_IDS.has(activeSection) || currentRouteId !== null;
+  const isServicesActive =
+    SERVICE_SECTION_IDS.has(activeSection) ||
+    (currentRouteId !== null && SERVICE_SECTION_IDS.has(currentRouteId));
 
   const statusIndicator =
     openNow === null ? null : (

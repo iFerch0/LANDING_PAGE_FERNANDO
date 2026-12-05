@@ -1,7 +1,9 @@
 /* ── Services — Editorial / Varied ── */
 .services {
   padding: var(--space-24) 0;
-  background: var(--color-background);
+  background: var(--color-background-alt);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .container {
@@ -22,11 +24,10 @@
 }
 
 .sectionNum {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-text-tertiary);
-  letter-spacing: var(--tracking-wider);
 }
 
 .headerContent {
@@ -37,6 +38,7 @@
 
 .title {
   font-family: var(--font-display);
+  font-stretch: 90%;
   font-size: var(--text-3xl);
   font-weight: var(--weight-bold);
   color: var(--color-text);
@@ -68,6 +70,7 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   position: relative;
+  border-radius: var(--radius-card);
 }
 
 .featured::before {
@@ -81,17 +84,16 @@
 }
 
 .featuredLabel {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 9px;
   font-weight: var(--weight-medium);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
   color: var(--color-accent);
   margin-bottom: var(--space-4);
 }
 
 .featuredTitle {
   font-family: var(--font-display);
+  font-stretch: 90%;
   font-size: var(--text-2xl);
   font-weight: var(--weight-bold);
   color: var(--color-text);
@@ -127,8 +129,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   color: var(--color-text-tertiary);
 }
 
@@ -150,6 +152,7 @@
   text-decoration: none;
   transition: background var(--duration-fast) var(--ease-standard);
   width: fit-content;
+  border-radius: var(--radius-control);
 }
 
 .featuredCta:hover {
@@ -169,12 +172,10 @@
 }
 
 .includesTitle {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
   margin-bottom: var(--space-4);
 }
 
@@ -219,6 +220,7 @@
   border: 1px solid var(--color-border-subtle);
   background: var(--color-surface);
   transition: border-color var(--duration-fast) var(--ease-standard);
+  border-radius: var(--radius-card);
 }
 
 .serviceItem:hover {
@@ -289,13 +291,11 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-primary);
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
   margin-top: auto;
   transition: color var(--duration-fast) var(--ease-standard);
 }
@@ -310,11 +310,9 @@
 }
 
 .serviceDuration {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 10px;
   color: var(--color-text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
 }
 
 /* ── Promo Banner (bottom CTA) ── */
@@ -327,6 +325,7 @@
   margin-top: var(--space-8);
   background: var(--color-button);
   color: var(--color-text-on-accent);
+  border-radius: var(--radius-card);
 }
 
 .promoContent {
@@ -394,6 +393,7 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-card);
 }
 
 .consoleBannerThumb {
@@ -427,11 +427,11 @@
 
 .consoleBannerBadge {
   align-self: flex-start;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 10px;
   font-weight: var(--weight-medium);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
+  letter-spacing: var(--tracking-wide);
   color: var(--color-accent);
 }
 
@@ -480,33 +480,6 @@
   color: var(--color-text-on-accent);
 }
 
-/* The combo is the sale on this block: solid button */
-.comboStripCta,
-.comboStripCta:link,
-.comboStripCta:visited {
-  flex-shrink: 0;
-  padding: var(--space-3) var(--space-5);
-  background: var(--color-button);
-  border: 1px solid var(--color-accent);
-  color: var(--color-text-on-accent);
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--duration-fast) var(--ease-standard);
-}
-
-.comboStripCta:hover {
-  background: var(--color-button-hover);
-  border-color: var(--color-accent-hover);
-}
-
-.comboStripCta:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: 2px;
-}
-
 /* ── Service prices: "Desde" + closed native disclosure ── */
 .servicePricing {
   display: flex;
@@ -518,10 +491,8 @@
 
 .serviceFrom {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   color: var(--color-text-tertiary);
 }
 
@@ -534,19 +505,16 @@
 
 .priceSummary {
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
 }
 
 .priceSummary:hover {
   color: var(--color-accent);
 }
 
-.priceSummary:focus-visible,
-.comboStripLink:focus-visible {
+.priceSummary:focus-visible {
   outline: var(--focus-outline);
   outline-offset: 2px;
 }
@@ -581,74 +549,6 @@
   font-size: var(--text-xs);
   color: var(--color-text-tertiary);
   line-height: var(--leading-normal);
-}
-
-/* ── PC combo strip (same frame as the console banner) ── */
-.comboStrip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding: var(--space-6) var(--space-8);
-  margin-top: var(--space-8);
-  background: var(--color-surface);
-  border: 1px solid var(--color-accent);
-  border-left: 3px solid var(--color-accent);
-}
-
-.comboStripMain {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.comboStripTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text);
-}
-
-.comboStripPrice {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--color-text-tertiary);
-}
-
-.comboStripPrice strong {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  color: var(--color-accent);
-}
-
-.comboStripSavings {
-  color: var(--color-success);
-  font-weight: var(--weight-semibold);
-}
-
-.comboStripOthers {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-}
-
-.comboStripLink,
-.comboStripLink:link,
-.comboStripLink:visited {
-  color: var(--color-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.comboStripLink:hover {
-  color: var(--color-accent);
 }
 
 /* ── Responsive ── */
@@ -703,12 +603,44 @@
   }
 
   .promo,
-  .comboStrip,
   .consoleBanner {
     flex-direction: column;
     text-align: left;
     align-items: flex-start;
     gap: var(--space-4);
     padding: var(--space-5);
+  }
+}
+
+/* ── PC combos as service orders ── */
+.combos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-top: var(--space-12);
+  /* The section is on the alternate background: the ticket notches match it */
+  --ticket-cutout: var(--color-background-alt);
+}
+
+.combosTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: 90%;
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.combosGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  padding-top: var(--space-3);
+}
+
+@media (max-width: 1024px) {
+  .combosGrid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
   }
 }

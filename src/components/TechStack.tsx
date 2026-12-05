@@ -38,7 +38,6 @@ export default function TechStack() {
   return (
     <section className={styles.section} aria-labelledby="tech-title">
       <header className={styles.header}>
-        <p className={styles.eyebrow}>Tecnologías</p>
         <h2 id="tech-title" className={styles.title}>
           Las herramientas de las plataformas grandes, <span>para su negocio</span>
         </h2>

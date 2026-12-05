@@ -19,10 +19,10 @@ const isVideo = (src: string) => /\.(mp4|webm|ogg|mov)$/i.test(src);
 
 /**
  * Derives the poster image path for a video asset. Posters live next to the
- * video with a `.poster.jpg` suffix and are generated with ffmpeg, so the
+ * video with a `.poster.webp` suffix and are generated with ffmpeg, so the
  * slider never needs to fetch video bytes just to paint a frame.
  */
-const posterFor = (src: string) => src.replace(/\.(mp4|webm|ogg|mov)$/i, '.poster.jpg');
+const posterFor = (src: string) => src.replace(/\.(mp4|webm|ogg|mov)$/i, '.poster.webp');
 
 /** Shown up front; the rest of the parts stay behind "Ver todas las piezas". */
 const MAIN_SPEC_LABELS = new Set(['CPU', 'GPU', 'iGPU', 'RAM', 'SSD']);
@@ -130,7 +130,6 @@ const PcPortfolioSlider: React.FC = () => {
         {/* Section header with Tab Switcher */}
         <div className={styles.header} data-reveal="up">
           <div className={styles.headerLeft}>
-            <span className={styles.sectionNum}>01</span>
             <div className={styles.headerContent}>
               <h2 id="portfolio-slider-title" className={styles.title}>
                 {activeTab === 'builds'

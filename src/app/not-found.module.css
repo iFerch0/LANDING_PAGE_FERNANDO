@@ -24,6 +24,7 @@
 
 .title {
   font-family: var(--font-display);
+  font-stretch: 90%;
   font-size: var(--text-3xl);
   font-weight: var(--weight-bold);
   color: var(--color-text);

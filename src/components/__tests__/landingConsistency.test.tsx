@@ -3,7 +3,7 @@ import Hero from '../Hero';
 import MaintenancePlans from '../MaintenancePlans';
 import LocalBusinessSchema from '../LocalBusinessSchema';
 import { SERVICE_OPTIONS } from '@/data/formOptions';
-import { cheapestPlan, maintenancePlans } from '@/data/plans';
+import { EMPRESAS_PAGE_PATH, cheapestBusinessPlan, maintenancePlans } from '@/data/plans';
 import { compactServices } from '@/data/servicesCompact';
 import { TRUST } from '@/data/trust';
 
@@ -22,12 +22,14 @@ describe('Landing consistency', () => {
     });
   });
 
-  it('shows the shared rating in the hero and links to the plans', () => {
+  it('shows the shared rating in the hero and links to the business plans page', () => {
     render(<Hero />);
     expect(screen.getByText(TRUST.rating)).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: (name) => name.includes(`desde ${cheapestPlan.price}`) })
-    ).toHaveAttribute('href', '#planes');
+      screen.getByRole('link', {
+        name: (name) => name.includes(`desde ${cheapestBusinessPlan.price}`),
+      })
+    ).toHaveAttribute('href', EMPRESAS_PAGE_PATH);
   });
 
   it('does not publish a self-served aggregate rating in JSON-LD', () => {

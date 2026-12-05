@@ -22,7 +22,6 @@ const MaintenancePlans: React.FC = () => {
       <div className={styles.container}>
         {/* Header — same numbered editorial pattern as the other sections */}
         <div className={styles.header} data-reveal="up">
-          <span className={styles.sectionNum}>04</span>
           <div className={styles.headerContent}>
             <h2 id="plans-title" className={styles.title}>
               {PLANS_SECTION.titleLead}{' '}
