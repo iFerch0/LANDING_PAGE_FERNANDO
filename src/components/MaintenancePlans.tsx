@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { CheckCircleIcon, WhatsAppIcon } from './Icons';
 import MaintenanceFaq from './MaintenanceFaq';
 import styles from './MaintenancePlans.module.css';
@@ -11,6 +12,7 @@ import {
   getCorporatePlanWhatsAppUrl,
   getPlanWhatsAppUrl,
   getSchoolDayWhatsAppUrl,
+  SCHOOLS_PAGE_PATH,
   maintenancePlans,
   planConditions,
   schoolDayOffer,
@@ -159,6 +161,9 @@ const MaintenancePlans: React.FC = () => {
             <span className={styles.addOnLabel}>{schoolDayOffer.label}</span>
             <p className={styles.schoolTitle}>{schoolDayOffer.title}</p>
             <p className={styles.corporateText}>{schoolDayOffer.text}</p>
+            <Link href={SCHOOLS_PAGE_PATH} className={styles.schoolLink}>
+              Ver la jornada para colegios: qué incluye, precio y presupuesto →
+            </Link>
           </div>
           <a
             href={getSchoolDayWhatsAppUrl()}

@@ -12,6 +12,9 @@ import {
 } from '@/data/plans';
 import { compactServices, getServiceStartingPrice } from '@/data/servicesCompact';
 import { parseCop } from '@/data/cop';
+import { CONSOLE_STARTING_PRICE, CONSOLE_PAGE_PATH } from '@/data/consoles';
+import { WEB_PAGE_URL, WEB_STARTING_PRICE } from '@/data/webServices';
+import { EMPRESAS_PAGE_URL, SCHOOLS_PAGE_URL } from '@/data/plans';
 
 interface PricedServiceOffer {
   name: string;
@@ -42,7 +45,7 @@ const comercio = planById('comercio-pyme');
  * Every amount here is read from `plans.ts`. The schema cannot advertise a
  * price the page does not, because there is only one price to read.
  */
-const PRICED_PLAN_OFFERS: PricedServiceOffer[] = [
+export const PRICED_PLAN_OFFERS: PricedServiceOffer[] = [
   {
     name: `Plan ${gamer.name} — Mantenimiento Mensual de PC en Montería`,
     description: `El Plan ${gamer.name} cuesta ${gamer.price} COP al mes (o ${gamer.quarterly.price} COP el trimestre anticipado) y cubre ${lowerFirst(gamer.coverage)} con mantenimiento remoto mensual, limpieza física cada 4 meses en taller y hasta 2 asistencias remotas al mes en Montería.`,
@@ -106,7 +109,13 @@ const PRICED_PC_OFFERS: PricedServiceOffer[] = compactServices.flatMap((service)
   ];
 });
 
-function buildPricedOffer({ name, description, price, minPrice, unitCode }: PricedServiceOffer) {
+export function buildPricedOffer({
+  name,
+  description,
+  price,
+  minPrice,
+  unitCode,
+}: PricedServiceOffer) {
   return {
     '@type': 'Offer',
     priceCurrency: 'COP',
@@ -141,11 +150,12 @@ export default function LocalBusinessSchema() {
       '@id': `${SITE_URL}/#organization`,
     },
     name: 'Fernando Rhenals - Ensamble de PC Gamer & Servicio Técnico',
-    alternateName: 'Fernando - Armado y Reparación de Computadores Montería',
-    description: `Ingeniero de Sistemas especialista en planes de mantenimiento preventivo mensual desde ${cheapestPlan.price} COP, ensamble de PC Gamer, Workstations de alto rendimiento y servicio técnico especializado en Montería, Córdoba.`,
+    alternateName: ['FerchoTécnico', 'Fernando Rhenals'],
+    description: `Ingeniero de Sistemas en Montería, Córdoba: reparación y mantenimiento de computadores, ensamble de PC Gamer, mantenimiento de consolas PS5, PS4, Xbox y Nintendo Switch desde ${CONSOLE_STARTING_PRICE} COP, planes de soporte para empresas y colegios desde ${cheapestPlan.price} COP al mes y desarrollo de páginas web desde ${WEB_STARTING_PRICE} COP.`,
     url: SITE_URL,
     hasMap: 'https://share.google/MTkICNETWOdxkKq9o',
-    image: `${SITE_URL}/hero-poster.jpg`,
+    // A real photo of Fernando, not an illustration.
+    image: `${SITE_URL}/img/hero/fernando.webp`,
     logo: `${SITE_URL}/logo_new.png`,
     sameAs: [...SOCIAL_PROFILES],
     address: {
@@ -199,10 +209,22 @@ export default function LocalBusinessSchema() {
       'Reparación de Laptops y PC de Escritorio',
       'Diagnóstico de Hardware y Software',
       'Recuperación de Datos',
+      'Mantenimiento de Consolas de Videojuegos',
+      'Mantenimiento de PlayStation 5 y PlayStation 4',
+      'Mantenimiento de Xbox Series X|S y Xbox One',
+      'Mantenimiento de Nintendo Switch y cambio de joystick de Joy-Con',
+      'Metal Líquido y Pasta Térmica en Consolas',
+      'Soporte Técnico para Empresas',
+      'Mantenimiento de Salas de Sistemas de Colegios',
+      'Redes y Soporte Informático para Pymes',
+      'Desarrollo Web',
+      'Diseño de Páginas Web para Negocios',
+      'Tiendas en Línea',
+      'Next.js y React',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Catálogo de Servicios y Ensambles',
+      name: 'Servicios de FerchoTécnico en Montería',
       itemListElement: [
         {
           '@type': 'Offer',
@@ -230,6 +252,40 @@ export default function LocalBusinessSchema() {
             description: 'Diagnóstico completo y reparación de hardware y software.',
           },
         },
+        // The other business lines: their priced catalogs live on their own pages.
+        ...[
+          {
+            name: 'Mantenimiento de Consolas PS5, PS4, Xbox y Nintendo Switch en Montería',
+            description: `Limpieza interna, pasta térmica o metal líquido en PS5, cambio a SSD y piezas modulares sin soldadura, desde ${CONSOLE_STARTING_PRICE} COP.`,
+            url: `${SITE_URL}${CONSOLE_PAGE_PATH}`,
+          },
+          {
+            name: 'Soporte Técnico y Mantenimiento de Computadores para Empresas en Montería',
+            description: `Planes mensuales con visitas programadas y soporte remoto desde ${cheapestPlan.price} COP al mes.`,
+            url: EMPRESAS_PAGE_URL,
+          },
+          {
+            name: 'Mantenimiento de Salas de Sistemas para Colegios en Montería',
+            description:
+              'Jornada de mantenimiento preventivo por equipo con informe para la rectoría.',
+            url: SCHOOLS_PAGE_URL,
+          },
+          {
+            name: 'Desarrollo de Páginas Web para Negocios',
+            description: `Páginas web, sitios completos y tiendas en línea con precio fijo desde ${WEB_STARTING_PRICE} COP.`,
+            url: WEB_PAGE_URL,
+          },
+        ].map(({ name, description, url }) => ({
+          '@type': 'Offer',
+          url,
+          itemOffered: {
+            '@type': 'Service',
+            name,
+            description,
+            url,
+            provider: { '@id': `${SITE_URL}/#localbusiness` },
+          },
+        })),
         ...PRICED_PC_OFFERS.map(buildPricedOffer),
         ...PRICED_PLAN_OFFERS.map(buildPricedOffer),
       ],

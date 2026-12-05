@@ -122,8 +122,10 @@ describe('SEO schemas and metadata', () => {
   });
 
   it('gives /empresas its own title, canonical URL and sitemap entry', () => {
-    expect(String(empresasMetadata.title)).toContain(cheapestBusinessPlan.price);
-    expect(String(empresasMetadata.description).length).toBeLessThanOrEqual(200);
+    // The keyword leads the title; the price moves to the description so the title fits.
+    expect(String(empresasMetadata.title)).toMatch(/Empresas en Montería/);
+    expect(String(empresasMetadata.description)).toContain(cheapestBusinessPlan.price);
+    expect(String(empresasMetadata.description).length).toBeLessThanOrEqual(158);
     expect(empresasMetadata.alternates?.canonical).toBe(EMPRESAS_PAGE_URL);
     expect(sitemap().map((entry) => entry.url)).toContain(EMPRESAS_PAGE_URL);
     expect(buildLlmsTxt()).toContain(EMPRESAS_PAGE_URL);

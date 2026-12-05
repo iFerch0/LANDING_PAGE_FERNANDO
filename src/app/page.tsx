@@ -7,26 +7,20 @@ import WebDevServices from '@/components/WebDevServices';
 import Testimonials from '@/components/Testimonials';
 import AboutFernando from '@/components/AboutFernando';
 import ContactForm from '@/components/ContactForm';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { compactServices, getServiceStartingPrice } from '@/data/servicesCompact';
 
 const maintenance = compactServices.find((service) => service.title === 'Mantenimiento Preventivo');
 const maintenanceFrom = (maintenance && getServiceStartingPrice(maintenance)) ?? '$69.900';
 
-export const metadata: Metadata = {
-  // The layout's title template appends "| FerchoTécnico".
+export const metadata: Metadata = pageMetadata({
+  // The layout's title template appends "| FerchoTécnico". This title already ranks: keep it.
   title: `Técnico de Computadores en Montería desde ${maintenanceFrom}`,
   description: `Reparación y mantenimiento de computadores y portátiles en Montería desde ${maintenanceFrom}. Diagnóstico en taller sin costo, formateo, cambio a SSD y garantía.`,
-  alternates: {
-    canonical: 'https://www.ferchotecnico.com',
-  },
-  openGraph: {
-    title: `Técnico de Computadores en Montería desde ${maintenanceFrom} | FerchoTécnico`,
-    description: `Reparación, mantenimiento, formateo y cambio a SSD en Montería desde ${maintenanceFrom}. Diagnóstico en taller sin costo y garantía.`,
-    url: 'https://www.ferchotecnico.com',
-    type: 'website',
-  },
-};
+  path: '/',
+  ogDescription: `Reparación, mantenimiento, formateo y cambio a SSD en Montería desde ${maintenanceFrom}. Diagnóstico en taller sin costo y garantía.`,
+});
 
 export default function HomePage() {
   return (

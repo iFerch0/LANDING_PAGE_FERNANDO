@@ -45,6 +45,7 @@ import {
   type ConsoleFamily,
   type ConsoleGallerySlot,
 } from '@/data/consoles';
+import { consoleModelPath, consoleModels } from '@/data/consoleModels';
 
 /** Face-button symbols that fly out on click in the header (decorative). */
 const BURST_PARTICLES = [
@@ -386,6 +387,23 @@ export default function ConsoleService() {
             })}
           </div>
         </section>
+
+        {/* ── One page per console: problems, prices and FAQ for that model ── */}
+        <nav className={styles.modelNav} aria-labelledby="console-models-title">
+          <h2 id="console-models-title" className={styles.modelNavTitle}>
+            Guía completa por consola
+          </h2>
+          <ul className={styles.modelLinks}>
+            {consoleModels.map((model) => (
+              <li key={model.slug}>
+                <Link href={consoleModelPath(model)} className={styles.modelLink}>
+                  <span>Mantenimiento de {model.fullName}</span>
+                  <small>{model.covers}</small>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* ── PASOS 01/02/03 ── */}
         <section

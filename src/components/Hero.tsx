@@ -40,6 +40,8 @@ const Hero: React.FC = () => {
             <div className={styles.headlines}>
               <p className={styles.question}>¿Su PC tarda más de 5 minutos en encender?</p>
               <h1 className={styles.title}>
+                {/* For search engines and screen readers; the subtitle below says it visibly. */}
+                <span className="sr-only">Técnico de computadores en Montería: </span>
                 <span className={styles.titleLine}>Lo reviso</span>
                 <span className={styles.titleEmphasis}>HOY mismo</span>
               </h1>
@@ -48,7 +50,7 @@ const Hero: React.FC = () => {
             {/* Subtitle — technical tone */}
             <p className={styles.subtitle}>
               <MapPinIcon className={styles.subtitleIcon} />
-              Ingeniero de Sistemas — Servicio Técnico Especializado
+              Técnico de computadores en Montería · Ingeniero de Sistemas
             </p>
 
             {/* Description */}

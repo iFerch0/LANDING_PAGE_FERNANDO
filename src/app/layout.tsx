@@ -6,8 +6,9 @@ import LocalBusinessSchema from '@/components/LocalBusinessSchema';
 import OrganizationSchema from '@/components/OrganizationSchema';
 import WebVitalsReporter from '@/components/WebVitalsReporter';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
+import ConversionTracker from '@/components/ConversionTracker';
 import Footer from '@/components/Footer';
-import { CONTACT } from '@/data/contact';
+import { CONTACT, SITE_URL } from '@/data/contact';
 
 /**
  * Archivo: a grotesque with industrial roots and a width axis, so headings can
@@ -29,6 +30,8 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  // Resolves relative URLs (share images, canonicals) against the real domain.
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Ensamble de PC Gamer & Servicio Técnico en Montería | Fernando Rhenals',
     // Applied to every child route title so branding stays consistent.
@@ -82,23 +85,12 @@ export const metadata: Metadata = {
       'Especialista en armado y ensamble de computadores Gamer, Workstations profesionales y soporte técnico en Montería, Córdoba. Diagnóstico y cotización directa.',
     url: 'https://www.ferchotecnico.com',
     siteName: 'Fernando Rhenals - Ensamble de PC & Servicio Técnico',
-    images: [
-      {
-        url: 'https://www.ferchotecnico.com/hero-poster.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Fernando Rhenals - Ensamble de PC Gamer y Servicio Técnico en Montería',
-      },
-    ],
     locale: 'es_CO',
     type: 'website',
   },
+  // X/Twitter falls back to each page's own Open Graph title, description and image.
   twitter: {
     card: 'summary_large_image',
-    title: 'Planes de Mantenimiento PC desde $49.900/mes en Montería',
-    description:
-      'Mantenimiento preventivo mensual para computadores en Montería desde $49.900 COP/mes. Cuatro planes, auditoría en sitio y soporte remoto.',
-    images: ['https://www.ferchotecnico.com/hero-poster.jpg'],
   },
   robots: {
     index: true,
@@ -149,12 +141,6 @@ export default function RootLayout({
         <meta name="price-range" content="$" />
         <meta name="availability" content="Lun-Vie 8AM-6PM, Sáb 8AM-12M" />
         <meta name="service-area" content="Montería, Córdoba, Colombia" />
-
-        {/* Forced OpenGraph meta to fix rigid SEO auditors */}
-        <meta property="og:image" content="https://www.ferchotecnico.com/hero-poster.jpg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:type" content="image/jpeg" />
       </head>
       {/*
        * suppressHydrationWarning: browser extensions (e.g. Grammarly, Dark Reader)
@@ -163,6 +149,7 @@ export default function RootLayout({
        */}
       <body suppressHydrationWarning={true}>
         <GoogleAnalytics />
+        <ConversionTracker />
         <LocalBusinessSchema />
         <OrganizationSchema />
         <ClientLayout>{children}</ClientLayout>

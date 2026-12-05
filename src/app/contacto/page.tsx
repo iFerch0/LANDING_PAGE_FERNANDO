@@ -3,21 +3,15 @@ import Navbar from '@/components/Navbar';
 import ContactPage from '@/components/ContactPage';
 import ContactForm from '@/components/ContactForm';
 import { CONTACT, SITE_URL } from '@/data/contact';
+import { pageMetadata } from '@/lib/seo';
 
 const url = `${SITE_URL}/contacto`;
 
-export const metadata: Metadata = {
-  // Layout template appends "| FerchoTécnico".
+export const metadata: Metadata = pageMetadata({
   title: 'Contacto: Técnico de Computadores en Montería',
-  description: `WhatsApp y teléfono ${CONTACT.phoneDisplay}, taller en ${CONTACT.addressFull}. Horario de lunes a sábado. Escríbame y le respondo yo mismo.`,
-  alternates: { canonical: url },
-  openGraph: {
-    title: 'Contacto: Técnico de Computadores en Montería | FerchoTécnico',
-    description: `WhatsApp ${CONTACT.phoneDisplay} · Taller en Montería.`,
-    url,
-    type: 'website',
-  },
-};
+  description: `WhatsApp y teléfono ${CONTACT.phoneDisplay}, taller en ${CONTACT.addressFull}. Computadores, consolas y páginas web. Lunes a sábado.`,
+  path: '/contacto',
+});
 
 const schema = [
   {
