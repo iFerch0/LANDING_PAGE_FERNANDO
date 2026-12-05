@@ -75,6 +75,9 @@ const TUTEO_IMPERATIVES = [
   'Eres',
   'Estás',
   'Describe',
+  'Haz',
+  'Toca',
+  'Pulsa',
 ];
 
 /** Informal second-person pronouns and clitics. */

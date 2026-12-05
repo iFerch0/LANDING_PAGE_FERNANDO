@@ -3,6 +3,7 @@
 import React, { useState, useCallback } from 'react';
 import Image from 'next/image';
 import ImageZoom from '../ImageZoom';
+import PointerTracker from '../PointerTracker';
 import styles from './PcPortfolioSlider.module.css';
 import { whatsappUrl } from '@/data/contact';
 import {
@@ -289,7 +290,12 @@ const PcPortfolioSlider: React.FC = () => {
                 <div className={styles.photoArea}>
                   {hasBuildImages ? (
                     <>
-                      <div className={styles.photoFrame}>
+                      <div id="build-photo" className={styles.photoFrame}>
+                        {/* Showcase effect (mouse only): 3D tilt, glass glare and RGB edge */}
+                        <PointerTracker targetId="build-photo" />
+                        <div className={styles.photoGlare} aria-hidden="true" />
+                        <div className={styles.rgbRing} aria-hidden="true" />
+
                         {/* Accent glow */}
                         <div
                           className={styles.photoGlow}

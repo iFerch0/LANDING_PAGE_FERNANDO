@@ -11,10 +11,14 @@
   /* Text */
   --color-text: var(--color-dark-50);
   --color-text-secondary: var(--color-dark-300);
-  --color-text-tertiary: var(--color-dark-400);
+  /* #8a8a94: 5.4:1 on the background and on cards (WCAG AA for small text) */
+  --color-text-tertiary: #8a8a94;
+  /* Small decorative labels above titles: neutral, so copper is kept for what can be clicked */
+  --color-label: var(--color-text-secondary);
   --color-text-inverse: var(--color-dark-950);
-  --color-text-on-primary: #ffffff;
-  --color-text-on-accent: #ffffff;
+  /* Dark text on copper and silver: white on copper is only 3.9:1 */
+  --color-text-on-primary: var(--color-dark-950);
+  --color-text-on-accent: var(--color-dark-950);
 
   /* Primary — High Contrast Silver */
   --color-primary: var(--color-dark-50);
@@ -28,14 +32,27 @@
   --color-accent-hover: var(--color-copper-400);
   --color-accent-subtle: rgba(var(--color-copper-500-rgb), 0.12);
   --color-accent-rgb: var(--color-copper-500-rgb);
+  /* Copper for text on raised surfaces (menus, popovers): 6.3:1 instead of 4.4:1 */
+  --color-accent-text: var(--color-copper-400);
 
-  /* Success / WhatsApp */
-  --color-success: #22c55e;
-  --color-success-hover: #16a34a;
+  /* Status: one hue per meaning. "-text" is the lighter tone for text on dark */
+  --color-success: var(--color-green-500);
+  --color-success-text: var(--color-green-400);
+  --color-success-rgb: var(--color-green-500-rgb);
+  --color-warning: var(--color-amber-500);
+  --color-warning-text: var(--color-amber-400);
+  --color-warning-rgb: var(--color-amber-500-rgb);
+  --color-error: var(--color-red-500);
+  --color-error-rgb: var(--color-red-500-rgb);
+  --color-error-subtle: rgba(var(--color-red-500-rgb), 0.12);
 
-  /* Error */
-  --color-error: #ef4444;
-  --color-error-subtle: rgba(239, 68, 68, 0.12);
+  /* Review stars */
+  --color-star: var(--color-amber-400);
+
+  /* WhatsApp buttons: the brand green, the same everywhere */
+  --color-whatsapp: var(--color-whatsapp-500);
+  --color-whatsapp-hover: var(--color-whatsapp-600);
+  --color-whatsapp-rgb: var(--color-whatsapp-500-rgb);
 
   /* Borders */
   --color-border: rgba(255, 255, 255, 0.08);
@@ -44,11 +61,6 @@
 
   /* Focus */
   --color-focus-ring: rgba(var(--color-copper-500-rgb), 0.4);
-
-  /* Technical — blueprint lines, annotations */
-  --color-tech: #38bdf8;
-  --color-tech-light: #7dd3fc;
-  --color-tech-faint: rgba(56, 189, 248, 0.1);
 
   /* Gradients */
   --gradient-none: none;

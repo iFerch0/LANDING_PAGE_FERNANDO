@@ -19,6 +19,7 @@
 /* ── HERO (Blueprint grid + subtle copper radial glow) ── */
 .heroSection {
   position: relative;
+  overflow: hidden;
   padding: calc(var(--space-24) + var(--space-8)) 0 var(--space-12);
   border-bottom: 1px solid var(--color-border);
   background-color: var(--color-background);
@@ -36,7 +37,136 @@
     32px 32px;
 }
 
+/* ── Gamer cursor (variables from PointerTracker; mouse only) ── */
+.heroFx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-standard);
+}
+
+.heroSection[data-pointer='on'] .heroFx,
+.heroSection[data-pointer='on'] .reticle {
+  opacity: 1;
+}
+
+/* CRT scanlines and a soft glow, only around the cursor */
+.heroFx::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(var(--color-accent-rgb), 0.16) 0 1px,
+      transparent 1px 4px
+    ),
+    radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(var(--color-accent-rgb), 0.14),
+      transparent 70%
+    );
+  mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000, transparent);
+}
+
+/* Reticle that trails the pointer a little, above the content */
+.reticle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgba(var(--color-accent-rgb), 0.85);
+  border-radius: 50%;
+  transform: translate3d(calc(var(--mx, -100px) - 22px), calc(var(--my, -100px) - 22px), 0);
+  transition:
+    opacity 0.3s var(--ease-standard),
+    transform 0.09s linear,
+    width 0.2s var(--ease-standard),
+    height 0.2s var(--ease-standard);
+}
+
+/* Crosshair ticks */
+.reticle::before,
+.reticle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--color-accent);
+}
+
+.reticle::before {
+  width: 60px;
+  height: 1.5px;
+  transform: translate(-50%, -50%);
+  mask-image: linear-gradient(to right, #000 0 14px, transparent 14px 46px, #000 46px);
+}
+
+.reticle::after {
+  width: 1.5px;
+  height: 60px;
+  transform: translate(-50%, -50%);
+  mask-image: linear-gradient(to bottom, #000 0 14px, transparent 14px 46px, #000 46px);
+}
+
+/* Lock-on: the reticle tightens and glows over anything clickable */
+.heroSection:has(a:hover, button:hover) .reticle {
+  border-color: var(--color-accent-hover);
+  box-shadow: 0 0 18px rgba(var(--color-accent-rgb), 0.55);
+  animation: lockOn 0.9s ease-in-out infinite;
+}
+
+@keyframes lockOn {
+  0%,
+  100% {
+    scale: 0.8;
+  }
+  50% {
+    scale: 0.7;
+  }
+}
+
+/* Face-button symbols that fly out on click (created by ClickBurst) */
+.burstParticle {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  text-shadow: 0 0 10px currentColor;
+  transform: translate(-50%, -50%);
+  animation: burst 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes burst {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(25deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroFx,
+  .reticle {
+    display: none;
+  }
+}
+
 .heroInner {
+  position: relative;
+  z-index: 2;
   max-width: var(--container-wide);
   margin: 0 auto;
   padding: 0 var(--space-8);
@@ -568,6 +698,7 @@
   border-radius: 50%;
 }
 
+/* Platform dots: each console's own brand color, so they stay as they are */
 .dot_ps5 {
   background: #60a5fa;
 }
@@ -595,7 +726,8 @@
 .badge {
   padding: 2px var(--space-2);
   background: var(--color-accent-subtle);
-  color: var(--color-accent);
+  /* Small copper text on a card: the lighter copper keeps it above 4.5:1 */
+  color: var(--color-accent-text);
   font-family: var(--font-mono);
   font-size: 10px;
   text-transform: uppercase;
@@ -1164,7 +1296,7 @@
 
 .comboSavings {
   padding: 2px var(--space-2);
-  background: rgba(34, 197, 94, 0.12);
+  background: rgba(var(--color-success-rgb), 0.12);
   color: var(--color-success);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -1440,8 +1572,8 @@
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2) var(--space-4);
-    background: #25d366;
-    color: #0b141a;
+    background: var(--color-whatsapp);
+    color: var(--color-text-inverse);
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
@@ -1459,4 +1591,34 @@
     align-items: flex-start;
     padding: var(--space-6);
   }
+}
+
+/* Decorative label: neutral text with a copper dash; copper itself is kept for actions */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-label);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 16px;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+/* Decorative label: neutral text with a copper dash; copper itself is kept for actions */
+.combosEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-label);
+}
+
+.combosEyebrow::before {
+  content: '';
+  width: 16px;
+  height: 2px;
+  background: var(--color-accent);
 }

@@ -193,28 +193,3 @@
   outline: var(--focus-outline);
   outline-offset: 2px;
 }
-
-/* ── Technical grid line (decorative) ── */
-.tech-line {
-  position: relative;
-}
-
-.tech-line::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--color-tech-faint);
-}
-
-/* ── Blueprint dot (decorative) ── */
-.tech-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--color-tech);
-  opacity: 0.4;
-  flex-shrink: 0;
-}

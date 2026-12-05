@@ -1,7 +1,10 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CheckCircleIcon, ClockIcon, ShieldCheckIcon, WhatsAppIcon, ZapIcon } from './Icons';
+import { CheckCircleIcon, CodeIcon, GlobeIcon, LayoutIcon, WhatsAppIcon } from './Icons';
+import PointerTracker from './PointerTracker';
+import RotatingWord from './RotatingWord';
+import TechStack from './TechStack';
 import styles from './WebDevPage.module.css';
 import { LINKEDIN_URL } from '@/data/contact';
 import { formatCop } from '@/data/cop';
@@ -24,11 +27,17 @@ import {
   webProjects,
 } from '@/data/webServices';
 
+/** Words that rotate in the headline: what a local business wants from its page. */
+const HERO_WORDS = ['clientes', 'pedidos', 'citas', 'ventas'];
+
 export default function WebDevPage() {
   return (
     <article className={styles.page}>
       {/* ── HERO ── */}
-      <section className={styles.heroSection} aria-labelledby="web-hero-title">
+      <section id="web-hero" className={styles.heroSection} aria-labelledby="web-hero-title">
+        <PointerTracker targetId="web-hero" />
+        {/* Mouse light: brightens the grid around the cursor */}
+        <div className={styles.heroSpotlight} aria-hidden="true" />
         <div className={styles.heroInner}>
           <nav className={styles.breadcrumb} aria-label="Ruta de navegación">
             <ol className={styles.breadcrumbList}>
@@ -45,16 +54,39 @@ export default function WebDevPage() {
 
           <div className={styles.heroGrid}>
             <div className={styles.heroContent}>
-              <p className={styles.eyebrow}>Páginas web en Montería</p>
+              <p className={styles.statusPill}>
+                <span className={styles.statusDot} aria-hidden="true" />
+                Recibiendo proyectos · Montería
+              </p>
               <h1 id="web-hero-title" className={styles.title}>
-                Una página web que le trae <span className={styles.accent}>clientes</span> por
-                WhatsApp
+                Páginas web que le traen <RotatingWord words={HERO_WORDS} />{' '}
+                <span className={styles.titleMuted}>por WhatsApp</span>
               </h1>
               <p className={styles.lead}>
-                Hago páginas para negocios de Montería: rápidas en celular, con su ubicación en
-                Google Maps y un botón para que le escriban. Antes de pagar le muestro un boceto
-                gratis de su página. Precio fijo desde {WEB_STARTING_PRICE}.
+                Rápidas en celular, con su ubicación en Google Maps y un botón para que le escriban.
+                Antes de pagar le muestro un boceto gratis de su página.
               </p>
+
+              <ul className={styles.serviceChips} aria-label="Qué hago">
+                <li className={styles.serviceChip}>
+                  <span aria-hidden="true">
+                    <GlobeIcon size={16} />
+                  </span>
+                  Páginas para negocios
+                </li>
+                <li className={styles.serviceChip}>
+                  <span aria-hidden="true">
+                    <LayoutIcon size={16} />
+                  </span>
+                  Tiendas en línea
+                </li>
+                <li className={styles.serviceChip}>
+                  <span aria-hidden="true">
+                    <CodeIcon size={16} />
+                  </span>
+                  Sistemas a la medida
+                </li>
+              </ul>
 
               <div className={styles.heroActions}>
                 <a
@@ -71,53 +103,66 @@ export default function WebDevPage() {
                 </a>
               </div>
 
-              <ul className={styles.trustBadges} aria-label="Por qué trabajar conmigo">
-                <li className={styles.trustBadge}>
-                  <ZapIcon size={15} />
-                  {WEB_FREE_MOCKUP}
-                </li>
-                <li className={styles.trustBadge}>
-                  <ClockIcon size={15} />
-                  {WEB_PAYMENT_TERMS.short}
-                </li>
-                <li className={styles.trustBadge}>
-                  <ShieldCheckIcon size={15} />
-                  Precio fijo antes de empezar
-                </li>
-                <li className={styles.trustBadge}>
-                  <CheckCircleIcon size={15} />
-                  Dominio a su nombre
-                </li>
-              </ul>
+              <dl className={styles.heroStats}>
+                <div className={styles.heroStat}>
+                  <dt>Precio fijo</dt>
+                  <dd>
+                    <span className={styles.heroStatSmall}>desde</span> {WEB_STARTING_PRICE}
+                  </dd>
+                </div>
+                <div className={styles.heroStat}>
+                  <dt>{WEB_FREE_MOCKUP}</dt>
+                  <dd>Gratis</dd>
+                </div>
+                <div className={styles.heroStat}>
+                  <dt>{WEB_PAYMENT_TERMS.short}</dt>
+                  <dd>50/50</dd>
+                </div>
+              </dl>
             </div>
 
-            <figure className={styles.browser}>
-              <div className={styles.browserBar} aria-hidden="true">
-                <span className={styles.browserDot} />
-                <span className={styles.browserDot} />
-                <span className={styles.browserDot} />
-                <span className={styles.browserUrl}>ruta11.org</span>
+            <figure className={styles.showcase}>
+              <div className={styles.showcaseGlow} aria-hidden="true" />
+              <div className={styles.browser}>
+                <div className={styles.browserBar} aria-hidden="true">
+                  <span className={styles.browserDot} />
+                  <span className={styles.browserDot} />
+                  <span className={styles.browserDot} />
+                  <span className={styles.browserUrl}>ruta11.org</span>
+                </div>
+                <div className={styles.browserScreen}>
+                  <Image
+                    src="/img/web/ruta11.webp"
+                    alt="Página de inicio de ruta11.org en computador, sitio de la Fundación Ruta 11"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    className={styles.browserImage}
+                  />
+                </div>
               </div>
-              <div className={styles.browserScreen}>
-                <Image
-                  src="/img/web/ruta11.webp"
-                  alt="Página de inicio de ruta11.org, sitio de la Fundación Ruta 11"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  className={styles.browserImage}
-                />
+              <div className={styles.phone}>
+                <div className={styles.phoneScreen}>
+                  <Image
+                    src="/img/web/ruta11-celular.webp"
+                    alt="La misma página de ruta11.org en celular"
+                    fill
+                    sizes="140px"
+                    className={styles.browserImage}
+                  />
+                </div>
               </div>
-              <figcaption className={styles.browserCaption}>
-                Sitio de la Fundación Ruta 11, con panel para que ellos mismos lo actualicen.{' '}
-                <a
-                  href="https://ruta11.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.inlineLink}
-                >
-                  Véalo en vivo →
-                </a>
+              <a
+                href="https://ruta11.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.liveChip}
+              >
+                <span className={styles.statusDot} aria-hidden="true" />
+                En línea · Véalo en vivo →
+              </a>
+              <figcaption className={styles.showcaseCaption}>
+                Sitio de la Fundación Ruta 11, con panel para que ellos mismos lo actualicen.
               </figcaption>
             </figure>
           </div>
@@ -125,6 +170,9 @@ export default function WebDevPage() {
       </section>
 
       <div className={styles.container}>
+        {/* ── TECNOLOGÍAS: credibility right after the hero ── */}
+        <TechStack />
+
         {/* ── PRECIOS ── */}
         <section id="precios" className={styles.block} aria-labelledby="web-prices-title">
           <header className={styles.blockHeader}>

@@ -358,7 +358,8 @@
   gap: var(--space-2);
   padding: var(--space-3) var(--space-5);
   background: var(--color-white);
-  color: var(--color-accent);
+  /* Dark copper: plain copper on white is only 3.6:1 */
+  color: var(--color-copper-700);
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
@@ -368,12 +369,12 @@
 }
 
 .promoCta:hover {
-  background: var(--color-offwhite);
-  color: var(--color-terracotta-700);
+  background: var(--color-dark-100);
+  color: var(--color-copper-800);
 }
 
 .promoCta:active {
-  background: var(--color-stone-100);
+  background: var(--color-dark-200);
 }
 
 .promoCta svg {

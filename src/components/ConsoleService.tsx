@@ -17,6 +17,8 @@ import {
   WhatsAppIcon,
   ZapIcon,
 } from './Icons';
+import ClickBurst from './ClickBurst';
+import PointerTracker from './PointerTracker';
 import styles from './ConsoleService.module.css';
 import { whatsappUrl } from '@/data/contact';
 import { businessHours } from '@/data/footer';
@@ -42,6 +44,14 @@ import {
   type ConsoleFamily,
   type ConsoleGallerySlot,
 } from '@/data/consoles';
+
+/** Face-button symbols that fly out on click in the header (decorative). */
+const BURST_PARTICLES = [
+  { glyph: '△', color: '#4ade80' },
+  { glyph: '○', color: '#f87171' },
+  { glyph: '✕', color: '#60a5fa' },
+  { glyph: '□', color: '#f472b6' },
+];
 
 const STEP_ICONS = [MessageIcon, MapPinIcon, ShieldCheckIcon];
 const CONDITION_ICONS = [CheckCircleIcon, CpuIcon, GamepadIcon, MapPinIcon];
@@ -129,7 +139,20 @@ export default function ConsoleService() {
   return (
     <article className={styles.page}>
       {/* ── HERO ── */}
-      <section className={styles.heroSection} aria-labelledby="console-hero-title">
+      <section
+        id="console-hero"
+        className={styles.heroSection}
+        aria-labelledby="console-hero-title"
+      >
+        {/* Gamer cursor (mouse only): CRT lines and a reticle that follow the pointer */}
+        <PointerTracker targetId="console-hero" />
+        <ClickBurst
+          targetId="console-hero"
+          particleClassName={styles.burstParticle}
+          particles={BURST_PARTICLES}
+        />
+        <div className={styles.heroFx} aria-hidden="true" />
+        <span className={styles.reticle} aria-hidden="true" />
         <div className={styles.heroInner}>
           <nav className={styles.breadcrumb} aria-label="Ruta de navegación">
             <ol className={styles.breadcrumbList}>

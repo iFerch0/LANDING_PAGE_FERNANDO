@@ -116,7 +116,7 @@
 .trustStars {
   display: flex;
   gap: 1px;
-  color: #e8a930;
+  color: var(--color-star);
 }
 
 .trustStars svg {

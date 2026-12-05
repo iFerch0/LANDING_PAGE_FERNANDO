@@ -8,7 +8,7 @@
   cursor: zoom-in;
   user-select: none;
   border-radius: inherit;
-  background: var(--color-dark-950, #09090b);
+  background: var(--color-dark-950);
 }
 
 .zoomContainerActive {
@@ -27,7 +27,9 @@
 }
 
 .imageWrapperZoomed {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform-origin 0.04s linear;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform-origin 0.04s linear;
 }
 
 .zoomImg {
@@ -66,17 +68,17 @@
 }
 
 .loupeBadge:hover {
-  background: rgba(234, 88, 12, 0.25);
-  border-color: var(--color-accent, #ea580c);
-  color: var(--color-accent, #ea580c);
+  background: rgba(var(--color-accent-rgb), 0.25);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
   transform: scale(1.04);
 }
 
 .loupeBadgeActive {
-  background: rgba(234, 88, 12, 0.9);
-  border-color: #ea580c;
+  background: rgba(var(--color-accent-rgb), 0.9);
+  border-color: var(--color-accent);
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(234, 88, 12, 0.6);
+  box-shadow: 0 0 14px rgba(var(--color-accent-rgb), 0.6);
 }
 
 .loupeIcon {
@@ -87,6 +89,6 @@
 
 /* Accessible focus ring */
 .loupeBadge:focus-visible {
-  outline: 2px solid var(--color-accent, #ea580c);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }

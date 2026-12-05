@@ -132,7 +132,11 @@ export default function ImageZoom({
       onMouseMove={handleMouseMove}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      title={isZoomed ? 'Haz clic en la foto para volver al tamaño normal' : 'Haz clic en la foto para ampliar con la lupa'}
+      title={
+        isZoomed
+          ? 'Haga clic en la foto para volver al tamaño normal'
+          : 'Haga clic en la foto para ampliar con la lupa'
+      }
     >
       <div
         className={`${styles.imageWrapper} ${isZoomed ? styles.imageWrapperZoomed : ''}`}
@@ -163,7 +167,16 @@ export default function ImageZoom({
         title={isZoomed ? 'Clic para volver a tamaño normal' : 'Clic para activar lupa de aumento'}
       >
         <span className={styles.loupeIcon} aria-hidden="true">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
             <line x1="11" y1="8" x2="11" y2="14" />

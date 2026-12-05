@@ -43,10 +43,12 @@ describe('/desarrollo-web page', () => {
       expect(screen.getByRole('heading', { name: project.name })).toBeInTheDocument();
     });
     // Internal platforms (Farmatodo, TeleMed) hold confidential and patient data:
-    // they are named, never pictured. The only image is the public ruta11.org.
+    // they are named, never pictured. Every image is the public ruta11.org.
     const images = screen.getAllByRole('img').filter((node) => node.tagName === 'IMG');
-    expect(images).toHaveLength(1);
-    expect(images[0]).toHaveAttribute('alt', expect.stringContaining('ruta11.org'));
+    expect(images.length).toBeGreaterThan(0);
+    images.forEach((img) =>
+      expect(img).toHaveAttribute('alt', expect.stringContaining('ruta11.org'))
+    );
   });
 
   it('states that recurring costs are paid by the client and delivery times are estimates', () => {

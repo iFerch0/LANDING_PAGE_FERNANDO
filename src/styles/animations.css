@@ -83,18 +83,6 @@
   transition: border-color 0.25s var(--ease-out);
 }
 
-/* Tech pill: lift + glow */
-.tech-lift {
-  transition:
-    transform 0.2s var(--ease-out),
-    box-shadow 0.2s var(--ease-out);
-}
-
-.tech-lift:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 12px rgba(var(--color-navy-500-rgb), 0.15);
-}
-
 /* Value item: left border thickens */
 .value-accent {
   transition:

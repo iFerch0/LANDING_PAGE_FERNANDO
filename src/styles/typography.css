@@ -152,12 +152,3 @@ code {
   text-transform: uppercase;
   color: var(--color-text-tertiary);
 }
-
-/* Technical annotation style */
-.annotation {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-blueprint);
-  letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
-}

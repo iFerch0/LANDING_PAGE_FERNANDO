@@ -156,11 +156,11 @@
 }
 
 .compareCardBefore {
-  border-top: 2px solid #f59e0b;
+  border-top: 2px solid var(--color-warning);
 }
 
 .compareCardAfter {
-  border-top: 2px solid #22c55e;
+  border-top: 2px solid var(--color-success);
 }
 
 .comparePhotoWrapper {
@@ -200,14 +200,14 @@
 
 .compareBadgeBefore {
   background: rgba(9, 9, 11, 0.85);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: var(--color-warning-text);
+  border: 1px solid rgba(var(--color-warning-rgb), 0.4);
 }
 
 .compareBadgeAfter {
   background: rgba(9, 9, 11, 0.85);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: var(--color-success-text);
+  border: 1px solid rgba(var(--color-success-rgb), 0.4);
 }
 
 .compareDot {
@@ -217,13 +217,13 @@
 }
 
 .compareDotBefore {
-  background: #f59e0b;
-  box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+  background: var(--color-warning);
+  box-shadow: 0 0 6px rgba(var(--color-warning-rgb), 0.6);
 }
 
 .compareDotAfter {
-  background: #22c55e;
-  box-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
+  background: var(--color-success);
+  box-shadow: 0 0 6px rgba(var(--color-success-rgb), 0.6);
 }
 
 .compareCaption {
@@ -265,7 +265,7 @@
 }
 
 .calloutCardSolution {
-  border-left: 3px solid var(--color-emerald-600);
+  border-left: 3px solid var(--color-success);
 }
 
 .calloutHeader {
@@ -284,7 +284,7 @@
 }
 
 .calloutHeaderSolution {
-  color: var(--color-emerald-600);
+  color: var(--color-success);
 }
 
 .calloutText {
@@ -370,7 +370,105 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-3);
-  background: #111111;
+  background: var(--color-background-alt);
+  transition:
+    transform 0.25s var(--ease-standard),
+    box-shadow 0.4s var(--ease-standard);
+}
+
+.photoFrame[data-pointer='on'] {
+  /* Showcase tilt (variables from PointerTracker); none at rest, so nothing changes without a mouse */
+  transform: perspective(1100px) rotateX(calc(var(--ry, 0) * -5deg))
+    rotateY(calc(var(--rx, 0) * 6deg));
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.55),
+    0 0 40px rgba(122, 92, 255, 0.18),
+    0 0 60px rgba(var(--color-accent-rgb), 0.12);
+}
+
+/* While the loupe is on, the photo stays still so the zoom lines up */
+.photoFrame:has([aria-pressed='true']) {
+  transform: none;
+}
+
+/* Glass glare: a soft light that follows the pointer, like tempered glass */
+.photoGlare {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-standard);
+  background:
+    radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.16),
+      transparent 60%
+    ),
+    linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.05) 50%, transparent 65%);
+  mix-blend-mode: screen;
+}
+
+/* RGB edge, like the LED strips of a gaming case; it turns slowly */
+@property --rgb-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.rgbRing {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  padding: 2px;
+  border-radius: inherit;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--rgb-angle),
+    #ff3d6e,
+    #ff9f1c,
+    #ffe14d,
+    #2ee6a6,
+    #2bb3ff,
+    #8a5cff,
+    #ff3d6e
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.3s var(--ease-standard);
+  animation: rgbSpin 4s linear infinite;
+}
+
+.photoFrame[data-pointer='on'] .photoGlare,
+.photoFrame[data-pointer='on'] .rgbRing {
+  opacity: 1;
+}
+
+.photoFrame:has([aria-pressed='true']) .photoGlare,
+.photoFrame:has([aria-pressed='true']) .rgbRing {
+  opacity: 0;
+}
+
+@keyframes rgbSpin {
+  to {
+    --rgb-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoFrame {
+    transform: none;
+    transition: none;
+  }
+
+  .photoGlare,
+  .rgbRing {
+    display: none;
+  }
 }
 
 .photoGlow {
@@ -497,7 +595,7 @@
   border: 1.5px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
   padding: 0;
-  background: #111;
+  background: var(--color-background-alt);
   transition:
     border-color var(--duration-fast) var(--ease-standard),
     opacity var(--duration-fast) var(--ease-standard);
@@ -526,7 +624,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  background: #111111;
+  background: var(--color-background-alt);
   border-radius: var(--radius-3);
   border: 1px dashed rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.25);

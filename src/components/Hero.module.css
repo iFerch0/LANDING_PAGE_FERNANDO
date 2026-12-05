@@ -330,8 +330,9 @@
 }
 
 /* ── Highlight stat ── */
+/* Figures stay neutral: copper is kept for what can be clicked */
 .statHighlight .statNumber {
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 /* ── Responsive ── */

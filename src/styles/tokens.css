@@ -1,9 +1,10 @@
 :root {
   /* ── Dark Stealth / Hardware Raw Palette ── */
   --color-dark-950: #09090b;
-  --color-dark-900: #0f0f13;
-  --color-dark-850: #141418;
-  --color-dark-800: #1a1a22;
+  /* Surface steps of ~3-5 L* so cards and sections read apart on any screen */
+  --color-dark-900: #111114;
+  --color-dark-850: #18181c;
+  --color-dark-800: #222228;
   --color-dark-700: #272730;
   --color-dark-600: #3f3f46;
   --color-dark-500: #52525b;
@@ -25,65 +26,28 @@
   --color-copper-100: #fad8c2;
   --color-copper-50: #fdf2ea;
 
-  /* ── Legacy Mappings ── */
+  /* ── Pure tones ── */
   --color-white: #fcfbf8;
-  --color-offwhite: #f6f4ef;
-  --color-paper: #faf9f5;
-  --color-black: #09090b;
 
-  --color-navy-950: #09090b;
-  --color-navy-900: #0f0f13;
-  --color-navy-800: #141418;
-  --color-navy-700: #1a1a22;
-  --color-navy-600: #272730;
-  --color-navy-500: #3a6a96;
-  --color-navy-400: #5b8db5;
-  --color-navy-300: #89b2d4;
-  --color-navy-200: #b8d2e8;
-  --color-navy-100: #dce9f4;
-  --color-navy-50: #f0f5fa;
-
-  --color-terracotta-900: var(--color-copper-900);
-  --color-terracotta-800: var(--color-copper-800);
-  --color-terracotta-700: var(--color-copper-700);
-  --color-terracotta-600: var(--color-copper-600);
-  --color-terracotta-500: var(--color-copper-500);
-  --color-terracotta-400: var(--color-copper-400);
-  --color-terracotta-300: var(--color-copper-300);
-  --color-terracotta-200: var(--color-copper-200);
-  --color-terracotta-100: var(--color-copper-100);
-  --color-terracotta-50: var(--color-copper-50);
-
-  --color-stone-900: #18181b;
-  --color-stone-800: #27272a;
-  --color-stone-700: #3f3f46;
-  --color-stone-600: #52525b;
-  --color-stone-500: #71717a;
-  --color-stone-400: #a1a1aa;
-  --color-stone-300: #d4d4d8;
-  --color-stone-200: #e4e4e7;
-  --color-stone-100: #f4f4f5;
-  --color-stone-50: #fafafa;
-
-  --color-blueprint: #38bdf8;
-  --color-blueprint-light: #7dd3fc;
-  --color-blueprint-faint: rgba(56, 189, 248, 0.1);
-
+  /* ── Status hues: use them through the semantic tokens in brand.css ── */
+  --color-green-500: #22c55e;
+  --color-green-400: #4ade80;
   --color-amber-500: #f59e0b;
-  --color-emerald-600: #22c55e;
+  --color-amber-400: #fbbf24;
   --color-red-500: #ef4444;
+  --color-whatsapp-500: #25d366;
+  --color-whatsapp-600: #1fb855;
 
   /* ── RGB Versions ── */
   --color-dark-950-rgb: 9, 9, 11;
-  --color-dark-850-rgb: 20, 20, 24;
+  --color-dark-850-rgb: 24, 24, 28;
+  --color-dark-800-rgb: 34, 34, 40;
   --color-copper-500-rgb: 200, 100, 50;
   --color-copper-400-rgb: 217, 119, 54;
-  --color-navy-800-rgb: 20, 20, 24;
-  --color-navy-500-rgb: 56, 189, 248;
-  --color-terracotta-500-rgb: 200, 100, 50;
-  --color-terracotta-400-rgb: 217, 119, 54;
-  --color-stone-700-rgb: 63, 63, 70;
-  --color-stone-500-rgb: 113, 113, 122;
+  --color-green-500-rgb: 34, 197, 94;
+  --color-amber-500-rgb: 245, 158, 11;
+  --color-red-500-rgb: 239, 68, 68;
+  --color-whatsapp-500-rgb: 37, 211, 102;
 
   /* ── Spatial System (based on 4px grid, editorial scale) ── */
   --space-0: 0;

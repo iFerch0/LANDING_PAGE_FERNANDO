@@ -16,21 +16,30 @@
   justify-content: space-between;
   gap: 24px;
   padding: 14px 24px;
-  background: linear-gradient(180deg, rgba(22, 22, 28, 0.98) 0%, rgba(14, 14, 18, 0.98) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-dark-800-rgb), 0.98) 0%,
+    rgba(var(--color-dark-850-rgb), 0.98) 100%
+  );
   border: 1px solid var(--color-border-strong, rgba(255, 255, 255, 0.12));
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
-  transition: border-color var(--duration-fast, 0.15s) var(--ease-standard, ease),
-              box-shadow var(--duration-fast, 0.15s) var(--ease-standard, ease);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+  transition:
+    border-color var(--duration-fast, 0.15s) var(--ease-standard, ease),
+    box-shadow var(--duration-fast, 0.15s) var(--ease-standard, ease);
 }
 
 .bannerCard:hover {
-  border-color: rgba(234, 88, 12, 0.45);
-  border-top-color: rgba(234, 88, 12, 0.7);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
+  border-color: rgba(var(--color-accent-rgb), 0.45);
+  border-top-color: rgba(var(--color-accent-rgb), 0.7);
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.55),
+    0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 /* Left Column: Device icon + Titles */
@@ -48,7 +57,7 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
-  color: var(--color-accent, #ea580c);
+  color: var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -73,7 +82,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 11px;
   font-weight: 700;
-  color: var(--color-accent, #ea580c);
+  color: var(--color-accent);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -82,7 +91,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 10.5px;
   font-weight: 500;
-  color: var(--color-text-secondary, #a1a1aa);
+  color: var(--color-text-secondary);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
   padding: 1px 7px;
@@ -106,7 +115,7 @@
 .subtext {
   font-family: var(--font-mono, monospace);
   font-size: 11px;
-  color: var(--color-text-tertiary, #71717a);
+  color: var(--color-text-tertiary);
   font-weight: 400;
   white-space: nowrap;
 }
@@ -139,7 +148,7 @@
 }
 
 .checkIcon {
-  color: var(--color-emerald-500, #10b981);
+  color: var(--color-success-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -163,7 +172,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 9px;
   font-weight: 600;
-  color: var(--color-text-tertiary, #a1a1aa);
+  color: var(--color-text-tertiary);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -178,14 +187,16 @@
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background: var(--color-accent, #ea580c);
+  background: var(--color-accent);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-top: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 8px;
   color: #ffffff;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transition: all var(--duration-fast, 0.15s) var(--ease-standard, ease);
 }
 
@@ -198,9 +209,11 @@
 }
 
 .ctaButton:hover {
-  background: var(--color-accent-hover, #c2410c);
+  background: var(--color-accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .ctaButton:active {
