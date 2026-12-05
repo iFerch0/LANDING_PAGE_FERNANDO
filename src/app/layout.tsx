@@ -135,7 +135,7 @@ export default function RootLayout({
         <meta property="business:contact_data:street_address" content="Montería, Córdoba" />
         <meta property="business:contact_data:locality" content="Montería" />
         <meta property="business:contact_data:region" content="Córdoba" />
-        <meta property="business:contact_data:postal_code" content="230001" />
+        <meta property="business:contact_data:postal_code" content={CONTACT.postalCode} />
         <meta property="business:contact_data:country_name" content="Colombia" />
         <meta property="business:contact_data:phone_number" content={CONTACT.phone} />
         <meta name="rating" content="5.0" />

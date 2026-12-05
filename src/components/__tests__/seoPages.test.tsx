@@ -270,6 +270,9 @@ describe('Business schema covers every line of work', () => {
     expect(topics).toMatch(/Colegios/);
     expect(data.alternateName).toContain('FerchoTécnico');
     expect(data.image).not.toContain('hero-poster');
+    expect((data as unknown as { address: { postalCode: string } }).address.postalCode).toBe(
+      '230004'
+    );
     const urls = data.hasOfferCatalog.itemListElement.map((offer) => offer.url);
     expect(urls).toEqual(
       expect.arrayContaining([

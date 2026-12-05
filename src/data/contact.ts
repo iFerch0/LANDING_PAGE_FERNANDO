@@ -6,6 +6,7 @@ export const CONTACT = {
   address: 'Dg. 7 #7 - 50',
   addressFull: 'Dg. 7 #7 - 50, Montería, Córdoba',
   city: 'Montería',
+  postalCode: '230004',
   region: 'Córdoba',
   country: 'Colombia',
   latitude: '8.7352034',
