@@ -164,6 +164,7 @@ export default function LocalBusinessSchema() {
       '@type': 'PostalAddress',
       streetAddress: CONTACT.address,
       addressLocality: CONTACT.city,
+      postalCode: CONTACT.postalCode,
       addressRegion: CONTACT.region,
       addressCountry: 'CO',
     },
