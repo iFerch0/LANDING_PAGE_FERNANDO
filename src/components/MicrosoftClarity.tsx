@@ -5,7 +5,7 @@ import Script from 'next/script';
 /** Project IDs are short lowercase alphanumerics; anything else is ignored. */
 const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID?.trim();
 export const isValidClarityId = (id: string | undefined): id is string =>
-  !!id && /^[a-z0-9]{6,20}$/i.test(id);
+  id !== undefined && /^[a-z0-9]{6,20}$/i.test(id);
 
 /**
  * Microsoft Clarity: heatmaps and session recordings, to see where visitors

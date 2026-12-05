@@ -15,7 +15,7 @@ export default function OrganizationSchema() {
     name: 'Fernando Rhenals - Ensamble de PC & Servicio Técnico',
     alternateName: 'Fernando Rhenals',
     url: SITE_URL,
-    logo: `${SITE_URL}/logo_new.png`,
+    logo: `${SITE_URL}/logo-512.png`,
     sameAs: [...SOCIAL_PROFILES],
   };
 

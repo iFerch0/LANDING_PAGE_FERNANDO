@@ -66,6 +66,7 @@ function SlideVisual({ slide, priority }: { slide: HeroSlide; priority: boolean 
               fill
               className={styles.imageCover}
               priority={priority}
+              fetchPriority={priority ? 'high' : undefined}
               sizes="(max-width: 768px) 50vw, 300px"
               quality={60}
             />
@@ -83,6 +84,7 @@ function SlideVisual({ slide, priority }: { slide: HeroSlide; priority: boolean 
       fill
       className={styles.image}
       priority={priority}
+      fetchPriority={priority ? 'high' : undefined}
       sizes="(max-width: 768px) 100vw, 600px"
       quality={60}
       style={{ objectPosition: slide.objectPosition || 'center center' }}

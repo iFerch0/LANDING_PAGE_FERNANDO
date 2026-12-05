@@ -18,7 +18,7 @@ const Footer = () => {
             <div className={styles.brandBlock}>
               <div className={styles.brandHeader}>
                 <Image
-                  src="/logo_new.png"
+                  src="/logo-96.webp"
                   alt="Fernando Rhenals"
                   width={40}
                   height={40}

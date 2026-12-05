@@ -144,7 +144,9 @@ export function buildPricedOffer({
 export default function LocalBusinessSchema() {
   const schemaData = {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'ComputerRepairService'],
+    // ComputerRepairService is not a schema.org type; ProfessionalService is the
+    // LocalBusiness subtype for service businesses.
+    '@type': 'ProfessionalService',
     '@id': `${SITE_URL}/#localbusiness`,
     parentOrganization: {
       '@id': `${SITE_URL}/#organization`,
@@ -156,7 +158,7 @@ export default function LocalBusinessSchema() {
     hasMap: 'https://share.google/MTkICNETWOdxkKq9o',
     // A real photo of Fernando, not an illustration.
     image: `${SITE_URL}/img/hero/fernando.webp`,
-    logo: `${SITE_URL}/logo_new.png`,
+    logo: `${SITE_URL}/logo-512.png`,
     sameAs: [...SOCIAL_PROFILES],
     address: {
       '@type': 'PostalAddress',

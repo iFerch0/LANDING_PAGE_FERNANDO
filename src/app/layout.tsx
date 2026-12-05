@@ -8,6 +8,7 @@ import WebVitalsReporter from '@/components/WebVitalsReporter';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import ConversionTracker from '@/components/ConversionTracker';
 import { MicrosoftClarity } from '@/components/MicrosoftClarity';
+import AhrefsAnalytics from '@/components/AhrefsAnalytics';
 import Footer from '@/components/Footer';
 import { CONTACT, SITE_URL } from '@/data/contact';
 
@@ -118,7 +119,6 @@ export default function RootLayout({
     <html lang="es" className={`${archivo.variable} ${plexMono.variable}`}>
       <head>
         {/* Preload recursos críticos */}
-        <link rel="preload" href="/logo_new.png" as="image" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://api.whatsapp.com" />
 
@@ -152,6 +152,7 @@ export default function RootLayout({
         <GoogleAnalytics />
         <ConversionTracker />
         <MicrosoftClarity />
+        <AhrefsAnalytics />
         <LocalBusinessSchema />
         <OrganizationSchema />
         <ClientLayout>{children}</ClientLayout>
