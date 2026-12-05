@@ -7,6 +7,11 @@ const devOrigins = process.env.DEV_ALLOWED_ORIGINS?.split(',')
 const nextConfig: NextConfig = {
   // Development-only LAN origins, configured per machine via .env.local.
   ...(devOrigins?.length ? { allowedDevOrigins: devOrigins } : {}),
+  experimental: {
+    // The CSS is small (about 30 KB): inlined in the HTML it no longer blocks the
+    // first paint with extra requests, which mobile PageSpeed flagged.
+    inlineCss: true,
+  },
   images: {
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],

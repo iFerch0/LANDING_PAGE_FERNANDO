@@ -324,10 +324,8 @@ const PcPortfolioSlider: React.FC = () => {
                             objectFit="contain"
                             zoomScale={2.4}
                             sizes="(max-width: 900px) 100vw, 420px"
-                            priority={currentBuildIdx === 0 && currentBuildImage === 0}
-                            loading={
-                              currentBuildIdx === 0 && currentBuildImage === 0 ? 'eager' : 'lazy'
-                            }
+                            // Below the hero: never compete with the LCP image.
+                            loading="lazy"
                             badgePosition="bottom-left"
                           />
                         )}

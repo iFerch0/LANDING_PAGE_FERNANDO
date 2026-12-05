@@ -168,8 +168,13 @@ const Navbar = () => {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    // First read on the next frame, after hydration has written the DOM, so the
+    // offsetTop reads do not force a synchronous layout during load.
+    const firstFrame = window.requestAnimationFrame(handleScroll);
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, [isHome]);
 
   // Close menus on Escape and restore focus to the trigger.
@@ -319,7 +324,7 @@ const Navbar = () => {
         {/* Brand */}
         <Link href="/" className={styles.brand} aria-label="Ir al inicio">
           <Image
-            src="/logo_new.png"
+            src="/logo-96.webp"
             alt="Fernando"
             width={36}
             height={36}
