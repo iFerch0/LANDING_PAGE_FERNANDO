@@ -15,8 +15,8 @@ const maintenance = compactServices.find((service) => service.title === 'Manteni
 const maintenanceFrom = (maintenance && getServiceStartingPrice(maintenance)) ?? '$69.900';
 
 export const metadata: Metadata = pageMetadata({
-  // The layout's title template appends "| FerchoTécnico". This title already ranks: keep it.
-  title: `Técnico de Computadores en Montería desde ${maintenanceFrom}`,
+  // The layout's title template appends "| FerchoTécnico". No price in titles: the price lives in the description.
+  title: 'Técnico de Computadores en Montería',
   description: `Reparación y mantenimiento de computadores y portátiles en Montería desde ${maintenanceFrom}. Diagnóstico en taller sin costo, formateo, cambio a SSD y garantía.`,
   path: '/',
   ogDescription: `Reparación, mantenimiento, formateo y cambio a SSD en Montería desde ${maintenanceFrom}. Diagnóstico en taller sin costo y garantía.`,

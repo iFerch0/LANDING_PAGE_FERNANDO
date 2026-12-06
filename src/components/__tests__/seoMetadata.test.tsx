@@ -113,7 +113,7 @@ describe('SEO schemas and metadata', () => {
 
     expect(title).toMatch(/Técnico de Computadores/);
     expect(title).toContain('Montería');
-    expect(title).toContain('$69.900');
+    expect(title).not.toContain('$');
     expect(title.length).toBeLessThanOrEqual(60);
 
     expect(description).toContain('$69.900');
