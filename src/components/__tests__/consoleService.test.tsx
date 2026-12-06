@@ -150,7 +150,7 @@ describe('Console maintenance page and SEO', () => {
   });
 
   it('exposes /consolas in metadata, sitemap, and llms.txt', () => {
-    expect(String(consolesMetadata.title)).toContain('$44.900');
+    expect(String(consolesMetadata.title)).not.toContain('$');
     expect(consolesMetadata.alternates?.canonical).toBe(`${SITE_URL}/consolas`);
 
     const urls = sitemap().map((entry) => entry.url);

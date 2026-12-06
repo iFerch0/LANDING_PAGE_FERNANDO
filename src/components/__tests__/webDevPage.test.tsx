@@ -80,7 +80,7 @@ describe('/desarrollo-web page', () => {
   });
 
   it('is exposed in metadata, sitemap and llms.txt', () => {
-    expect(String(webMetadata.title)).toContain(WEB_STARTING_PRICE);
+    expect(String(webMetadata.title)).not.toContain('$');
     expect(webMetadata.alternates?.canonical).toBe(WEB_PAGE_URL);
     expect(sitemap().map((entry) => entry.url)).toContain(WEB_PAGE_URL);
 
